@@ -1,12 +1,20 @@
 const CSV_PATH = "./dex-collection.csv";
 const TCG_API_BASE = "https://api.pokemontcg.io/v2";
-const CACHE_STORAGE_KEY = "tcgApiFrontArtCacheV1";
+const TCGDEX_EN_API = "https://api.tcgdex.net/v2/en";
+const TCGDEX_JA_API = "https://api.tcgdex.net/v2/ja";
+const POKEAPI_BASE = "https://pokeapi.co/api/v2";
+const HYBRID_RAW_BASE = "https://raw.githubusercontent.com/HybridShivam/Pokemon/master/assets/images";
+const POKEAPI_ART_RAW_BASE = "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork";
 
-// Optional: paste a free API key from dev.pokemontcg.io for 20,000 req/day instead of 1,000/day
-const OPTIONAL_API_KEY = "";
+const CACHE_KEY = "collectionVaultResolvedImagesV2";
+const OPTIONAL_API_KEY = ""; // Optional free key from dev.pokemontcg.io
 
 let cards = [];
-let apiImageCache = loadCache();
+let resolvedCache = loadCache();
+let tcgdexById = new Map();
+let tcgdexBySetNum = new Map();
+let pokeApiNameToId = new Map();
+let catalogsReady = false;
 
 const grid = document.getElementById("cardGrid");
 const statusBox = document.getElementById("statusBox");
@@ -36,7 +44,7 @@ function escapeHtml(value) {
 
 function loadCache() {
   try {
-    const raw = localStorage.getItem(CACHE_STORAGE_KEY);
+    const raw = localStorage.getItem(CACHE_KEY);
     return raw ? JSON.parse(raw) : {};
   } catch (_) {
     return {};
@@ -45,93 +53,163 @@ function loadCache() {
 
 function saveCache() {
   try {
-    localStorage.setItem(CACHE_STORAGE_KEY, JSON.stringify(apiImageCache));
+    localStorage.setItem(CACHE_KEY, JSON.stringify(resolvedCache));
   } catch (_) {
-    // Ignore storage quota issues
+    // Ignore storage limits
   }
 }
 
-function getApiHeaders() {
-  const headers = {};
-  if (OPTIONAL_API_KEY) {
-    headers["X-Api-Key"] = OPTIONAL_API_KEY;
-  }
-  return headers;
-}
-
-function extractCardNumber(numStr) {
-  return String(numStr || "").split("/")[0].trim();
+function normalizeAlphaNum(str) {
+  return String(str || "").toLowerCase().replace(/[^a-z0-9]/g, "");
 }
 
 function stripLeadingZeros(numStr) {
-  const clean = extractCardNumber(numStr);
-  return /^\d+$/.test(clean) ? String(parseInt(clean, 10)) : clean;
+  const part = String(numStr || "").split("/")[0].trim();
+  return /^\d+$/.test(part) ? String(parseInt(part, 10)) : part.toLowerCase();
 }
 
-// Query Pokémon TCG API v2 for a single card ID
-async function fetchCardById(cardId) {
-  const url = `${TCG_API_BASE}/cards/${encodeURIComponent(cardId)}?select=id,name,number,images`;
-  const res = await fetch(url, { headers: getApiHeaders() });
-  if (!res.ok) return null;
-  const json = await res.json();
-  const item = json && json.data;
-  if (!item || !item.images) return null;
-  return item.images.large || item.images.small || null;
+// Extract base Pokémon species name from CSV card Name (e.g. "Team Rocket's Koffing" -> "koffing")
+function extractBaseSpeciesName(cardName) {
+  let s = String(cardName || "").trim();
+  s = s.replace(/^[^']+'s\s+/i, "");
+  s = s.replace(/^(Alolan|Galarian|Hisuian|Paldean|Origin|Therrian|Radiant|Dark|Light|Shadow)\s+/i, "");
+  s = s.replace(/\s+(ex|EX|GX|V|VMAX|VSTAR|lv\.?\s*\d+|δ)$/i, "");
+  s = s.replace(/♀/g, "-f").replace(/♂/g, "-m");
+  s = s.replace(/[.’']/g, "").replace(/\s+/g, "-").toLowerCase();
+  return s;
 }
 
-// Secondary API search by name + card number when Dex ID differs from API ID
-async function fetchCardByNameAndNumber(card) {
-  const cleanName = String(card.Name || "").replace(/"/g, "").trim();
-  const numNoZero = stripLeadingZeros(card.Number || card.Id.split("-")[1] || "");
-  if (!cleanName) return null;
+// Method 1 & Method 4 catalogs: TCGdex (EN + JA) and PokéAPI species index
+async function loadExternalCatalogs() {
+  if (catalogsReady) return;
 
-  const qParts = [`name:"${cleanName}"`];
-  if (numNoZero) {
-    qParts.push(`number:${numNoZero}`);
-  }
-  const q = encodeURIComponent(qParts.join(" "));
-  const url = `${TCG_API_BASE}/cards?q=${q}&select=id,name,number,images&pageSize=10`;
+  const [tcgEn, tcgJa, pokeList] = await Promise.allSettled([
+    fetch(`${TCGDEX_EN_API}/cards`).then(r => (r.ok ? r.json() : null)),
+    fetch(`${TCGDEX_JA_API}/cards`).then(r => (r.ok ? r.json() : null)),
+    fetch(`${POKEAPI_BASE}/pokemon?limit=2000`).then(r => (r.ok ? r.json() : null))
+  ]);
 
-  const res = await fetch(url, { headers: getApiHeaders() });
-  if (!res.ok) return null;
-  const json = await res.json();
-  const list = Array.isArray(json && json.data) ? json.data : [];
-  if (list.length === 0) return null;
+  const ingestTcg = (arr) => {
+    if (!Array.isArray(arr)) return;
+    for (const item of arr) {
+      if (!item || !item.id || !item.image) continue;
+      tcgdexById.set(item.id.toLowerCase(), item.image);
 
-  const exactNum = list.find(c => stripLeadingZeros(c.number) === numNoZero) || list[0];
-  return (exactNum.images && (exactNum.images.large || exactNum.images.small)) || null;
-}
+      const dashIdx = item.id.lastIndexOf("-");
+      if (dashIdx > 0) {
+        const prefix = normalizeAlphaNum(item.id.slice(0, dashIdx));
+        const num = stripLeadingZeros(item.localId || item.id.slice(dashIdx + 1));
+        if (prefix && num) {
+          tcgdexBySetNum.set(`${prefix}:${num}`, item.image);
+        }
+      }
+    }
+  };
 
-// Resolve front card art via Pokémon TCG API v2 with local caching & polite pacing
-async function resolveMissingCardImages(cardList) {
-  const uniqueByKey = new Map();
-  for (const c of cardList) {
-    const cacheKey = `${c.Id}|${c.Name}|${c.Number}`;
-    if (!apiImageCache[cacheKey] && !uniqueByKey.has(cacheKey)) {
-      uniqueByKey.set(cacheKey, c);
+  if (tcgEn.status === "fulfilled") ingestTcg(tcgEn.value);
+  if (tcgJa.status === "fulfilled") ingestTcg(tcgJa.value);
+
+  if (pokeList.status === "fulfilled" && pokeList.value && Array.isArray(pokeList.value.results)) {
+    for (const p of pokeList.value.results) {
+      const match = p.url && p.url.match(/\/pokemon\/(\d+)\/?$/);
+      if (match && p.name) {
+        pokeApiNameToId.set(p.name.toLowerCase(), Number(match[1]));
+      }
     }
   }
 
-  const queue = [...uniqueByKey.entries()];
-  const concurrency = 4;
-  let index = 0;
+  catalogsReady = true;
+}
+
+function getApiHeaders() {
+  return OPTIONAL_API_KEY ? { "X-Api-Key": OPTIONAL_API_KEY } : {};
+}
+
+// Method 2: Pokémon TCG API v2 lookup by ID, then Name + Number, then Name + Set
+async function lookupViaPokemonTcgApi(card) {
+  const id = String(card.Id || "").trim();
+  const cleanName = String(card.Name || "").replace(/"/g, "").trim();
+  const numNoZero = stripLeadingZeros(card.Number || (id.includes("-") ? id.split("-").pop() : ""));
+
+  if (id && !id.startsWith("jpn_") && !id.startsWith("scn_")) {
+    try {
+      const r = await fetch(`${TCG_API_BASE}/cards/${encodeURIComponent(id)}?select=images`, {
+        headers: getApiHeaders()
+      });
+      if (r.ok) {
+        const j = await r.json();
+        const url = j?.data?.images?.large || j?.data?.images?.small;
+        if (url) return url;
+      }
+    } catch (_) {}
+  }
+
+  if (cleanName && numNoZero) {
+    try {
+      const q = encodeURIComponent(`name:"${cleanName}" number:${numNoZero}`);
+      const r = await fetch(`${TCG_API_BASE}/cards?q=${q}&select=number,images&pageSize=8`, {
+        headers: getApiHeaders()
+      });
+      if (r.ok) {
+        const j = await r.json();
+        const list = Array.isArray(j?.data) ? j.data : [];
+        const match = list.find(c => stripLeadingZeros(c.number) === numNoZero) || list[0];
+        const url = match?.images?.large || match?.images?.small;
+        if (url) return url;
+      }
+    } catch (_) {}
+  }
+
+  if (cleanName) {
+    try {
+      const q = encodeURIComponent(`name:"${cleanName}"`);
+      const r = await fetch(`${TCG_API_BASE}/cards?q=${q}&select=set,images&pageSize=10`, {
+        headers: getApiHeaders()
+      });
+      if (r.ok) {
+        const j = await r.json();
+        const list = Array.isArray(j?.data) ? j.data : [];
+        const targetSet = normalizeAlphaNum(card.Set);
+        const match =
+          list.find(c => normalizeAlphaNum(c?.set?.name) === targetSet) || list[0];
+        const url = match?.images?.large || match?.images?.small;
+        if (url) return url;
+      }
+    } catch (_) {}
+  }
+
+  return null;
+}
+
+// Resolve every unique card in the CSV using all lookup methods and cache results
+async function resolveAllCards(cardList) {
+  const uniqueEntries = new Map();
+  for (const c of cardList) {
+    const key = `${c.Id}|${c.Name}|${c.Number}|${c.Set}`;
+    if (!resolvedCache[key] && !uniqueEntries.has(key)) {
+      uniqueEntries.set(key, c);
+    }
+  }
+
+  const queue = [...uniqueEntries.entries()];
+  const concurrency = 5;
+  let pointer = 0;
 
   async function worker() {
-    while (index < queue.length) {
-      const current = queue[index++];
-      if (!current) break;
-      const [cacheKey, card] = current;
+    while (pointer < queue.length) {
+      const item = queue[pointer++];
+      if (!item) break;
+      const [key, card] = item;
 
-      let imgUrl = null;
-      if (card.Id && !card.Id.startsWith("jpn_") && !card.Id.startsWith("scn_")) {
-        imgUrl = await fetchCardById(card.Id);
-      }
-      if (!imgUrl) {
-        imgUrl = await fetchCardByNameAndNumber(card);
+      const candidates = buildCandidateUrls(card);
+      let chosen = candidates[0] || null;
+
+      if (!chosen) {
+        chosen = await lookupViaPokemonTcgApi(card);
       }
 
-      if (imgUrl) {
-        apiImageCache[cacheKey] = imgUrl;
+      if (chosen) {
+        resolvedCache[key] = chosen;
       }
     }
   }
@@ -141,41 +219,76 @@ async function resolveMissingCardImages(cardList) {
   saveCache();
 }
 
-function getFrontArtCandidates(card) {
+// Build ordered list of front-image URLs (TCGdex -> Cached/API -> pokemontcg.io -> GitHub species art)
+function buildCandidateUrls(card) {
   const urls = [];
-  const cacheKey = `${card.Id}|${card.Name}|${card.Number}`;
+  const cacheKey = `${card.Id}|${card.Name}|${card.Number}|${card.Set}`;
 
-  if (apiImageCache[cacheKey]) {
-    urls.push(apiImageCache[cacheKey]);
+  if (resolvedCache[cacheKey]) {
+    urls.push(resolvedCache[cacheKey]);
   }
 
-  if (card.Id && card.Id.includes("-") && !card.Id.startsWith("jpn_") && !card.Id.startsWith("scn_")) {
-    const dashIdx = card.Id.lastIndexOf("-");
-    const setCode = card.Id.slice(0, dashIdx).trim();
-    const numRaw = card.Id.slice(dashIdx + 1).trim();
-    const numClean = stripLeadingZeros(numRaw);
+  const rawId = String(card.Id || "").trim();
+  const lowerId = rawId.toLowerCase();
+  const numNoZero = stripLeadingZeros(card.Number || (rawId.includes("-") ? rawId.split("-").pop() : ""));
 
-    for (const n of new Set([numRaw, numClean])) {
-      if (!n) continue;
-      urls.push(`https://images.pokemontcg.io/${setCode}/${n}_hires.png`);
-      urls.push(`https://images.pokemontcg.io/${setCode}/${n}.png`);
+  // 1. TCGdex exact ID & set:number match
+  const tcgBase = tcgdexById.get(lowerId);
+  if (tcgBase) {
+    urls.push(`${tcgBase}/high.webp`, `${tcgBase}/high.png`, `${tcgBase}/low.webp`);
+  }
+
+  if (rawId.includes("-")) {
+    const dashIdx = rawId.lastIndexOf("-");
+    const rawSet = rawId.slice(0, dashIdx).trim();
+    const rawNum = rawId.slice(dashIdx + 1).trim();
+    const altBase = tcgdexBySetNum.get(`${normalizeAlphaNum(rawSet)}:${numNoZero}`);
+    if (altBase) {
+      urls.push(`${altBase}/high.webp`, `${altBase}/high.png`);
     }
+
+    // 3. Direct pokemontcg.io set & number variations
+    if (!rawSet.startsWith("jpn_") && !rawSet.startsWith("scn_")) {
+      const setForms = new Set([
+        rawSet,
+        rawSet.replace(/([a-z]+)(\d+)pt(\d+)/i, "$1$2.$3"),
+        rawSet.replace(/([a-z]+)(\d+)\.(\d+)/i, "$1$2pt$3")
+      ]);
+      const numForms = new Set([rawNum, numNoZero]);
+
+      for (const s of setForms) {
+        for (const n of numForms) {
+          if (!n) continue;
+          urls.push(`https://images.pokemontcg.io/${s}/${n}_hires.png`);
+          urls.push(`https://images.pokemontcg.io/${s}/${n}.png`);
+        }
+      }
+    }
+  }
+
+  // 4. GitHub species artwork fallback (PokeAPI sprites + HybridShivam/Pokemon)
+  const speciesSlug = extractBaseSpeciesName(card.Name);
+  const dexNum = pokeApiNameToId.get(speciesSlug);
+  if (dexNum) {
+    const padded4 = String(dexNum).padStart(4, "0");
+    urls.push(`${POKEAPI_ART_RAW_BASE}/${dexNum}.png`);
+    urls.push(`${HYBRID_RAW_BASE}/${padded4}.png`);
   }
 
   return [...new Set(urls)];
 }
 
 function createFrontArtElement(card, highPriority = false) {
-  const candidates = getFrontArtCandidates(card);
+  const candidates = buildCandidateUrls(card);
   let attempt = 0;
 
   const img = document.createElement("img");
-  img.alt = `${card.Name} card front (${card.Variant || "Normal"})`;
+  img.alt = `${card.Name} front display (${card.Variant || "Normal"})`;
   img.loading = highPriority ? "eager" : "lazy";
   img.decoding = "async";
   img.referrerPolicy = "no-referrer";
 
-  function renderFrontCardFrame() {
+  function renderFrontCardDisplay() {
     const frame = document.createElement("div");
     frame.className = "art-fallback";
     frame.innerHTML = `
@@ -188,19 +301,33 @@ function createFrontArtElement(card, highPriority = false) {
     img.replaceWith(frame);
   }
 
-  img.onerror = () => {
+  img.onerror = async () => {
     attempt += 1;
     if (attempt < candidates.length) {
       img.src = candidates[attempt];
-    } else {
-      renderFrontCardFrame();
+      return;
     }
+
+    // Last-chance live Pokémon TCG API v2 lookup if not yet cached
+    const cacheKey = `${card.Id}|${card.Name}|${card.Number}|${card.Set}`;
+    if (!resolvedCache[cacheKey]) {
+      const apiUrl = await lookupViaPokemonTcgApi(card);
+      if (apiUrl) {
+        resolvedCache[cacheKey] = apiUrl;
+        saveCache();
+        img.onerror = renderFrontCardDisplay;
+        img.src = apiUrl;
+        return;
+      }
+    }
+
+    renderFrontCardDisplay();
   };
 
   if (candidates.length > 0) {
     img.src = candidates[0];
   } else {
-    setTimeout(renderFrontCardFrame, 0);
+    setTimeout(renderFrontCardDisplay, 0);
   }
 
   return img;
@@ -399,7 +526,11 @@ function renderGrid() {
 async function loadCsv() {
   countBadge.textContent = "Reading dex-collection.csv...";
   try {
-    const response = await fetch(`${CSV_PATH}?t=${Date.now()}`, { cache: "no-store" });
+    const [response] = await Promise.all([
+      fetch(`${CSV_PATH}?t=${Date.now()}`, { cache: "no-store" }),
+      loadExternalCatalogs()
+    ]);
+
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
@@ -413,8 +544,7 @@ async function loadCsv() {
     populateDropdowns(cards);
     renderGrid();
 
-    // Resolve front card art via Pokémon TCG API v2 and re-render as URLs populate
-    await resolveMissingCardImages(cards);
+    await resolveAllCards(cards);
     renderGrid();
   } catch (err) {
     grid.innerHTML = "";
