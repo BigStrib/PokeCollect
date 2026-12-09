@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collection Vault</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-row">
+        <div class="brand">
+          <span class="brand-accent"></span>
+          <h1>Collection <span>Vault</span></h1>
+        </div>
+        <div class="meta-strip">
+          <span class="count-badge" id="countBadge">Loading CSV...</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search name, set, artist, number, ID, rarity, variant, notes..."
+            autocomplete="off"
+          />
+          <button type="button" id="clearSearch" aria-label="Clear search">&times;</button>
+        </div>
+
+        <select class="pro-select" id="seriesSelect" aria-label="Filter by Series">
+          <option value="">All Series</option>
+        </select>
+
+        <select class="pro-select" id="variantSelect" aria-label="Filter by Variant">
+          <option value="">All Variants</option>
+        </select>
+
+        <select class="pro-select" id="sortSelect" aria-label="Sort cards">
+          <option value="name-asc">Sort: Name (A–Z)</option>
+          <option value="name-desc">Sort: Name (Z–A)</option>
+          <option value="set-asc">Sort: Set (A–Z)</option>
+          <option value="qty-desc">Sort: Quantity (High–Low)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid" id="cardGrid"></div>
+    <div class="status-box" id="statusBox" hidden></div>
+  </main>
+
+  <!-- Card Inspection & Enlarged Art Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog" id="modalDialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+
+      <div class="modal-media" id="modalMedia" title="Click image to toggle full-size zoom">
+        <div class="modal-art-wrap" id="modalArtWrap"></div>
+        <span class="zoom-hint" id="zoomHint">Click card to enlarge photo</span>
+      </div>
+
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
