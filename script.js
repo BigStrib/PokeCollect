@@ -1,6 +1,11 @@
 const CSV_PATH = "./dex-collection.csv";
+const TCGDEX_EN_API = "https://api.tcgdex.net/v2/en";
+const TCGDEX_JA_API = "https://api.tcgdex.net/v2/ja";
 
 let cards = [];
+let tcgdexById = new Map();
+let tcgdexBySetAndNum = new Map();
+let apiCatalogLoaded = false;
 
 const grid = document.getElementById("cardGrid");
 const statusBox = document.getElementById("statusBox");
@@ -28,50 +33,134 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
-function getImageCandidates(id) {
-  if (!id || !id.includes("-")) return [];
-  const dashIdx = id.lastIndexOf("-");
-  const setCode = id.slice(0, dashIdx);
-  const cardNum = id.slice(dashIdx + 1);
-
-  return [
-    `https://images.pokemontcg.io/${setCode}/${cardNum}_hires.png`,
-    `https://images.pokemontcg.io/${setCode}/${cardNum}.png`
-  ];
+function normalizeToken(str) {
+  return String(str || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
 }
 
-function createArtElement(card, highPriority = false) {
-  const candidates = getImageCandidates(card.Id);
-  let idx = 0;
+function stripLeadingZeros(numStr) {
+  const clean = String(numStr || "").split("/")[0].trim();
+  return /^\d+$/.test(clean) ? String(parseInt(clean, 10)) : clean.toLowerCase();
+}
+
+// Fetch exact card front image bases from TCGdex API
+async function loadTcgdexCatalog() {
+  if (apiCatalogLoaded) return;
+  try {
+    const [enRes, jaRes] = await Promise.allSettled([
+      fetch(`${TCGDEX_EN_API}/cards`),
+      fetch(`${TCGDEX_JA_API}/cards`)
+    ]);
+
+    const ingestList = (list) => {
+      if (!Array.isArray(list)) return;
+      for (const item of list) {
+        if (!item || !item.id || !item.image) continue;
+        tcgdexById.set(item.id.toLowerCase(), item.image);
+
+        const dashIdx = item.id.lastIndexOf("-");
+        if (dashIdx > 0) {
+          const prefix = normalizeToken(item.id.slice(0, dashIdx));
+          const numNorm = stripLeadingZeros(item.localId || item.id.slice(dashIdx + 1));
+          if (prefix && numNorm) {
+            tcgdexBySetAndNum.set(`${prefix}:${numNorm}`, item.image);
+          }
+        }
+      }
+    };
+
+    if (enRes.status === "fulfilled" && enRes.value.ok) {
+      ingestList(await enRes.value.json());
+    }
+    if (jaRes.status === "fulfilled" && jaRes.value.ok) {
+      ingestList(await jaRes.value.json());
+    }
+
+    apiCatalogLoaded = true;
+  } catch (_) {
+    // Fallback URLs still run if API is unreachable
+  }
+}
+
+// Build front-of-card image URLs only (never card backs)
+function getFrontArtUrls(card) {
+  const rawId = String(card.Id || "").trim();
+  const lowerId = rawId.toLowerCase();
+  const urls = [];
+
+  const matchedBase = tcgdexById.get(lowerId);
+  if (matchedBase) {
+    urls.push(`${matchedBase}/high.webp`, `${matchedBase}/high.png`, `${matchedBase}/low.webp`);
+  }
+
+  if (rawId.includes("-")) {
+    const dashIdx = rawId.lastIndexOf("-");
+    const rawSet = rawId.slice(0, dashIdx).trim();
+    const rawNum = rawId.slice(dashIdx + 1).trim();
+    const numNoZero = stripLeadingZeros(rawNum);
+    const altBase = tcgdexBySetAndNum.get(`${normalizeToken(rawSet)}:${numNoZero}`);
+
+    if (altBase) {
+      urls.push(`${altBase}/high.webp`, `${altBase}/high.png`);
+    }
+
+    if (!rawSet.startsWith("jpn_") && !rawSet.startsWith("scn_")) {
+      const setVariants = new Set([
+        rawSet,
+        rawSet.replace(/([a-z]+)(\d+)pt(\d+)/i, "$1$2.$3"),
+        rawSet.replace(/([a-z]+)(\d+)\.(\d+)/i, "$1$2pt$3")
+      ]);
+      const numVariants = new Set([rawNum, numNoZero]);
+
+      for (const s of setVariants) {
+        for (const n of numVariants) {
+          urls.push(`https://images.pokemontcg.io/${s}/${n}_hires.png`);
+          urls.push(`https://images.pokemontcg.io/${s}/${n}.png`);
+        }
+      }
+    }
+  }
+
+  return [...new Set(urls)];
+}
+
+function createFrontArtElement(card, highPriority = false) {
+  const candidates = getFrontArtUrls(card);
+  let attempt = 0;
 
   const img = document.createElement("img");
-  img.alt = `${card.Name} (${card.Variant || "Normal"})`;
+  img.alt = `${card.Name} card front (${card.Variant || "Normal"})`;
   img.loading = highPriority ? "eager" : "lazy";
+  img.decoding = "async";
+  img.referrerPolicy = "no-referrer";
 
-  function renderFallback() {
-    const fallback = document.createElement("div");
-    fallback.className = "art-fallback";
-    fallback.innerHTML = `
+  function renderFrontCardFrame() {
+    const frame = document.createElement("div");
+    frame.className = "art-fallback";
+    frame.innerHTML = `
+      <span class="fb-front-tag">FRONT ART</span>
       <div class="fb-name">${escapeHtml(card.Name)}</div>
       <div class="fb-set">${escapeHtml(card.Set)} &bull; ${escapeHtml(card.Number)}</div>
+      <div class="fb-variant">${escapeHtml(card.Variant || "Normal")} &bull; ${escapeHtml(card.Rarity || "Card")}</div>
       <div class="fb-id">${escapeHtml(card.Id)}</div>
     `;
-    img.replaceWith(fallback);
+    img.replaceWith(frame);
   }
 
   img.onerror = () => {
-    idx += 1;
-    if (idx < candidates.length) {
-      img.src = candidates[idx];
+    attempt += 1;
+    if (attempt < candidates.length) {
+      img.src = candidates[attempt];
     } else {
-      renderFallback();
+      renderFrontCardFrame();
     }
   };
 
   if (candidates.length > 0) {
     img.src = candidates[0];
   } else {
-    setTimeout(renderFallback, 0);
+    setTimeout(renderFrontCardFrame, 0);
   }
 
   return img;
@@ -133,7 +222,7 @@ function openCardModal(card) {
   zoomHint.textContent = "Click card to enlarge photo";
 
   modalArtWrap.innerHTML = "";
-  modalArtWrap.appendChild(createArtElement(card, true));
+  modalArtWrap.appendChild(createFrontArtElement(card, true));
 
   const orderedKeys = [
     "Series",
@@ -245,7 +334,7 @@ function renderGrid() {
     qtyPill.textContent = `x${card._qty}`;
 
     artFrame.appendChild(qtyPill);
-    artFrame.appendChild(createArtElement(card, false));
+    artFrame.appendChild(createFrontArtElement(card, false));
 
     const info = document.createElement("div");
     info.className = "card-info";
@@ -270,7 +359,11 @@ function renderGrid() {
 async function loadCsv() {
   countBadge.textContent = "Reading dex-collection.csv...";
   try {
-    const response = await fetch(`${CSV_PATH}?t=${Date.now()}`, { cache: "no-store" });
+    const [response] = await Promise.all([
+      fetch(`${CSV_PATH}?t=${Date.now()}`, { cache: "no-store" }),
+      loadTcgdexCatalog()
+    ]);
+
     if (!response.ok) {
       throw new Error(`HTTP ${response.status}`);
     }
@@ -289,7 +382,7 @@ async function loadCsv() {
     statusBox.hidden = false;
     statusBox.innerHTML = `
       <h2>Unable to Read <code>dex-collection.csv</code></h2>
-      <p>Make sure <code>dex-collection.csv</code> is in the same folder as <code>index.html</code> and served over HTTP/HTTPS (GitHub Pages, Cloudflare Pages, or a local dev server).</p>
+      <p>Make sure <code>dex-collection.csv</code> is in the same folder as <code>index.html</code>.</p>
       <p style="margin-top:8px;font-size:0.8rem;color:#f87171;">Details: ${escapeHtml(err.message)}</p>
     `;
   }
