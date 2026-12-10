@@ -1,0 +1,7177 @@
+[
+  {
+    "id": 1,
+    "name": "Bulbasaur",
+    "slug": "bulbasaur",
+    "image": "icons/1.png",
+    "collected": false
+  },
+  {
+    "id": 2,
+    "name": "Ivysaur",
+    "slug": "ivysaur",
+    "image": "icons/2.png",
+    "collected": false
+  },
+  {
+    "id": 3,
+    "name": "Venusaur",
+    "slug": "venusaur",
+    "image": "icons/3.png",
+    "collected": false
+  },
+  {
+    "id": 4,
+    "name": "Charmander",
+    "slug": "charmander",
+    "image": "icons/4.png",
+    "collected": false
+  },
+  {
+    "id": 5,
+    "name": "Charmeleon",
+    "slug": "charmeleon",
+    "image": "icons/5.png",
+    "collected": false
+  },
+  {
+    "id": 6,
+    "name": "Charizard",
+    "slug": "charizard",
+    "image": "icons/6.png",
+    "collected": false
+  },
+  {
+    "id": 7,
+    "name": "Squirtle",
+    "slug": "squirtle",
+    "image": "icons/7.png",
+    "collected": false
+  },
+  {
+    "id": 8,
+    "name": "Wartortle",
+    "slug": "wartortle",
+    "image": "icons/8.png",
+    "collected": false
+  },
+  {
+    "id": 9,
+    "name": "Blastoise",
+    "slug": "blastoise",
+    "image": "icons/9.png",
+    "collected": false
+  },
+  {
+    "id": 10,
+    "name": "Caterpie",
+    "slug": "caterpie",
+    "image": "icons/10.png",
+    "collected": false
+  },
+  {
+    "id": 11,
+    "name": "Metapod",
+    "slug": "metapod",
+    "image": "icons/11.png",
+    "collected": false
+  },
+  {
+    "id": 12,
+    "name": "Butterfree",
+    "slug": "butterfree",
+    "image": "icons/12.png",
+    "collected": false
+  },
+  {
+    "id": 13,
+    "name": "Weedle",
+    "slug": "weedle",
+    "image": "icons/13.png",
+    "collected": false
+  },
+  {
+    "id": 14,
+    "name": "Kakuna",
+    "slug": "kakuna",
+    "image": "icons/14.png",
+    "collected": false
+  },
+  {
+    "id": 15,
+    "name": "Beedrill",
+    "slug": "beedrill",
+    "image": "icons/15.png",
+    "collected": false
+  },
+  {
+    "id": 16,
+    "name": "Pidgey",
+    "slug": "pidgey",
+    "image": "icons/16.png",
+    "collected": false
+  },
+  {
+    "id": 17,
+    "name": "Pidgeotto",
+    "slug": "pidgeotto",
+    "image": "icons/17.png",
+    "collected": false
+  },
+  {
+    "id": 18,
+    "name": "Pidgeot",
+    "slug": "pidgeot",
+    "image": "icons/18.png",
+    "collected": false
+  },
+  {
+    "id": 19,
+    "name": "Rattata",
+    "slug": "rattata",
+    "image": "icons/19.png",
+    "collected": false
+  },
+  {
+    "id": 20,
+    "name": "Raticate",
+    "slug": "raticate",
+    "image": "icons/20.png",
+    "collected": false
+  },
+  {
+    "id": 21,
+    "name": "Spearow",
+    "slug": "spearow",
+    "image": "icons/21.png",
+    "collected": false
+  },
+  {
+    "id": 22,
+    "name": "Fearow",
+    "slug": "fearow",
+    "image": "icons/22.png",
+    "collected": false
+  },
+  {
+    "id": 23,
+    "name": "Ekans",
+    "slug": "ekans",
+    "image": "icons/23.png",
+    "collected": false
+  },
+  {
+    "id": 24,
+    "name": "Arbok",
+    "slug": "arbok",
+    "image": "icons/24.png",
+    "collected": false
+  },
+  {
+    "id": 25,
+    "name": "Pikachu",
+    "slug": "pikachu",
+    "image": "icons/25.png",
+    "collected": false
+  },
+  {
+    "id": 26,
+    "name": "Raichu",
+    "slug": "raichu",
+    "image": "icons/26.png",
+    "collected": false
+  },
+  {
+    "id": 27,
+    "name": "Sandshrew",
+    "slug": "sandshrew",
+    "image": "icons/27.png",
+    "collected": false
+  },
+  {
+    "id": 28,
+    "name": "Sandslash",
+    "slug": "sandslash",
+    "image": "icons/28.png",
+    "collected": false
+  },
+  {
+    "id": 29,
+    "name": "Nidoran F",
+    "slug": "nidoran-f",
+    "image": "icons/29.png",
+    "collected": false
+  },
+  {
+    "id": 30,
+    "name": "Nidorina",
+    "slug": "nidorina",
+    "image": "icons/30.png",
+    "collected": false
+  },
+  {
+    "id": 31,
+    "name": "Nidoqueen",
+    "slug": "nidoqueen",
+    "image": "icons/31.png",
+    "collected": false
+  },
+  {
+    "id": 32,
+    "name": "Nidoran M",
+    "slug": "nidoran-m",
+    "image": "icons/32.png",
+    "collected": false
+  },
+  {
+    "id": 33,
+    "name": "Nidorino",
+    "slug": "nidorino",
+    "image": "icons/33.png",
+    "collected": false
+  },
+  {
+    "id": 34,
+    "name": "Nidoking",
+    "slug": "nidoking",
+    "image": "icons/34.png",
+    "collected": false
+  },
+  {
+    "id": 35,
+    "name": "Clefairy",
+    "slug": "clefairy",
+    "image": "icons/35.png",
+    "collected": false
+  },
+  {
+    "id": 36,
+    "name": "Clefable",
+    "slug": "clefable",
+    "image": "icons/36.png",
+    "collected": false
+  },
+  {
+    "id": 37,
+    "name": "Vulpix",
+    "slug": "vulpix",
+    "image": "icons/37.png",
+    "collected": false
+  },
+  {
+    "id": 38,
+    "name": "Ninetales",
+    "slug": "ninetales",
+    "image": "icons/38.png",
+    "collected": false
+  },
+  {
+    "id": 39,
+    "name": "Jigglypuff",
+    "slug": "jigglypuff",
+    "image": "icons/39.png",
+    "collected": false
+  },
+  {
+    "id": 40,
+    "name": "Wigglytuff",
+    "slug": "wigglytuff",
+    "image": "icons/40.png",
+    "collected": false
+  },
+  {
+    "id": 41,
+    "name": "Zubat",
+    "slug": "zubat",
+    "image": "icons/41.png",
+    "collected": false
+  },
+  {
+    "id": 42,
+    "name": "Golbat",
+    "slug": "golbat",
+    "image": "icons/42.png",
+    "collected": false
+  },
+  {
+    "id": 43,
+    "name": "Oddish",
+    "slug": "oddish",
+    "image": "icons/43.png",
+    "collected": false
+  },
+  {
+    "id": 44,
+    "name": "Gloom",
+    "slug": "gloom",
+    "image": "icons/44.png",
+    "collected": false
+  },
+  {
+    "id": 45,
+    "name": "Vileplume",
+    "slug": "vileplume",
+    "image": "icons/45.png",
+    "collected": false
+  },
+  {
+    "id": 46,
+    "name": "Paras",
+    "slug": "paras",
+    "image": "icons/46.png",
+    "collected": false
+  },
+  {
+    "id": 47,
+    "name": "Parasect",
+    "slug": "parasect",
+    "image": "icons/47.png",
+    "collected": false
+  },
+  {
+    "id": 48,
+    "name": "Venonat",
+    "slug": "venonat",
+    "image": "icons/48.png",
+    "collected": false
+  },
+  {
+    "id": 49,
+    "name": "Venomoth",
+    "slug": "venomoth",
+    "image": "icons/49.png",
+    "collected": false
+  },
+  {
+    "id": 50,
+    "name": "Diglett",
+    "slug": "diglett",
+    "image": "icons/50.png",
+    "collected": false
+  },
+  {
+    "id": 51,
+    "name": "Dugtrio",
+    "slug": "dugtrio",
+    "image": "icons/51.png",
+    "collected": false
+  },
+  {
+    "id": 52,
+    "name": "Meowth",
+    "slug": "meowth",
+    "image": "icons/52.png",
+    "collected": false
+  },
+  {
+    "id": 53,
+    "name": "Persian",
+    "slug": "persian",
+    "image": "icons/53.png",
+    "collected": false
+  },
+  {
+    "id": 54,
+    "name": "Psyduck",
+    "slug": "psyduck",
+    "image": "icons/54.png",
+    "collected": false
+  },
+  {
+    "id": 55,
+    "name": "Golduck",
+    "slug": "golduck",
+    "image": "icons/55.png",
+    "collected": false
+  },
+  {
+    "id": 56,
+    "name": "Mankey",
+    "slug": "mankey",
+    "image": "icons/56.png",
+    "collected": false
+  },
+  {
+    "id": 57,
+    "name": "Primeape",
+    "slug": "primeape",
+    "image": "icons/57.png",
+    "collected": false
+  },
+  {
+    "id": 58,
+    "name": "Growlithe",
+    "slug": "growlithe",
+    "image": "icons/58.png",
+    "collected": false
+  },
+  {
+    "id": 59,
+    "name": "Arcanine",
+    "slug": "arcanine",
+    "image": "icons/59.png",
+    "collected": false
+  },
+  {
+    "id": 60,
+    "name": "Poliwag",
+    "slug": "poliwag",
+    "image": "icons/60.png",
+    "collected": false
+  },
+  {
+    "id": 61,
+    "name": "Poliwhirl",
+    "slug": "poliwhirl",
+    "image": "icons/61.png",
+    "collected": false
+  },
+  {
+    "id": 62,
+    "name": "Poliwrath",
+    "slug": "poliwrath",
+    "image": "icons/62.png",
+    "collected": false
+  },
+  {
+    "id": 63,
+    "name": "Abra",
+    "slug": "abra",
+    "image": "icons/63.png",
+    "collected": false
+  },
+  {
+    "id": 64,
+    "name": "Kadabra",
+    "slug": "kadabra",
+    "image": "icons/64.png",
+    "collected": false
+  },
+  {
+    "id": 65,
+    "name": "Alakazam",
+    "slug": "alakazam",
+    "image": "icons/65.png",
+    "collected": false
+  },
+  {
+    "id": 66,
+    "name": "Machop",
+    "slug": "machop",
+    "image": "icons/66.png",
+    "collected": false
+  },
+  {
+    "id": 67,
+    "name": "Machoke",
+    "slug": "machoke",
+    "image": "icons/67.png",
+    "collected": false
+  },
+  {
+    "id": 68,
+    "name": "Machamp",
+    "slug": "machamp",
+    "image": "icons/68.png",
+    "collected": false
+  },
+  {
+    "id": 69,
+    "name": "Bellsprout",
+    "slug": "bellsprout",
+    "image": "icons/69.png",
+    "collected": false
+  },
+  {
+    "id": 70,
+    "name": "Weepinbell",
+    "slug": "weepinbell",
+    "image": "icons/70.png",
+    "collected": false
+  },
+  {
+    "id": 71,
+    "name": "Victreebel",
+    "slug": "victreebel",
+    "image": "icons/71.png",
+    "collected": false
+  },
+  {
+    "id": 72,
+    "name": "Tentacool",
+    "slug": "tentacool",
+    "image": "icons/72.png",
+    "collected": false
+  },
+  {
+    "id": 73,
+    "name": "Tentacruel",
+    "slug": "tentacruel",
+    "image": "icons/73.png",
+    "collected": false
+  },
+  {
+    "id": 74,
+    "name": "Geodude",
+    "slug": "geodude",
+    "image": "icons/74.png",
+    "collected": false
+  },
+  {
+    "id": 75,
+    "name": "Graveler",
+    "slug": "graveler",
+    "image": "icons/75.png",
+    "collected": false
+  },
+  {
+    "id": 76,
+    "name": "Golem",
+    "slug": "golem",
+    "image": "icons/76.png",
+    "collected": false
+  },
+  {
+    "id": 77,
+    "name": "Ponyta",
+    "slug": "ponyta",
+    "image": "icons/77.png",
+    "collected": false
+  },
+  {
+    "id": 78,
+    "name": "Rapidash",
+    "slug": "rapidash",
+    "image": "icons/78.png",
+    "collected": false
+  },
+  {
+    "id": 79,
+    "name": "Slowpoke",
+    "slug": "slowpoke",
+    "image": "icons/79.png",
+    "collected": false
+  },
+  {
+    "id": 80,
+    "name": "Slowbro",
+    "slug": "slowbro",
+    "image": "icons/80.png",
+    "collected": false
+  },
+  {
+    "id": 81,
+    "name": "Magnemite",
+    "slug": "magnemite",
+    "image": "icons/81.png",
+    "collected": false
+  },
+  {
+    "id": 82,
+    "name": "Magneton",
+    "slug": "magneton",
+    "image": "icons/82.png",
+    "collected": false
+  },
+  {
+    "id": 83,
+    "name": "Farfetchd",
+    "slug": "farfetchd",
+    "image": "icons/83.png",
+    "collected": false
+  },
+  {
+    "id": 84,
+    "name": "Doduo",
+    "slug": "doduo",
+    "image": "icons/84.png",
+    "collected": false
+  },
+  {
+    "id": 85,
+    "name": "Dodrio",
+    "slug": "dodrio",
+    "image": "icons/85.png",
+    "collected": false
+  },
+  {
+    "id": 86,
+    "name": "Seel",
+    "slug": "seel",
+    "image": "icons/86.png",
+    "collected": false
+  },
+  {
+    "id": 87,
+    "name": "Dewgong",
+    "slug": "dewgong",
+    "image": "icons/87.png",
+    "collected": false
+  },
+  {
+    "id": 88,
+    "name": "Grimer",
+    "slug": "grimer",
+    "image": "icons/88.png",
+    "collected": false
+  },
+  {
+    "id": 89,
+    "name": "Muk",
+    "slug": "muk",
+    "image": "icons/89.png",
+    "collected": false
+  },
+  {
+    "id": 90,
+    "name": "Shellder",
+    "slug": "shellder",
+    "image": "icons/90.png",
+    "collected": false
+  },
+  {
+    "id": 91,
+    "name": "Cloyster",
+    "slug": "cloyster",
+    "image": "icons/91.png",
+    "collected": false
+  },
+  {
+    "id": 92,
+    "name": "Gastly",
+    "slug": "gastly",
+    "image": "icons/92.png",
+    "collected": false
+  },
+  {
+    "id": 93,
+    "name": "Haunter",
+    "slug": "haunter",
+    "image": "icons/93.png",
+    "collected": false
+  },
+  {
+    "id": 94,
+    "name": "Gengar",
+    "slug": "gengar",
+    "image": "icons/94.png",
+    "collected": false
+  },
+  {
+    "id": 95,
+    "name": "Onix",
+    "slug": "onix",
+    "image": "icons/95.png",
+    "collected": false
+  },
+  {
+    "id": 96,
+    "name": "Drowzee",
+    "slug": "drowzee",
+    "image": "icons/96.png",
+    "collected": false
+  },
+  {
+    "id": 97,
+    "name": "Hypno",
+    "slug": "hypno",
+    "image": "icons/97.png",
+    "collected": false
+  },
+  {
+    "id": 98,
+    "name": "Krabby",
+    "slug": "krabby",
+    "image": "icons/98.png",
+    "collected": false
+  },
+  {
+    "id": 99,
+    "name": "Kingler",
+    "slug": "kingler",
+    "image": "icons/99.png",
+    "collected": false
+  },
+  {
+    "id": 100,
+    "name": "Voltorb",
+    "slug": "voltorb",
+    "image": "icons/100.png",
+    "collected": false
+  },
+  {
+    "id": 101,
+    "name": "Electrode",
+    "slug": "electrode",
+    "image": "icons/101.png",
+    "collected": false
+  },
+  {
+    "id": 102,
+    "name": "Exeggcute",
+    "slug": "exeggcute",
+    "image": "icons/102.png",
+    "collected": false
+  },
+  {
+    "id": 103,
+    "name": "Exeggutor",
+    "slug": "exeggutor",
+    "image": "icons/103.png",
+    "collected": false
+  },
+  {
+    "id": 104,
+    "name": "Cubone",
+    "slug": "cubone",
+    "image": "icons/104.png",
+    "collected": false
+  },
+  {
+    "id": 105,
+    "name": "Marowak",
+    "slug": "marowak",
+    "image": "icons/105.png",
+    "collected": false
+  },
+  {
+    "id": 106,
+    "name": "Hitmonlee",
+    "slug": "hitmonlee",
+    "image": "icons/106.png",
+    "collected": false
+  },
+  {
+    "id": 107,
+    "name": "Hitmonchan",
+    "slug": "hitmonchan",
+    "image": "icons/107.png",
+    "collected": false
+  },
+  {
+    "id": 108,
+    "name": "Lickitung",
+    "slug": "lickitung",
+    "image": "icons/108.png",
+    "collected": false
+  },
+  {
+    "id": 109,
+    "name": "Koffing",
+    "slug": "koffing",
+    "image": "icons/109.png",
+    "collected": false
+  },
+  {
+    "id": 110,
+    "name": "Weezing",
+    "slug": "weezing",
+    "image": "icons/110.png",
+    "collected": false
+  },
+  {
+    "id": 111,
+    "name": "Rhyhorn",
+    "slug": "rhyhorn",
+    "image": "icons/111.png",
+    "collected": false
+  },
+  {
+    "id": 112,
+    "name": "Rhydon",
+    "slug": "rhydon",
+    "image": "icons/112.png",
+    "collected": false
+  },
+  {
+    "id": 113,
+    "name": "Chansey",
+    "slug": "chansey",
+    "image": "icons/113.png",
+    "collected": false
+  },
+  {
+    "id": 114,
+    "name": "Tangela",
+    "slug": "tangela",
+    "image": "icons/114.png",
+    "collected": false
+  },
+  {
+    "id": 115,
+    "name": "Kangaskhan",
+    "slug": "kangaskhan",
+    "image": "icons/115.png",
+    "collected": false
+  },
+  {
+    "id": 116,
+    "name": "Horsea",
+    "slug": "horsea",
+    "image": "icons/116.png",
+    "collected": false
+  },
+  {
+    "id": 117,
+    "name": "Seadra",
+    "slug": "seadra",
+    "image": "icons/117.png",
+    "collected": false
+  },
+  {
+    "id": 118,
+    "name": "Goldeen",
+    "slug": "goldeen",
+    "image": "icons/118.png",
+    "collected": false
+  },
+  {
+    "id": 119,
+    "name": "Seaking",
+    "slug": "seaking",
+    "image": "icons/119.png",
+    "collected": false
+  },
+  {
+    "id": 120,
+    "name": "Staryu",
+    "slug": "staryu",
+    "image": "icons/120.png",
+    "collected": false
+  },
+  {
+    "id": 121,
+    "name": "Starmie",
+    "slug": "starmie",
+    "image": "icons/121.png",
+    "collected": false
+  },
+  {
+    "id": 122,
+    "name": "Mr Mime",
+    "slug": "mr-mime",
+    "image": "icons/122.png",
+    "collected": false
+  },
+  {
+    "id": 123,
+    "name": "Scyther",
+    "slug": "scyther",
+    "image": "icons/123.png",
+    "collected": false
+  },
+  {
+    "id": 124,
+    "name": "Jynx",
+    "slug": "jynx",
+    "image": "icons/124.png",
+    "collected": false
+  },
+  {
+    "id": 125,
+    "name": "Electabuzz",
+    "slug": "electabuzz",
+    "image": "icons/125.png",
+    "collected": false
+  },
+  {
+    "id": 126,
+    "name": "Magmar",
+    "slug": "magmar",
+    "image": "icons/126.png",
+    "collected": false
+  },
+  {
+    "id": 127,
+    "name": "Pinsir",
+    "slug": "pinsir",
+    "image": "icons/127.png",
+    "collected": false
+  },
+  {
+    "id": 128,
+    "name": "Tauros",
+    "slug": "tauros",
+    "image": "icons/128.png",
+    "collected": false
+  },
+  {
+    "id": 129,
+    "name": "Magikarp",
+    "slug": "magikarp",
+    "image": "icons/129.png",
+    "collected": false
+  },
+  {
+    "id": 130,
+    "name": "Gyarados",
+    "slug": "gyarados",
+    "image": "icons/130.png",
+    "collected": false
+  },
+  {
+    "id": 131,
+    "name": "Lapras",
+    "slug": "lapras",
+    "image": "icons/131.png",
+    "collected": false
+  },
+  {
+    "id": 132,
+    "name": "Ditto",
+    "slug": "ditto",
+    "image": "icons/132.png",
+    "collected": false
+  },
+  {
+    "id": 133,
+    "name": "Eevee",
+    "slug": "eevee",
+    "image": "icons/133.png",
+    "collected": false
+  },
+  {
+    "id": 134,
+    "name": "Vaporeon",
+    "slug": "vaporeon",
+    "image": "icons/134.png",
+    "collected": false
+  },
+  {
+    "id": 135,
+    "name": "Jolteon",
+    "slug": "jolteon",
+    "image": "icons/135.png",
+    "collected": false
+  },
+  {
+    "id": 136,
+    "name": "Flareon",
+    "slug": "flareon",
+    "image": "icons/136.png",
+    "collected": false
+  },
+  {
+    "id": 137,
+    "name": "Porygon",
+    "slug": "porygon",
+    "image": "icons/137.png",
+    "collected": false
+  },
+  {
+    "id": 138,
+    "name": "Omanyte",
+    "slug": "omanyte",
+    "image": "icons/138.png",
+    "collected": false
+  },
+  {
+    "id": 139,
+    "name": "Omastar",
+    "slug": "omastar",
+    "image": "icons/139.png",
+    "collected": false
+  },
+  {
+    "id": 140,
+    "name": "Kabuto",
+    "slug": "kabuto",
+    "image": "icons/140.png",
+    "collected": false
+  },
+  {
+    "id": 141,
+    "name": "Kabutops",
+    "slug": "kabutops",
+    "image": "icons/141.png",
+    "collected": false
+  },
+  {
+    "id": 142,
+    "name": "Aerodactyl",
+    "slug": "aerodactyl",
+    "image": "icons/142.png",
+    "collected": false
+  },
+  {
+    "id": 143,
+    "name": "Snorlax",
+    "slug": "snorlax",
+    "image": "icons/143.png",
+    "collected": false
+  },
+  {
+    "id": 144,
+    "name": "Articuno",
+    "slug": "articuno",
+    "image": "icons/144.png",
+    "collected": false
+  },
+  {
+    "id": 145,
+    "name": "Zapdos",
+    "slug": "zapdos",
+    "image": "icons/145.png",
+    "collected": false
+  },
+  {
+    "id": 146,
+    "name": "Moltres",
+    "slug": "moltres",
+    "image": "icons/146.png",
+    "collected": false
+  },
+  {
+    "id": 147,
+    "name": "Dratini",
+    "slug": "dratini",
+    "image": "icons/147.png",
+    "collected": false
+  },
+  {
+    "id": 148,
+    "name": "Dragonair",
+    "slug": "dragonair",
+    "image": "icons/148.png",
+    "collected": false
+  },
+  {
+    "id": 149,
+    "name": "Dragonite",
+    "slug": "dragonite",
+    "image": "icons/149.png",
+    "collected": false
+  },
+  {
+    "id": 150,
+    "name": "Mewtwo",
+    "slug": "mewtwo",
+    "image": "icons/150.png",
+    "collected": false
+  },
+  {
+    "id": 151,
+    "name": "Mew",
+    "slug": "mew",
+    "image": "icons/151.png",
+    "collected": false
+  },
+  {
+    "id": 152,
+    "name": "Chikorita",
+    "slug": "chikorita",
+    "image": "icons/152.png",
+    "collected": false
+  },
+  {
+    "id": 153,
+    "name": "Bayleef",
+    "slug": "bayleef",
+    "image": "icons/153.png",
+    "collected": false
+  },
+  {
+    "id": 154,
+    "name": "Meganium",
+    "slug": "meganium",
+    "image": "icons/154.png",
+    "collected": false
+  },
+  {
+    "id": 155,
+    "name": "Cyndaquil",
+    "slug": "cyndaquil",
+    "image": "icons/155.png",
+    "collected": false
+  },
+  {
+    "id": 156,
+    "name": "Quilava",
+    "slug": "quilava",
+    "image": "icons/156.png",
+    "collected": false
+  },
+  {
+    "id": 157,
+    "name": "Typhlosion",
+    "slug": "typhlosion",
+    "image": "icons/157.png",
+    "collected": false
+  },
+  {
+    "id": 158,
+    "name": "Totodile",
+    "slug": "totodile",
+    "image": "icons/158.png",
+    "collected": false
+  },
+  {
+    "id": 159,
+    "name": "Croconaw",
+    "slug": "croconaw",
+    "image": "icons/159.png",
+    "collected": false
+  },
+  {
+    "id": 160,
+    "name": "Feraligatr",
+    "slug": "feraligatr",
+    "image": "icons/160.png",
+    "collected": false
+  },
+  {
+    "id": 161,
+    "name": "Sentret",
+    "slug": "sentret",
+    "image": "icons/161.png",
+    "collected": false
+  },
+  {
+    "id": 162,
+    "name": "Furret",
+    "slug": "furret",
+    "image": "icons/162.png",
+    "collected": false
+  },
+  {
+    "id": 163,
+    "name": "Hoothoot",
+    "slug": "hoothoot",
+    "image": "icons/163.png",
+    "collected": false
+  },
+  {
+    "id": 164,
+    "name": "Noctowl",
+    "slug": "noctowl",
+    "image": "icons/164.png",
+    "collected": false
+  },
+  {
+    "id": 165,
+    "name": "Ledyba",
+    "slug": "ledyba",
+    "image": "icons/165.png",
+    "collected": false
+  },
+  {
+    "id": 166,
+    "name": "Ledian",
+    "slug": "ledian",
+    "image": "icons/166.png",
+    "collected": false
+  },
+  {
+    "id": 167,
+    "name": "Spinarak",
+    "slug": "spinarak",
+    "image": "icons/167.png",
+    "collected": false
+  },
+  {
+    "id": 168,
+    "name": "Ariados",
+    "slug": "ariados",
+    "image": "icons/168.png",
+    "collected": false
+  },
+  {
+    "id": 169,
+    "name": "Crobat",
+    "slug": "crobat",
+    "image": "icons/169.png",
+    "collected": false
+  },
+  {
+    "id": 170,
+    "name": "Chinchou",
+    "slug": "chinchou",
+    "image": "icons/170.png",
+    "collected": false
+  },
+  {
+    "id": 171,
+    "name": "Lanturn",
+    "slug": "lanturn",
+    "image": "icons/171.png",
+    "collected": false
+  },
+  {
+    "id": 172,
+    "name": "Pichu",
+    "slug": "pichu",
+    "image": "icons/172.png",
+    "collected": false
+  },
+  {
+    "id": 173,
+    "name": "Cleffa",
+    "slug": "cleffa",
+    "image": "icons/173.png",
+    "collected": false
+  },
+  {
+    "id": 174,
+    "name": "Igglybuff",
+    "slug": "igglybuff",
+    "image": "icons/174.png",
+    "collected": false
+  },
+  {
+    "id": 175,
+    "name": "Togepi",
+    "slug": "togepi",
+    "image": "icons/175.png",
+    "collected": false
+  },
+  {
+    "id": 176,
+    "name": "Togetic",
+    "slug": "togetic",
+    "image": "icons/176.png",
+    "collected": false
+  },
+  {
+    "id": 177,
+    "name": "Natu",
+    "slug": "natu",
+    "image": "icons/177.png",
+    "collected": false
+  },
+  {
+    "id": 178,
+    "name": "Xatu",
+    "slug": "xatu",
+    "image": "icons/178.png",
+    "collected": false
+  },
+  {
+    "id": 179,
+    "name": "Mareep",
+    "slug": "mareep",
+    "image": "icons/179.png",
+    "collected": false
+  },
+  {
+    "id": 180,
+    "name": "Flaaffy",
+    "slug": "flaaffy",
+    "image": "icons/180.png",
+    "collected": false
+  },
+  {
+    "id": 181,
+    "name": "Ampharos",
+    "slug": "ampharos",
+    "image": "icons/181.png",
+    "collected": false
+  },
+  {
+    "id": 182,
+    "name": "Bellossom",
+    "slug": "bellossom",
+    "image": "icons/182.png",
+    "collected": false
+  },
+  {
+    "id": 183,
+    "name": "Marill",
+    "slug": "marill",
+    "image": "icons/183.png",
+    "collected": false
+  },
+  {
+    "id": 184,
+    "name": "Azumarill",
+    "slug": "azumarill",
+    "image": "icons/184.png",
+    "collected": false
+  },
+  {
+    "id": 185,
+    "name": "Sudowoodo",
+    "slug": "sudowoodo",
+    "image": "icons/185.png",
+    "collected": false
+  },
+  {
+    "id": 186,
+    "name": "Politoed",
+    "slug": "politoed",
+    "image": "icons/186.png",
+    "collected": false
+  },
+  {
+    "id": 187,
+    "name": "Hoppip",
+    "slug": "hoppip",
+    "image": "icons/187.png",
+    "collected": false
+  },
+  {
+    "id": 188,
+    "name": "Skiploom",
+    "slug": "skiploom",
+    "image": "icons/188.png",
+    "collected": false
+  },
+  {
+    "id": 189,
+    "name": "Jumpluff",
+    "slug": "jumpluff",
+    "image": "icons/189.png",
+    "collected": false
+  },
+  {
+    "id": 190,
+    "name": "Aipom",
+    "slug": "aipom",
+    "image": "icons/190.png",
+    "collected": false
+  },
+  {
+    "id": 191,
+    "name": "Sunkern",
+    "slug": "sunkern",
+    "image": "icons/191.png",
+    "collected": false
+  },
+  {
+    "id": 192,
+    "name": "Sunflora",
+    "slug": "sunflora",
+    "image": "icons/192.png",
+    "collected": false
+  },
+  {
+    "id": 193,
+    "name": "Yanma",
+    "slug": "yanma",
+    "image": "icons/193.png",
+    "collected": false
+  },
+  {
+    "id": 194,
+    "name": "Wooper",
+    "slug": "wooper",
+    "image": "icons/194.png",
+    "collected": false
+  },
+  {
+    "id": 195,
+    "name": "Quagsire",
+    "slug": "quagsire",
+    "image": "icons/195.png",
+    "collected": false
+  },
+  {
+    "id": 196,
+    "name": "Espeon",
+    "slug": "espeon",
+    "image": "icons/196.png",
+    "collected": false
+  },
+  {
+    "id": 197,
+    "name": "Umbreon",
+    "slug": "umbreon",
+    "image": "icons/197.png",
+    "collected": false
+  },
+  {
+    "id": 198,
+    "name": "Murkrow",
+    "slug": "murkrow",
+    "image": "icons/198.png",
+    "collected": false
+  },
+  {
+    "id": 199,
+    "name": "Slowking",
+    "slug": "slowking",
+    "image": "icons/199.png",
+    "collected": false
+  },
+  {
+    "id": 200,
+    "name": "Misdreavus",
+    "slug": "misdreavus",
+    "image": "icons/200.png",
+    "collected": false
+  },
+  {
+    "id": 201,
+    "name": "Unown",
+    "slug": "unown",
+    "image": "icons/201.png",
+    "collected": false
+  },
+  {
+    "id": 202,
+    "name": "Wobbuffet",
+    "slug": "wobbuffet",
+    "image": "icons/202.png",
+    "collected": false
+  },
+  {
+    "id": 203,
+    "name": "Girafarig",
+    "slug": "girafarig",
+    "image": "icons/203.png",
+    "collected": false
+  },
+  {
+    "id": 204,
+    "name": "Pineco",
+    "slug": "pineco",
+    "image": "icons/204.png",
+    "collected": false
+  },
+  {
+    "id": 205,
+    "name": "Forretress",
+    "slug": "forretress",
+    "image": "icons/205.png",
+    "collected": false
+  },
+  {
+    "id": 206,
+    "name": "Dunsparce",
+    "slug": "dunsparce",
+    "image": "icons/206.png",
+    "collected": false
+  },
+  {
+    "id": 207,
+    "name": "Gligar",
+    "slug": "gligar",
+    "image": "icons/207.png",
+    "collected": false
+  },
+  {
+    "id": 208,
+    "name": "Steelix",
+    "slug": "steelix",
+    "image": "icons/208.png",
+    "collected": false
+  },
+  {
+    "id": 209,
+    "name": "Snubbull",
+    "slug": "snubbull",
+    "image": "icons/209.png",
+    "collected": false
+  },
+  {
+    "id": 210,
+    "name": "Granbull",
+    "slug": "granbull",
+    "image": "icons/210.png",
+    "collected": false
+  },
+  {
+    "id": 211,
+    "name": "Qwilfish",
+    "slug": "qwilfish",
+    "image": "icons/211.png",
+    "collected": false
+  },
+  {
+    "id": 212,
+    "name": "Scizor",
+    "slug": "scizor",
+    "image": "icons/212.png",
+    "collected": false
+  },
+  {
+    "id": 213,
+    "name": "Shuckle",
+    "slug": "shuckle",
+    "image": "icons/213.png",
+    "collected": false
+  },
+  {
+    "id": 214,
+    "name": "Heracross",
+    "slug": "heracross",
+    "image": "icons/214.png",
+    "collected": false
+  },
+  {
+    "id": 215,
+    "name": "Sneasel",
+    "slug": "sneasel",
+    "image": "icons/215.png",
+    "collected": false
+  },
+  {
+    "id": 216,
+    "name": "Teddiursa",
+    "slug": "teddiursa",
+    "image": "icons/216.png",
+    "collected": false
+  },
+  {
+    "id": 217,
+    "name": "Ursaring",
+    "slug": "ursaring",
+    "image": "icons/217.png",
+    "collected": false
+  },
+  {
+    "id": 218,
+    "name": "Slugma",
+    "slug": "slugma",
+    "image": "icons/218.png",
+    "collected": false
+  },
+  {
+    "id": 219,
+    "name": "Magcargo",
+    "slug": "magcargo",
+    "image": "icons/219.png",
+    "collected": false
+  },
+  {
+    "id": 220,
+    "name": "Swinub",
+    "slug": "swinub",
+    "image": "icons/220.png",
+    "collected": false
+  },
+  {
+    "id": 221,
+    "name": "Piloswine",
+    "slug": "piloswine",
+    "image": "icons/221.png",
+    "collected": false
+  },
+  {
+    "id": 222,
+    "name": "Corsola",
+    "slug": "corsola",
+    "image": "icons/222.png",
+    "collected": false
+  },
+  {
+    "id": 223,
+    "name": "Remoraid",
+    "slug": "remoraid",
+    "image": "icons/223.png",
+    "collected": false
+  },
+  {
+    "id": 224,
+    "name": "Octillery",
+    "slug": "octillery",
+    "image": "icons/224.png",
+    "collected": false
+  },
+  {
+    "id": 225,
+    "name": "Delibird",
+    "slug": "delibird",
+    "image": "icons/225.png",
+    "collected": false
+  },
+  {
+    "id": 226,
+    "name": "Mantine",
+    "slug": "mantine",
+    "image": "icons/226.png",
+    "collected": false
+  },
+  {
+    "id": 227,
+    "name": "Skarmory",
+    "slug": "skarmory",
+    "image": "icons/227.png",
+    "collected": false
+  },
+  {
+    "id": 228,
+    "name": "Houndour",
+    "slug": "houndour",
+    "image": "icons/228.png",
+    "collected": false
+  },
+  {
+    "id": 229,
+    "name": "Houndoom",
+    "slug": "houndoom",
+    "image": "icons/229.png",
+    "collected": false
+  },
+  {
+    "id": 230,
+    "name": "Kingdra",
+    "slug": "kingdra",
+    "image": "icons/230.png",
+    "collected": false
+  },
+  {
+    "id": 231,
+    "name": "Phanpy",
+    "slug": "phanpy",
+    "image": "icons/231.png",
+    "collected": false
+  },
+  {
+    "id": 232,
+    "name": "Donphan",
+    "slug": "donphan",
+    "image": "icons/232.png",
+    "collected": false
+  },
+  {
+    "id": 233,
+    "name": "Porygon2",
+    "slug": "porygon2",
+    "image": "icons/233.png",
+    "collected": false
+  },
+  {
+    "id": 234,
+    "name": "Stantler",
+    "slug": "stantler",
+    "image": "icons/234.png",
+    "collected": false
+  },
+  {
+    "id": 235,
+    "name": "Smeargle",
+    "slug": "smeargle",
+    "image": "icons/235.png",
+    "collected": false
+  },
+  {
+    "id": 236,
+    "name": "Tyrogue",
+    "slug": "tyrogue",
+    "image": "icons/236.png",
+    "collected": false
+  },
+  {
+    "id": 237,
+    "name": "Hitmontop",
+    "slug": "hitmontop",
+    "image": "icons/237.png",
+    "collected": false
+  },
+  {
+    "id": 238,
+    "name": "Smoochum",
+    "slug": "smoochum",
+    "image": "icons/238.png",
+    "collected": false
+  },
+  {
+    "id": 239,
+    "name": "Elekid",
+    "slug": "elekid",
+    "image": "icons/239.png",
+    "collected": false
+  },
+  {
+    "id": 240,
+    "name": "Magby",
+    "slug": "magby",
+    "image": "icons/240.png",
+    "collected": false
+  },
+  {
+    "id": 241,
+    "name": "Miltank",
+    "slug": "miltank",
+    "image": "icons/241.png",
+    "collected": false
+  },
+  {
+    "id": 242,
+    "name": "Blissey",
+    "slug": "blissey",
+    "image": "icons/242.png",
+    "collected": false
+  },
+  {
+    "id": 243,
+    "name": "Raikou",
+    "slug": "raikou",
+    "image": "icons/243.png",
+    "collected": false
+  },
+  {
+    "id": 244,
+    "name": "Entei",
+    "slug": "entei",
+    "image": "icons/244.png",
+    "collected": false
+  },
+  {
+    "id": 245,
+    "name": "Suicune",
+    "slug": "suicune",
+    "image": "icons/245.png",
+    "collected": false
+  },
+  {
+    "id": 246,
+    "name": "Larvitar",
+    "slug": "larvitar",
+    "image": "icons/246.png",
+    "collected": false
+  },
+  {
+    "id": 247,
+    "name": "Pupitar",
+    "slug": "pupitar",
+    "image": "icons/247.png",
+    "collected": false
+  },
+  {
+    "id": 248,
+    "name": "Tyranitar",
+    "slug": "tyranitar",
+    "image": "icons/248.png",
+    "collected": false
+  },
+  {
+    "id": 249,
+    "name": "Lugia",
+    "slug": "lugia",
+    "image": "icons/249.png",
+    "collected": false
+  },
+  {
+    "id": 250,
+    "name": "Ho Oh",
+    "slug": "ho-oh",
+    "image": "icons/250.png",
+    "collected": false
+  },
+  {
+    "id": 251,
+    "name": "Celebi",
+    "slug": "celebi",
+    "image": "icons/251.png",
+    "collected": false
+  },
+  {
+    "id": 252,
+    "name": "Treecko",
+    "slug": "treecko",
+    "image": "icons/252.png",
+    "collected": false
+  },
+  {
+    "id": 253,
+    "name": "Grovyle",
+    "slug": "grovyle",
+    "image": "icons/253.png",
+    "collected": false
+  },
+  {
+    "id": 254,
+    "name": "Sceptile",
+    "slug": "sceptile",
+    "image": "icons/254.png",
+    "collected": false
+  },
+  {
+    "id": 255,
+    "name": "Torchic",
+    "slug": "torchic",
+    "image": "icons/255.png",
+    "collected": false
+  },
+  {
+    "id": 256,
+    "name": "Combusken",
+    "slug": "combusken",
+    "image": "icons/256.png",
+    "collected": false
+  },
+  {
+    "id": 257,
+    "name": "Blaziken",
+    "slug": "blaziken",
+    "image": "icons/257.png",
+    "collected": false
+  },
+  {
+    "id": 258,
+    "name": "Mudkip",
+    "slug": "mudkip",
+    "image": "icons/258.png",
+    "collected": false
+  },
+  {
+    "id": 259,
+    "name": "Marshtomp",
+    "slug": "marshtomp",
+    "image": "icons/259.png",
+    "collected": false
+  },
+  {
+    "id": 260,
+    "name": "Swampert",
+    "slug": "swampert",
+    "image": "icons/260.png",
+    "collected": false
+  },
+  {
+    "id": 261,
+    "name": "Poochyena",
+    "slug": "poochyena",
+    "image": "icons/261.png",
+    "collected": false
+  },
+  {
+    "id": 262,
+    "name": "Mightyena",
+    "slug": "mightyena",
+    "image": "icons/262.png",
+    "collected": false
+  },
+  {
+    "id": 263,
+    "name": "Zigzagoon",
+    "slug": "zigzagoon",
+    "image": "icons/263.png",
+    "collected": false
+  },
+  {
+    "id": 264,
+    "name": "Linoone",
+    "slug": "linoone",
+    "image": "icons/264.png",
+    "collected": false
+  },
+  {
+    "id": 265,
+    "name": "Wurmple",
+    "slug": "wurmple",
+    "image": "icons/265.png",
+    "collected": false
+  },
+  {
+    "id": 266,
+    "name": "Silcoon",
+    "slug": "silcoon",
+    "image": "icons/266.png",
+    "collected": false
+  },
+  {
+    "id": 267,
+    "name": "Beautifly",
+    "slug": "beautifly",
+    "image": "icons/267.png",
+    "collected": false
+  },
+  {
+    "id": 268,
+    "name": "Cascoon",
+    "slug": "cascoon",
+    "image": "icons/268.png",
+    "collected": false
+  },
+  {
+    "id": 269,
+    "name": "Dustox",
+    "slug": "dustox",
+    "image": "icons/269.png",
+    "collected": false
+  },
+  {
+    "id": 270,
+    "name": "Lotad",
+    "slug": "lotad",
+    "image": "icons/270.png",
+    "collected": false
+  },
+  {
+    "id": 271,
+    "name": "Lombre",
+    "slug": "lombre",
+    "image": "icons/271.png",
+    "collected": false
+  },
+  {
+    "id": 272,
+    "name": "Ludicolo",
+    "slug": "ludicolo",
+    "image": "icons/272.png",
+    "collected": false
+  },
+  {
+    "id": 273,
+    "name": "Seedot",
+    "slug": "seedot",
+    "image": "icons/273.png",
+    "collected": false
+  },
+  {
+    "id": 274,
+    "name": "Nuzleaf",
+    "slug": "nuzleaf",
+    "image": "icons/274.png",
+    "collected": false
+  },
+  {
+    "id": 275,
+    "name": "Shiftry",
+    "slug": "shiftry",
+    "image": "icons/275.png",
+    "collected": false
+  },
+  {
+    "id": 276,
+    "name": "Taillow",
+    "slug": "taillow",
+    "image": "icons/276.png",
+    "collected": false
+  },
+  {
+    "id": 277,
+    "name": "Swellow",
+    "slug": "swellow",
+    "image": "icons/277.png",
+    "collected": false
+  },
+  {
+    "id": 278,
+    "name": "Wingull",
+    "slug": "wingull",
+    "image": "icons/278.png",
+    "collected": false
+  },
+  {
+    "id": 279,
+    "name": "Pelipper",
+    "slug": "pelipper",
+    "image": "icons/279.png",
+    "collected": false
+  },
+  {
+    "id": 280,
+    "name": "Ralts",
+    "slug": "ralts",
+    "image": "icons/280.png",
+    "collected": false
+  },
+  {
+    "id": 281,
+    "name": "Kirlia",
+    "slug": "kirlia",
+    "image": "icons/281.png",
+    "collected": false
+  },
+  {
+    "id": 282,
+    "name": "Gardevoir",
+    "slug": "gardevoir",
+    "image": "icons/282.png",
+    "collected": false
+  },
+  {
+    "id": 283,
+    "name": "Surskit",
+    "slug": "surskit",
+    "image": "icons/283.png",
+    "collected": false
+  },
+  {
+    "id": 284,
+    "name": "Masquerain",
+    "slug": "masquerain",
+    "image": "icons/284.png",
+    "collected": false
+  },
+  {
+    "id": 285,
+    "name": "Shroomish",
+    "slug": "shroomish",
+    "image": "icons/285.png",
+    "collected": false
+  },
+  {
+    "id": 286,
+    "name": "Breloom",
+    "slug": "breloom",
+    "image": "icons/286.png",
+    "collected": false
+  },
+  {
+    "id": 287,
+    "name": "Slakoth",
+    "slug": "slakoth",
+    "image": "icons/287.png",
+    "collected": false
+  },
+  {
+    "id": 288,
+    "name": "Vigoroth",
+    "slug": "vigoroth",
+    "image": "icons/288.png",
+    "collected": false
+  },
+  {
+    "id": 289,
+    "name": "Slaking",
+    "slug": "slaking",
+    "image": "icons/289.png",
+    "collected": false
+  },
+  {
+    "id": 290,
+    "name": "Nincada",
+    "slug": "nincada",
+    "image": "icons/290.png",
+    "collected": false
+  },
+  {
+    "id": 291,
+    "name": "Ninjask",
+    "slug": "ninjask",
+    "image": "icons/291.png",
+    "collected": false
+  },
+  {
+    "id": 292,
+    "name": "Shedinja",
+    "slug": "shedinja",
+    "image": "icons/292.png",
+    "collected": false
+  },
+  {
+    "id": 293,
+    "name": "Whismur",
+    "slug": "whismur",
+    "image": "icons/293.png",
+    "collected": false
+  },
+  {
+    "id": 294,
+    "name": "Loudred",
+    "slug": "loudred",
+    "image": "icons/294.png",
+    "collected": false
+  },
+  {
+    "id": 295,
+    "name": "Exploud",
+    "slug": "exploud",
+    "image": "icons/295.png",
+    "collected": false
+  },
+  {
+    "id": 296,
+    "name": "Makuhita",
+    "slug": "makuhita",
+    "image": "icons/296.png",
+    "collected": false
+  },
+  {
+    "id": 297,
+    "name": "Hariyama",
+    "slug": "hariyama",
+    "image": "icons/297.png",
+    "collected": false
+  },
+  {
+    "id": 298,
+    "name": "Azurill",
+    "slug": "azurill",
+    "image": "icons/298.png",
+    "collected": false
+  },
+  {
+    "id": 299,
+    "name": "Nosepass",
+    "slug": "nosepass",
+    "image": "icons/299.png",
+    "collected": false
+  },
+  {
+    "id": 300,
+    "name": "Skitty",
+    "slug": "skitty",
+    "image": "icons/300.png",
+    "collected": false
+  },
+  {
+    "id": 301,
+    "name": "Delcatty",
+    "slug": "delcatty",
+    "image": "icons/301.png",
+    "collected": false
+  },
+  {
+    "id": 302,
+    "name": "Sableye",
+    "slug": "sableye",
+    "image": "icons/302.png",
+    "collected": false
+  },
+  {
+    "id": 303,
+    "name": "Mawile",
+    "slug": "mawile",
+    "image": "icons/303.png",
+    "collected": false
+  },
+  {
+    "id": 304,
+    "name": "Aron",
+    "slug": "aron",
+    "image": "icons/304.png",
+    "collected": false
+  },
+  {
+    "id": 305,
+    "name": "Lairon",
+    "slug": "lairon",
+    "image": "icons/305.png",
+    "collected": false
+  },
+  {
+    "id": 306,
+    "name": "Aggron",
+    "slug": "aggron",
+    "image": "icons/306.png",
+    "collected": false
+  },
+  {
+    "id": 307,
+    "name": "Meditite",
+    "slug": "meditite",
+    "image": "icons/307.png",
+    "collected": false
+  },
+  {
+    "id": 308,
+    "name": "Medicham",
+    "slug": "medicham",
+    "image": "icons/308.png",
+    "collected": false
+  },
+  {
+    "id": 309,
+    "name": "Electrike",
+    "slug": "electrike",
+    "image": "icons/309.png",
+    "collected": false
+  },
+  {
+    "id": 310,
+    "name": "Manectric",
+    "slug": "manectric",
+    "image": "icons/310.png",
+    "collected": false
+  },
+  {
+    "id": 311,
+    "name": "Plusle",
+    "slug": "plusle",
+    "image": "icons/311.png",
+    "collected": false
+  },
+  {
+    "id": 312,
+    "name": "Minun",
+    "slug": "minun",
+    "image": "icons/312.png",
+    "collected": false
+  },
+  {
+    "id": 313,
+    "name": "Volbeat",
+    "slug": "volbeat",
+    "image": "icons/313.png",
+    "collected": false
+  },
+  {
+    "id": 314,
+    "name": "Illumise",
+    "slug": "illumise",
+    "image": "icons/314.png",
+    "collected": false
+  },
+  {
+    "id": 315,
+    "name": "Roselia",
+    "slug": "roselia",
+    "image": "icons/315.png",
+    "collected": false
+  },
+  {
+    "id": 316,
+    "name": "Gulpin",
+    "slug": "gulpin",
+    "image": "icons/316.png",
+    "collected": false
+  },
+  {
+    "id": 317,
+    "name": "Swalot",
+    "slug": "swalot",
+    "image": "icons/317.png",
+    "collected": false
+  },
+  {
+    "id": 318,
+    "name": "Carvanha",
+    "slug": "carvanha",
+    "image": "icons/318.png",
+    "collected": false
+  },
+  {
+    "id": 319,
+    "name": "Sharpedo",
+    "slug": "sharpedo",
+    "image": "icons/319.png",
+    "collected": false
+  },
+  {
+    "id": 320,
+    "name": "Wailmer",
+    "slug": "wailmer",
+    "image": "icons/320.png",
+    "collected": false
+  },
+  {
+    "id": 321,
+    "name": "Wailord",
+    "slug": "wailord",
+    "image": "icons/321.png",
+    "collected": false
+  },
+  {
+    "id": 322,
+    "name": "Numel",
+    "slug": "numel",
+    "image": "icons/322.png",
+    "collected": false
+  },
+  {
+    "id": 323,
+    "name": "Camerupt",
+    "slug": "camerupt",
+    "image": "icons/323.png",
+    "collected": false
+  },
+  {
+    "id": 324,
+    "name": "Torkoal",
+    "slug": "torkoal",
+    "image": "icons/324.png",
+    "collected": false
+  },
+  {
+    "id": 325,
+    "name": "Spoink",
+    "slug": "spoink",
+    "image": "icons/325.png",
+    "collected": false
+  },
+  {
+    "id": 326,
+    "name": "Grumpig",
+    "slug": "grumpig",
+    "image": "icons/326.png",
+    "collected": false
+  },
+  {
+    "id": 327,
+    "name": "Spinda",
+    "slug": "spinda",
+    "image": "icons/327.png",
+    "collected": false
+  },
+  {
+    "id": 328,
+    "name": "Trapinch",
+    "slug": "trapinch",
+    "image": "icons/328.png",
+    "collected": false
+  },
+  {
+    "id": 329,
+    "name": "Vibrava",
+    "slug": "vibrava",
+    "image": "icons/329.png",
+    "collected": false
+  },
+  {
+    "id": 330,
+    "name": "Flygon",
+    "slug": "flygon",
+    "image": "icons/330.png",
+    "collected": false
+  },
+  {
+    "id": 331,
+    "name": "Cacnea",
+    "slug": "cacnea",
+    "image": "icons/331.png",
+    "collected": false
+  },
+  {
+    "id": 332,
+    "name": "Cacturne",
+    "slug": "cacturne",
+    "image": "icons/332.png",
+    "collected": false
+  },
+  {
+    "id": 333,
+    "name": "Swablu",
+    "slug": "swablu",
+    "image": "icons/333.png",
+    "collected": false
+  },
+  {
+    "id": 334,
+    "name": "Altaria",
+    "slug": "altaria",
+    "image": "icons/334.png",
+    "collected": false
+  },
+  {
+    "id": 335,
+    "name": "Zangoose",
+    "slug": "zangoose",
+    "image": "icons/335.png",
+    "collected": false
+  },
+  {
+    "id": 336,
+    "name": "Seviper",
+    "slug": "seviper",
+    "image": "icons/336.png",
+    "collected": false
+  },
+  {
+    "id": 337,
+    "name": "Lunatone",
+    "slug": "lunatone",
+    "image": "icons/337.png",
+    "collected": false
+  },
+  {
+    "id": 338,
+    "name": "Solrock",
+    "slug": "solrock",
+    "image": "icons/338.png",
+    "collected": false
+  },
+  {
+    "id": 339,
+    "name": "Barboach",
+    "slug": "barboach",
+    "image": "icons/339.png",
+    "collected": false
+  },
+  {
+    "id": 340,
+    "name": "Whiscash",
+    "slug": "whiscash",
+    "image": "icons/340.png",
+    "collected": false
+  },
+  {
+    "id": 341,
+    "name": "Corphish",
+    "slug": "corphish",
+    "image": "icons/341.png",
+    "collected": false
+  },
+  {
+    "id": 342,
+    "name": "Crawdaunt",
+    "slug": "crawdaunt",
+    "image": "icons/342.png",
+    "collected": false
+  },
+  {
+    "id": 343,
+    "name": "Baltoy",
+    "slug": "baltoy",
+    "image": "icons/343.png",
+    "collected": false
+  },
+  {
+    "id": 344,
+    "name": "Claydol",
+    "slug": "claydol",
+    "image": "icons/344.png",
+    "collected": false
+  },
+  {
+    "id": 345,
+    "name": "Lileep",
+    "slug": "lileep",
+    "image": "icons/345.png",
+    "collected": false
+  },
+  {
+    "id": 346,
+    "name": "Cradily",
+    "slug": "cradily",
+    "image": "icons/346.png",
+    "collected": false
+  },
+  {
+    "id": 347,
+    "name": "Anorith",
+    "slug": "anorith",
+    "image": "icons/347.png",
+    "collected": false
+  },
+  {
+    "id": 348,
+    "name": "Armaldo",
+    "slug": "armaldo",
+    "image": "icons/348.png",
+    "collected": false
+  },
+  {
+    "id": 349,
+    "name": "Feebas",
+    "slug": "feebas",
+    "image": "icons/349.png",
+    "collected": false
+  },
+  {
+    "id": 350,
+    "name": "Milotic",
+    "slug": "milotic",
+    "image": "icons/350.png",
+    "collected": false
+  },
+  {
+    "id": 351,
+    "name": "Castform",
+    "slug": "castform",
+    "image": "icons/351.png",
+    "collected": false
+  },
+  {
+    "id": 352,
+    "name": "Kecleon",
+    "slug": "kecleon",
+    "image": "icons/352.png",
+    "collected": false
+  },
+  {
+    "id": 353,
+    "name": "Shuppet",
+    "slug": "shuppet",
+    "image": "icons/353.png",
+    "collected": false
+  },
+  {
+    "id": 354,
+    "name": "Banette",
+    "slug": "banette",
+    "image": "icons/354.png",
+    "collected": false
+  },
+  {
+    "id": 355,
+    "name": "Duskull",
+    "slug": "duskull",
+    "image": "icons/355.png",
+    "collected": false
+  },
+  {
+    "id": 356,
+    "name": "Dusclops",
+    "slug": "dusclops",
+    "image": "icons/356.png",
+    "collected": false
+  },
+  {
+    "id": 357,
+    "name": "Tropius",
+    "slug": "tropius",
+    "image": "icons/357.png",
+    "collected": false
+  },
+  {
+    "id": 358,
+    "name": "Chimecho",
+    "slug": "chimecho",
+    "image": "icons/358.png",
+    "collected": false
+  },
+  {
+    "id": 359,
+    "name": "Absol",
+    "slug": "absol",
+    "image": "icons/359.png",
+    "collected": false
+  },
+  {
+    "id": 360,
+    "name": "Wynaut",
+    "slug": "wynaut",
+    "image": "icons/360.png",
+    "collected": false
+  },
+  {
+    "id": 361,
+    "name": "Snorunt",
+    "slug": "snorunt",
+    "image": "icons/361.png",
+    "collected": false
+  },
+  {
+    "id": 362,
+    "name": "Glalie",
+    "slug": "glalie",
+    "image": "icons/362.png",
+    "collected": false
+  },
+  {
+    "id": 363,
+    "name": "Spheal",
+    "slug": "spheal",
+    "image": "icons/363.png",
+    "collected": false
+  },
+  {
+    "id": 364,
+    "name": "Sealeo",
+    "slug": "sealeo",
+    "image": "icons/364.png",
+    "collected": false
+  },
+  {
+    "id": 365,
+    "name": "Walrein",
+    "slug": "walrein",
+    "image": "icons/365.png",
+    "collected": false
+  },
+  {
+    "id": 366,
+    "name": "Clamperl",
+    "slug": "clamperl",
+    "image": "icons/366.png",
+    "collected": false
+  },
+  {
+    "id": 367,
+    "name": "Huntail",
+    "slug": "huntail",
+    "image": "icons/367.png",
+    "collected": false
+  },
+  {
+    "id": 368,
+    "name": "Gorebyss",
+    "slug": "gorebyss",
+    "image": "icons/368.png",
+    "collected": false
+  },
+  {
+    "id": 369,
+    "name": "Relicanth",
+    "slug": "relicanth",
+    "image": "icons/369.png",
+    "collected": false
+  },
+  {
+    "id": 370,
+    "name": "Luvdisc",
+    "slug": "luvdisc",
+    "image": "icons/370.png",
+    "collected": false
+  },
+  {
+    "id": 371,
+    "name": "Bagon",
+    "slug": "bagon",
+    "image": "icons/371.png",
+    "collected": false
+  },
+  {
+    "id": 372,
+    "name": "Shelgon",
+    "slug": "shelgon",
+    "image": "icons/372.png",
+    "collected": false
+  },
+  {
+    "id": 373,
+    "name": "Salamence",
+    "slug": "salamence",
+    "image": "icons/373.png",
+    "collected": false
+  },
+  {
+    "id": 374,
+    "name": "Beldum",
+    "slug": "beldum",
+    "image": "icons/374.png",
+    "collected": false
+  },
+  {
+    "id": 375,
+    "name": "Metang",
+    "slug": "metang",
+    "image": "icons/375.png",
+    "collected": false
+  },
+  {
+    "id": 376,
+    "name": "Metagross",
+    "slug": "metagross",
+    "image": "icons/376.png",
+    "collected": false
+  },
+  {
+    "id": 377,
+    "name": "Regirock",
+    "slug": "regirock",
+    "image": "icons/377.png",
+    "collected": false
+  },
+  {
+    "id": 378,
+    "name": "Regice",
+    "slug": "regice",
+    "image": "icons/378.png",
+    "collected": false
+  },
+  {
+    "id": 379,
+    "name": "Registeel",
+    "slug": "registeel",
+    "image": "icons/379.png",
+    "collected": false
+  },
+  {
+    "id": 380,
+    "name": "Latias",
+    "slug": "latias",
+    "image": "icons/380.png",
+    "collected": false
+  },
+  {
+    "id": 381,
+    "name": "Latios",
+    "slug": "latios",
+    "image": "icons/381.png",
+    "collected": false
+  },
+  {
+    "id": 382,
+    "name": "Kyogre",
+    "slug": "kyogre",
+    "image": "icons/382.png",
+    "collected": false
+  },
+  {
+    "id": 383,
+    "name": "Groudon",
+    "slug": "groudon",
+    "image": "icons/383.png",
+    "collected": false
+  },
+  {
+    "id": 384,
+    "name": "Rayquaza",
+    "slug": "rayquaza",
+    "image": "icons/384.png",
+    "collected": false
+  },
+  {
+    "id": 385,
+    "name": "Jirachi",
+    "slug": "jirachi",
+    "image": "icons/385.png",
+    "collected": false
+  },
+  {
+    "id": 386,
+    "name": "Deoxys Normal",
+    "slug": "deoxys-normal",
+    "image": "icons/386.png",
+    "collected": false
+  },
+  {
+    "id": 387,
+    "name": "Turtwig",
+    "slug": "turtwig",
+    "image": "icons/387.png",
+    "collected": false
+  },
+  {
+    "id": 388,
+    "name": "Grotle",
+    "slug": "grotle",
+    "image": "icons/388.png",
+    "collected": false
+  },
+  {
+    "id": 389,
+    "name": "Torterra",
+    "slug": "torterra",
+    "image": "icons/389.png",
+    "collected": false
+  },
+  {
+    "id": 390,
+    "name": "Chimchar",
+    "slug": "chimchar",
+    "image": "icons/390.png",
+    "collected": false
+  },
+  {
+    "id": 391,
+    "name": "Monferno",
+    "slug": "monferno",
+    "image": "icons/391.png",
+    "collected": false
+  },
+  {
+    "id": 392,
+    "name": "Infernape",
+    "slug": "infernape",
+    "image": "icons/392.png",
+    "collected": false
+  },
+  {
+    "id": 393,
+    "name": "Piplup",
+    "slug": "piplup",
+    "image": "icons/393.png",
+    "collected": false
+  },
+  {
+    "id": 394,
+    "name": "Prinplup",
+    "slug": "prinplup",
+    "image": "icons/394.png",
+    "collected": false
+  },
+  {
+    "id": 395,
+    "name": "Empoleon",
+    "slug": "empoleon",
+    "image": "icons/395.png",
+    "collected": false
+  },
+  {
+    "id": 396,
+    "name": "Starly",
+    "slug": "starly",
+    "image": "icons/396.png",
+    "collected": false
+  },
+  {
+    "id": 397,
+    "name": "Staravia",
+    "slug": "staravia",
+    "image": "icons/397.png",
+    "collected": false
+  },
+  {
+    "id": 398,
+    "name": "Staraptor",
+    "slug": "staraptor",
+    "image": "icons/398.png",
+    "collected": false
+  },
+  {
+    "id": 399,
+    "name": "Bidoof",
+    "slug": "bidoof",
+    "image": "icons/399.png",
+    "collected": false
+  },
+  {
+    "id": 400,
+    "name": "Bibarel",
+    "slug": "bibarel",
+    "image": "icons/400.png",
+    "collected": false
+  },
+  {
+    "id": 401,
+    "name": "Kricketot",
+    "slug": "kricketot",
+    "image": "icons/401.png",
+    "collected": false
+  },
+  {
+    "id": 402,
+    "name": "Kricketune",
+    "slug": "kricketune",
+    "image": "icons/402.png",
+    "collected": false
+  },
+  {
+    "id": 403,
+    "name": "Shinx",
+    "slug": "shinx",
+    "image": "icons/403.png",
+    "collected": false
+  },
+  {
+    "id": 404,
+    "name": "Luxio",
+    "slug": "luxio",
+    "image": "icons/404.png",
+    "collected": false
+  },
+  {
+    "id": 405,
+    "name": "Luxray",
+    "slug": "luxray",
+    "image": "icons/405.png",
+    "collected": false
+  },
+  {
+    "id": 406,
+    "name": "Budew",
+    "slug": "budew",
+    "image": "icons/406.png",
+    "collected": false
+  },
+  {
+    "id": 407,
+    "name": "Roserade",
+    "slug": "roserade",
+    "image": "icons/407.png",
+    "collected": false
+  },
+  {
+    "id": 408,
+    "name": "Cranidos",
+    "slug": "cranidos",
+    "image": "icons/408.png",
+    "collected": false
+  },
+  {
+    "id": 409,
+    "name": "Rampardos",
+    "slug": "rampardos",
+    "image": "icons/409.png",
+    "collected": false
+  },
+  {
+    "id": 410,
+    "name": "Shieldon",
+    "slug": "shieldon",
+    "image": "icons/410.png",
+    "collected": false
+  },
+  {
+    "id": 411,
+    "name": "Bastiodon",
+    "slug": "bastiodon",
+    "image": "icons/411.png",
+    "collected": false
+  },
+  {
+    "id": 412,
+    "name": "Burmy",
+    "slug": "burmy",
+    "image": "icons/412.png",
+    "collected": false
+  },
+  {
+    "id": 413,
+    "name": "Wormadam Plant",
+    "slug": "wormadam-plant",
+    "image": "icons/413.png",
+    "collected": false
+  },
+  {
+    "id": 414,
+    "name": "Mothim",
+    "slug": "mothim",
+    "image": "icons/414.png",
+    "collected": false
+  },
+  {
+    "id": 415,
+    "name": "Combee",
+    "slug": "combee",
+    "image": "icons/415.png",
+    "collected": false
+  },
+  {
+    "id": 416,
+    "name": "Vespiquen",
+    "slug": "vespiquen",
+    "image": "icons/416.png",
+    "collected": false
+  },
+  {
+    "id": 417,
+    "name": "Pachirisu",
+    "slug": "pachirisu",
+    "image": "icons/417.png",
+    "collected": false
+  },
+  {
+    "id": 418,
+    "name": "Buizel",
+    "slug": "buizel",
+    "image": "icons/418.png",
+    "collected": false
+  },
+  {
+    "id": 419,
+    "name": "Floatzel",
+    "slug": "floatzel",
+    "image": "icons/419.png",
+    "collected": false
+  },
+  {
+    "id": 420,
+    "name": "Cherubi",
+    "slug": "cherubi",
+    "image": "icons/420.png",
+    "collected": false
+  },
+  {
+    "id": 421,
+    "name": "Cherrim",
+    "slug": "cherrim",
+    "image": "icons/421.png",
+    "collected": false
+  },
+  {
+    "id": 422,
+    "name": "Shellos",
+    "slug": "shellos",
+    "image": "icons/422.png",
+    "collected": false
+  },
+  {
+    "id": 423,
+    "name": "Gastrodon",
+    "slug": "gastrodon",
+    "image": "icons/423.png",
+    "collected": false
+  },
+  {
+    "id": 424,
+    "name": "Ambipom",
+    "slug": "ambipom",
+    "image": "icons/424.png",
+    "collected": false
+  },
+  {
+    "id": 425,
+    "name": "Drifloon",
+    "slug": "drifloon",
+    "image": "icons/425.png",
+    "collected": false
+  },
+  {
+    "id": 426,
+    "name": "Drifblim",
+    "slug": "drifblim",
+    "image": "icons/426.png",
+    "collected": false
+  },
+  {
+    "id": 427,
+    "name": "Buneary",
+    "slug": "buneary",
+    "image": "icons/427.png",
+    "collected": false
+  },
+  {
+    "id": 428,
+    "name": "Lopunny",
+    "slug": "lopunny",
+    "image": "icons/428.png",
+    "collected": false
+  },
+  {
+    "id": 429,
+    "name": "Mismagius",
+    "slug": "mismagius",
+    "image": "icons/429.png",
+    "collected": false
+  },
+  {
+    "id": 430,
+    "name": "Honchkrow",
+    "slug": "honchkrow",
+    "image": "icons/430.png",
+    "collected": false
+  },
+  {
+    "id": 431,
+    "name": "Glameow",
+    "slug": "glameow",
+    "image": "icons/431.png",
+    "collected": false
+  },
+  {
+    "id": 432,
+    "name": "Purugly",
+    "slug": "purugly",
+    "image": "icons/432.png",
+    "collected": false
+  },
+  {
+    "id": 433,
+    "name": "Chingling",
+    "slug": "chingling",
+    "image": "icons/433.png",
+    "collected": false
+  },
+  {
+    "id": 434,
+    "name": "Stunky",
+    "slug": "stunky",
+    "image": "icons/434.png",
+    "collected": false
+  },
+  {
+    "id": 435,
+    "name": "Skuntank",
+    "slug": "skuntank",
+    "image": "icons/435.png",
+    "collected": false
+  },
+  {
+    "id": 436,
+    "name": "Bronzor",
+    "slug": "bronzor",
+    "image": "icons/436.png",
+    "collected": false
+  },
+  {
+    "id": 437,
+    "name": "Bronzong",
+    "slug": "bronzong",
+    "image": "icons/437.png",
+    "collected": false
+  },
+  {
+    "id": 438,
+    "name": "Bonsly",
+    "slug": "bonsly",
+    "image": "icons/438.png",
+    "collected": false
+  },
+  {
+    "id": 439,
+    "name": "Mime Jr",
+    "slug": "mime-jr",
+    "image": "icons/439.png",
+    "collected": false
+  },
+  {
+    "id": 440,
+    "name": "Happiny",
+    "slug": "happiny",
+    "image": "icons/440.png",
+    "collected": false
+  },
+  {
+    "id": 441,
+    "name": "Chatot",
+    "slug": "chatot",
+    "image": "icons/441.png",
+    "collected": false
+  },
+  {
+    "id": 442,
+    "name": "Spiritomb",
+    "slug": "spiritomb",
+    "image": "icons/442.png",
+    "collected": false
+  },
+  {
+    "id": 443,
+    "name": "Gible",
+    "slug": "gible",
+    "image": "icons/443.png",
+    "collected": false
+  },
+  {
+    "id": 444,
+    "name": "Gabite",
+    "slug": "gabite",
+    "image": "icons/444.png",
+    "collected": false
+  },
+  {
+    "id": 445,
+    "name": "Garchomp",
+    "slug": "garchomp",
+    "image": "icons/445.png",
+    "collected": false
+  },
+  {
+    "id": 446,
+    "name": "Munchlax",
+    "slug": "munchlax",
+    "image": "icons/446.png",
+    "collected": false
+  },
+  {
+    "id": 447,
+    "name": "Riolu",
+    "slug": "riolu",
+    "image": "icons/447.png",
+    "collected": false
+  },
+  {
+    "id": 448,
+    "name": "Lucario",
+    "slug": "lucario",
+    "image": "icons/448.png",
+    "collected": false
+  },
+  {
+    "id": 449,
+    "name": "Hippopotas",
+    "slug": "hippopotas",
+    "image": "icons/449.png",
+    "collected": false
+  },
+  {
+    "id": 450,
+    "name": "Hippowdon",
+    "slug": "hippowdon",
+    "image": "icons/450.png",
+    "collected": false
+  },
+  {
+    "id": 451,
+    "name": "Skorupi",
+    "slug": "skorupi",
+    "image": "icons/451.png",
+    "collected": false
+  },
+  {
+    "id": 452,
+    "name": "Drapion",
+    "slug": "drapion",
+    "image": "icons/452.png",
+    "collected": false
+  },
+  {
+    "id": 453,
+    "name": "Croagunk",
+    "slug": "croagunk",
+    "image": "icons/453.png",
+    "collected": false
+  },
+  {
+    "id": 454,
+    "name": "Toxicroak",
+    "slug": "toxicroak",
+    "image": "icons/454.png",
+    "collected": false
+  },
+  {
+    "id": 455,
+    "name": "Carnivine",
+    "slug": "carnivine",
+    "image": "icons/455.png",
+    "collected": false
+  },
+  {
+    "id": 456,
+    "name": "Finneon",
+    "slug": "finneon",
+    "image": "icons/456.png",
+    "collected": false
+  },
+  {
+    "id": 457,
+    "name": "Lumineon",
+    "slug": "lumineon",
+    "image": "icons/457.png",
+    "collected": false
+  },
+  {
+    "id": 458,
+    "name": "Mantyke",
+    "slug": "mantyke",
+    "image": "icons/458.png",
+    "collected": false
+  },
+  {
+    "id": 459,
+    "name": "Snover",
+    "slug": "snover",
+    "image": "icons/459.png",
+    "collected": false
+  },
+  {
+    "id": 460,
+    "name": "Abomasnow",
+    "slug": "abomasnow",
+    "image": "icons/460.png",
+    "collected": false
+  },
+  {
+    "id": 461,
+    "name": "Weavile",
+    "slug": "weavile",
+    "image": "icons/461.png",
+    "collected": false
+  },
+  {
+    "id": 462,
+    "name": "Magnezone",
+    "slug": "magnezone",
+    "image": "icons/462.png",
+    "collected": false
+  },
+  {
+    "id": 463,
+    "name": "Lickilicky",
+    "slug": "lickilicky",
+    "image": "icons/463.png",
+    "collected": false
+  },
+  {
+    "id": 464,
+    "name": "Rhyperior",
+    "slug": "rhyperior",
+    "image": "icons/464.png",
+    "collected": false
+  },
+  {
+    "id": 465,
+    "name": "Tangrowth",
+    "slug": "tangrowth",
+    "image": "icons/465.png",
+    "collected": false
+  },
+  {
+    "id": 466,
+    "name": "Electivire",
+    "slug": "electivire",
+    "image": "icons/466.png",
+    "collected": false
+  },
+  {
+    "id": 467,
+    "name": "Magmortar",
+    "slug": "magmortar",
+    "image": "icons/467.png",
+    "collected": false
+  },
+  {
+    "id": 468,
+    "name": "Togekiss",
+    "slug": "togekiss",
+    "image": "icons/468.png",
+    "collected": false
+  },
+  {
+    "id": 469,
+    "name": "Yanmega",
+    "slug": "yanmega",
+    "image": "icons/469.png",
+    "collected": false
+  },
+  {
+    "id": 470,
+    "name": "Leafeon",
+    "slug": "leafeon",
+    "image": "icons/470.png",
+    "collected": false
+  },
+  {
+    "id": 471,
+    "name": "Glaceon",
+    "slug": "glaceon",
+    "image": "icons/471.png",
+    "collected": false
+  },
+  {
+    "id": 472,
+    "name": "Gliscor",
+    "slug": "gliscor",
+    "image": "icons/472.png",
+    "collected": false
+  },
+  {
+    "id": 473,
+    "name": "Mamoswine",
+    "slug": "mamoswine",
+    "image": "icons/473.png",
+    "collected": false
+  },
+  {
+    "id": 474,
+    "name": "Porygon Z",
+    "slug": "porygon-z",
+    "image": "icons/474.png",
+    "collected": false
+  },
+  {
+    "id": 475,
+    "name": "Gallade",
+    "slug": "gallade",
+    "image": "icons/475.png",
+    "collected": false
+  },
+  {
+    "id": 476,
+    "name": "Probopass",
+    "slug": "probopass",
+    "image": "icons/476.png",
+    "collected": false
+  },
+  {
+    "id": 477,
+    "name": "Dusknoir",
+    "slug": "dusknoir",
+    "image": "icons/477.png",
+    "collected": false
+  },
+  {
+    "id": 478,
+    "name": "Froslass",
+    "slug": "froslass",
+    "image": "icons/478.png",
+    "collected": false
+  },
+  {
+    "id": 479,
+    "name": "Rotom",
+    "slug": "rotom",
+    "image": "icons/479.png",
+    "collected": false
+  },
+  {
+    "id": 480,
+    "name": "Uxie",
+    "slug": "uxie",
+    "image": "icons/480.png",
+    "collected": false
+  },
+  {
+    "id": 481,
+    "name": "Mesprit",
+    "slug": "mesprit",
+    "image": "icons/481.png",
+    "collected": false
+  },
+  {
+    "id": 482,
+    "name": "Azelf",
+    "slug": "azelf",
+    "image": "icons/482.png",
+    "collected": false
+  },
+  {
+    "id": 483,
+    "name": "Dialga",
+    "slug": "dialga",
+    "image": "icons/483.png",
+    "collected": false
+  },
+  {
+    "id": 484,
+    "name": "Palkia",
+    "slug": "palkia",
+    "image": "icons/484.png",
+    "collected": false
+  },
+  {
+    "id": 485,
+    "name": "Heatran",
+    "slug": "heatran",
+    "image": "icons/485.png",
+    "collected": false
+  },
+  {
+    "id": 486,
+    "name": "Regigigas",
+    "slug": "regigigas",
+    "image": "icons/486.png",
+    "collected": false
+  },
+  {
+    "id": 487,
+    "name": "Giratina Altered",
+    "slug": "giratina-altered",
+    "image": "icons/487.png",
+    "collected": false
+  },
+  {
+    "id": 488,
+    "name": "Cresselia",
+    "slug": "cresselia",
+    "image": "icons/488.png",
+    "collected": false
+  },
+  {
+    "id": 489,
+    "name": "Phione",
+    "slug": "phione",
+    "image": "icons/489.png",
+    "collected": false
+  },
+  {
+    "id": 490,
+    "name": "Manaphy",
+    "slug": "manaphy",
+    "image": "icons/490.png",
+    "collected": false
+  },
+  {
+    "id": 491,
+    "name": "Darkrai",
+    "slug": "darkrai",
+    "image": "icons/491.png",
+    "collected": false
+  },
+  {
+    "id": 492,
+    "name": "Shaymin Land",
+    "slug": "shaymin-land",
+    "image": "icons/492.png",
+    "collected": false
+  },
+  {
+    "id": 493,
+    "name": "Arceus",
+    "slug": "arceus",
+    "image": "icons/493.png",
+    "collected": false
+  },
+  {
+    "id": 494,
+    "name": "Victini",
+    "slug": "victini",
+    "image": "icons/494.png",
+    "collected": false
+  },
+  {
+    "id": 495,
+    "name": "Snivy",
+    "slug": "snivy",
+    "image": "icons/495.png",
+    "collected": false
+  },
+  {
+    "id": 496,
+    "name": "Servine",
+    "slug": "servine",
+    "image": "icons/496.png",
+    "collected": false
+  },
+  {
+    "id": 497,
+    "name": "Serperior",
+    "slug": "serperior",
+    "image": "icons/497.png",
+    "collected": false
+  },
+  {
+    "id": 498,
+    "name": "Tepig",
+    "slug": "tepig",
+    "image": "icons/498.png",
+    "collected": false
+  },
+  {
+    "id": 499,
+    "name": "Pignite",
+    "slug": "pignite",
+    "image": "icons/499.png",
+    "collected": false
+  },
+  {
+    "id": 500,
+    "name": "Emboar",
+    "slug": "emboar",
+    "image": "icons/500.png",
+    "collected": false
+  },
+  {
+    "id": 501,
+    "name": "Oshawott",
+    "slug": "oshawott",
+    "image": "icons/501.png",
+    "collected": false
+  },
+  {
+    "id": 502,
+    "name": "Dewott",
+    "slug": "dewott",
+    "image": "icons/502.png",
+    "collected": false
+  },
+  {
+    "id": 503,
+    "name": "Samurott",
+    "slug": "samurott",
+    "image": "icons/503.png",
+    "collected": false
+  },
+  {
+    "id": 504,
+    "name": "Patrat",
+    "slug": "patrat",
+    "image": "icons/504.png",
+    "collected": false
+  },
+  {
+    "id": 505,
+    "name": "Watchog",
+    "slug": "watchog",
+    "image": "icons/505.png",
+    "collected": false
+  },
+  {
+    "id": 506,
+    "name": "Lillipup",
+    "slug": "lillipup",
+    "image": "icons/506.png",
+    "collected": false
+  },
+  {
+    "id": 507,
+    "name": "Herdier",
+    "slug": "herdier",
+    "image": "icons/507.png",
+    "collected": false
+  },
+  {
+    "id": 508,
+    "name": "Stoutland",
+    "slug": "stoutland",
+    "image": "icons/508.png",
+    "collected": false
+  },
+  {
+    "id": 509,
+    "name": "Purrloin",
+    "slug": "purrloin",
+    "image": "icons/509.png",
+    "collected": false
+  },
+  {
+    "id": 510,
+    "name": "Liepard",
+    "slug": "liepard",
+    "image": "icons/510.png",
+    "collected": false
+  },
+  {
+    "id": 511,
+    "name": "Pansage",
+    "slug": "pansage",
+    "image": "icons/511.png",
+    "collected": false
+  },
+  {
+    "id": 512,
+    "name": "Simisage",
+    "slug": "simisage",
+    "image": "icons/512.png",
+    "collected": false
+  },
+  {
+    "id": 513,
+    "name": "Pansear",
+    "slug": "pansear",
+    "image": "icons/513.png",
+    "collected": false
+  },
+  {
+    "id": 514,
+    "name": "Simisear",
+    "slug": "simisear",
+    "image": "icons/514.png",
+    "collected": false
+  },
+  {
+    "id": 515,
+    "name": "Panpour",
+    "slug": "panpour",
+    "image": "icons/515.png",
+    "collected": false
+  },
+  {
+    "id": 516,
+    "name": "Simipour",
+    "slug": "simipour",
+    "image": "icons/516.png",
+    "collected": false
+  },
+  {
+    "id": 517,
+    "name": "Munna",
+    "slug": "munna",
+    "image": "icons/517.png",
+    "collected": false
+  },
+  {
+    "id": 518,
+    "name": "Musharna",
+    "slug": "musharna",
+    "image": "icons/518.png",
+    "collected": false
+  },
+  {
+    "id": 519,
+    "name": "Pidove",
+    "slug": "pidove",
+    "image": "icons/519.png",
+    "collected": false
+  },
+  {
+    "id": 520,
+    "name": "Tranquill",
+    "slug": "tranquill",
+    "image": "icons/520.png",
+    "collected": false
+  },
+  {
+    "id": 521,
+    "name": "Unfezant",
+    "slug": "unfezant",
+    "image": "icons/521.png",
+    "collected": false
+  },
+  {
+    "id": 522,
+    "name": "Blitzle",
+    "slug": "blitzle",
+    "image": "icons/522.png",
+    "collected": false
+  },
+  {
+    "id": 523,
+    "name": "Zebstrika",
+    "slug": "zebstrika",
+    "image": "icons/523.png",
+    "collected": false
+  },
+  {
+    "id": 524,
+    "name": "Roggenrola",
+    "slug": "roggenrola",
+    "image": "icons/524.png",
+    "collected": false
+  },
+  {
+    "id": 525,
+    "name": "Boldore",
+    "slug": "boldore",
+    "image": "icons/525.png",
+    "collected": false
+  },
+  {
+    "id": 526,
+    "name": "Gigalith",
+    "slug": "gigalith",
+    "image": "icons/526.png",
+    "collected": false
+  },
+  {
+    "id": 527,
+    "name": "Woobat",
+    "slug": "woobat",
+    "image": "icons/527.png",
+    "collected": false
+  },
+  {
+    "id": 528,
+    "name": "Swoobat",
+    "slug": "swoobat",
+    "image": "icons/528.png",
+    "collected": false
+  },
+  {
+    "id": 529,
+    "name": "Drilbur",
+    "slug": "drilbur",
+    "image": "icons/529.png",
+    "collected": false
+  },
+  {
+    "id": 530,
+    "name": "Excadrill",
+    "slug": "excadrill",
+    "image": "icons/530.png",
+    "collected": false
+  },
+  {
+    "id": 531,
+    "name": "Audino",
+    "slug": "audino",
+    "image": "icons/531.png",
+    "collected": false
+  },
+  {
+    "id": 532,
+    "name": "Timburr",
+    "slug": "timburr",
+    "image": "icons/532.png",
+    "collected": false
+  },
+  {
+    "id": 533,
+    "name": "Gurdurr",
+    "slug": "gurdurr",
+    "image": "icons/533.png",
+    "collected": false
+  },
+  {
+    "id": 534,
+    "name": "Conkeldurr",
+    "slug": "conkeldurr",
+    "image": "icons/534.png",
+    "collected": false
+  },
+  {
+    "id": 535,
+    "name": "Tympole",
+    "slug": "tympole",
+    "image": "icons/535.png",
+    "collected": false
+  },
+  {
+    "id": 536,
+    "name": "Palpitoad",
+    "slug": "palpitoad",
+    "image": "icons/536.png",
+    "collected": false
+  },
+  {
+    "id": 537,
+    "name": "Seismitoad",
+    "slug": "seismitoad",
+    "image": "icons/537.png",
+    "collected": false
+  },
+  {
+    "id": 538,
+    "name": "Throh",
+    "slug": "throh",
+    "image": "icons/538.png",
+    "collected": false
+  },
+  {
+    "id": 539,
+    "name": "Sawk",
+    "slug": "sawk",
+    "image": "icons/539.png",
+    "collected": false
+  },
+  {
+    "id": 540,
+    "name": "Sewaddle",
+    "slug": "sewaddle",
+    "image": "icons/540.png",
+    "collected": false
+  },
+  {
+    "id": 541,
+    "name": "Swadloon",
+    "slug": "swadloon",
+    "image": "icons/541.png",
+    "collected": false
+  },
+  {
+    "id": 542,
+    "name": "Leavanny",
+    "slug": "leavanny",
+    "image": "icons/542.png",
+    "collected": false
+  },
+  {
+    "id": 543,
+    "name": "Venipede",
+    "slug": "venipede",
+    "image": "icons/543.png",
+    "collected": false
+  },
+  {
+    "id": 544,
+    "name": "Whirlipede",
+    "slug": "whirlipede",
+    "image": "icons/544.png",
+    "collected": false
+  },
+  {
+    "id": 545,
+    "name": "Scolipede",
+    "slug": "scolipede",
+    "image": "icons/545.png",
+    "collected": false
+  },
+  {
+    "id": 546,
+    "name": "Cottonee",
+    "slug": "cottonee",
+    "image": "icons/546.png",
+    "collected": false
+  },
+  {
+    "id": 547,
+    "name": "Whimsicott",
+    "slug": "whimsicott",
+    "image": "icons/547.png",
+    "collected": false
+  },
+  {
+    "id": 548,
+    "name": "Petilil",
+    "slug": "petilil",
+    "image": "icons/548.png",
+    "collected": false
+  },
+  {
+    "id": 549,
+    "name": "Lilligant",
+    "slug": "lilligant",
+    "image": "icons/549.png",
+    "collected": false
+  },
+  {
+    "id": 550,
+    "name": "Basculin Red Striped",
+    "slug": "basculin-red-striped",
+    "image": "icons/550.png",
+    "collected": false
+  },
+  {
+    "id": 551,
+    "name": "Sandile",
+    "slug": "sandile",
+    "image": "icons/551.png",
+    "collected": false
+  },
+  {
+    "id": 552,
+    "name": "Krokorok",
+    "slug": "krokorok",
+    "image": "icons/552.png",
+    "collected": false
+  },
+  {
+    "id": 553,
+    "name": "Krookodile",
+    "slug": "krookodile",
+    "image": "icons/553.png",
+    "collected": false
+  },
+  {
+    "id": 554,
+    "name": "Darumaka",
+    "slug": "darumaka",
+    "image": "icons/554.png",
+    "collected": false
+  },
+  {
+    "id": 555,
+    "name": "Darmanitan Standard",
+    "slug": "darmanitan-standard",
+    "image": "icons/555.png",
+    "collected": false
+  },
+  {
+    "id": 556,
+    "name": "Maractus",
+    "slug": "maractus",
+    "image": "icons/556.png",
+    "collected": false
+  },
+  {
+    "id": 557,
+    "name": "Dwebble",
+    "slug": "dwebble",
+    "image": "icons/557.png",
+    "collected": false
+  },
+  {
+    "id": 558,
+    "name": "Crustle",
+    "slug": "crustle",
+    "image": "icons/558.png",
+    "collected": false
+  },
+  {
+    "id": 559,
+    "name": "Scraggy",
+    "slug": "scraggy",
+    "image": "icons/559.png",
+    "collected": false
+  },
+  {
+    "id": 560,
+    "name": "Scrafty",
+    "slug": "scrafty",
+    "image": "icons/560.png",
+    "collected": false
+  },
+  {
+    "id": 561,
+    "name": "Sigilyph",
+    "slug": "sigilyph",
+    "image": "icons/561.png",
+    "collected": false
+  },
+  {
+    "id": 562,
+    "name": "Yamask",
+    "slug": "yamask",
+    "image": "icons/562.png",
+    "collected": false
+  },
+  {
+    "id": 563,
+    "name": "Cofagrigus",
+    "slug": "cofagrigus",
+    "image": "icons/563.png",
+    "collected": false
+  },
+  {
+    "id": 564,
+    "name": "Tirtouga",
+    "slug": "tirtouga",
+    "image": "icons/564.png",
+    "collected": false
+  },
+  {
+    "id": 565,
+    "name": "Carracosta",
+    "slug": "carracosta",
+    "image": "icons/565.png",
+    "collected": false
+  },
+  {
+    "id": 566,
+    "name": "Archen",
+    "slug": "archen",
+    "image": "icons/566.png",
+    "collected": false
+  },
+  {
+    "id": 567,
+    "name": "Archeops",
+    "slug": "archeops",
+    "image": "icons/567.png",
+    "collected": false
+  },
+  {
+    "id": 568,
+    "name": "Trubbish",
+    "slug": "trubbish",
+    "image": "icons/568.png",
+    "collected": false
+  },
+  {
+    "id": 569,
+    "name": "Garbodor",
+    "slug": "garbodor",
+    "image": "icons/569.png",
+    "collected": false
+  },
+  {
+    "id": 570,
+    "name": "Zorua",
+    "slug": "zorua",
+    "image": "icons/570.png",
+    "collected": false
+  },
+  {
+    "id": 571,
+    "name": "Zoroark",
+    "slug": "zoroark",
+    "image": "icons/571.png",
+    "collected": false
+  },
+  {
+    "id": 572,
+    "name": "Minccino",
+    "slug": "minccino",
+    "image": "icons/572.png",
+    "collected": false
+  },
+  {
+    "id": 573,
+    "name": "Cinccino",
+    "slug": "cinccino",
+    "image": "icons/573.png",
+    "collected": false
+  },
+  {
+    "id": 574,
+    "name": "Gothita",
+    "slug": "gothita",
+    "image": "icons/574.png",
+    "collected": false
+  },
+  {
+    "id": 575,
+    "name": "Gothorita",
+    "slug": "gothorita",
+    "image": "icons/575.png",
+    "collected": false
+  },
+  {
+    "id": 576,
+    "name": "Gothitelle",
+    "slug": "gothitelle",
+    "image": "icons/576.png",
+    "collected": false
+  },
+  {
+    "id": 577,
+    "name": "Solosis",
+    "slug": "solosis",
+    "image": "icons/577.png",
+    "collected": false
+  },
+  {
+    "id": 578,
+    "name": "Duosion",
+    "slug": "duosion",
+    "image": "icons/578.png",
+    "collected": false
+  },
+  {
+    "id": 579,
+    "name": "Reuniclus",
+    "slug": "reuniclus",
+    "image": "icons/579.png",
+    "collected": false
+  },
+  {
+    "id": 580,
+    "name": "Ducklett",
+    "slug": "ducklett",
+    "image": "icons/580.png",
+    "collected": false
+  },
+  {
+    "id": 581,
+    "name": "Swanna",
+    "slug": "swanna",
+    "image": "icons/581.png",
+    "collected": false
+  },
+  {
+    "id": 582,
+    "name": "Vanillite",
+    "slug": "vanillite",
+    "image": "icons/582.png",
+    "collected": false
+  },
+  {
+    "id": 583,
+    "name": "Vanillish",
+    "slug": "vanillish",
+    "image": "icons/583.png",
+    "collected": false
+  },
+  {
+    "id": 584,
+    "name": "Vanilluxe",
+    "slug": "vanilluxe",
+    "image": "icons/584.png",
+    "collected": false
+  },
+  {
+    "id": 585,
+    "name": "Deerling",
+    "slug": "deerling",
+    "image": "icons/585.png",
+    "collected": false
+  },
+  {
+    "id": 586,
+    "name": "Sawsbuck",
+    "slug": "sawsbuck",
+    "image": "icons/586.png",
+    "collected": false
+  },
+  {
+    "id": 587,
+    "name": "Emolga",
+    "slug": "emolga",
+    "image": "icons/587.png",
+    "collected": false
+  },
+  {
+    "id": 588,
+    "name": "Karrablast",
+    "slug": "karrablast",
+    "image": "icons/588.png",
+    "collected": false
+  },
+  {
+    "id": 589,
+    "name": "Escavalier",
+    "slug": "escavalier",
+    "image": "icons/589.png",
+    "collected": false
+  },
+  {
+    "id": 590,
+    "name": "Foongus",
+    "slug": "foongus",
+    "image": "icons/590.png",
+    "collected": false
+  },
+  {
+    "id": 591,
+    "name": "Amoonguss",
+    "slug": "amoonguss",
+    "image": "icons/591.png",
+    "collected": false
+  },
+  {
+    "id": 592,
+    "name": "Frillish Male",
+    "slug": "frillish-male",
+    "image": "icons/592.png",
+    "collected": false
+  },
+  {
+    "id": 593,
+    "name": "Jellicent Male",
+    "slug": "jellicent-male",
+    "image": "icons/593.png",
+    "collected": false
+  },
+  {
+    "id": 594,
+    "name": "Alomomola",
+    "slug": "alomomola",
+    "image": "icons/594.png",
+    "collected": false
+  },
+  {
+    "id": 595,
+    "name": "Joltik",
+    "slug": "joltik",
+    "image": "icons/595.png",
+    "collected": false
+  },
+  {
+    "id": 596,
+    "name": "Galvantula",
+    "slug": "galvantula",
+    "image": "icons/596.png",
+    "collected": false
+  },
+  {
+    "id": 597,
+    "name": "Ferroseed",
+    "slug": "ferroseed",
+    "image": "icons/597.png",
+    "collected": false
+  },
+  {
+    "id": 598,
+    "name": "Ferrothorn",
+    "slug": "ferrothorn",
+    "image": "icons/598.png",
+    "collected": false
+  },
+  {
+    "id": 599,
+    "name": "Klink",
+    "slug": "klink",
+    "image": "icons/599.png",
+    "collected": false
+  },
+  {
+    "id": 600,
+    "name": "Klang",
+    "slug": "klang",
+    "image": "icons/600.png",
+    "collected": false
+  },
+  {
+    "id": 601,
+    "name": "Klinklang",
+    "slug": "klinklang",
+    "image": "icons/601.png",
+    "collected": false
+  },
+  {
+    "id": 602,
+    "name": "Tynamo",
+    "slug": "tynamo",
+    "image": "icons/602.png",
+    "collected": false
+  },
+  {
+    "id": 603,
+    "name": "Eelektrik",
+    "slug": "eelektrik",
+    "image": "icons/603.png",
+    "collected": false
+  },
+  {
+    "id": 604,
+    "name": "Eelektross",
+    "slug": "eelektross",
+    "image": "icons/604.png",
+    "collected": false
+  },
+  {
+    "id": 605,
+    "name": "Elgyem",
+    "slug": "elgyem",
+    "image": "icons/605.png",
+    "collected": false
+  },
+  {
+    "id": 606,
+    "name": "Beheeyem",
+    "slug": "beheeyem",
+    "image": "icons/606.png",
+    "collected": false
+  },
+  {
+    "id": 607,
+    "name": "Litwick",
+    "slug": "litwick",
+    "image": "icons/607.png",
+    "collected": false
+  },
+  {
+    "id": 608,
+    "name": "Lampent",
+    "slug": "lampent",
+    "image": "icons/608.png",
+    "collected": false
+  },
+  {
+    "id": 609,
+    "name": "Chandelure",
+    "slug": "chandelure",
+    "image": "icons/609.png",
+    "collected": false
+  },
+  {
+    "id": 610,
+    "name": "Axew",
+    "slug": "axew",
+    "image": "icons/610.png",
+    "collected": false
+  },
+  {
+    "id": 611,
+    "name": "Fraxure",
+    "slug": "fraxure",
+    "image": "icons/611.png",
+    "collected": false
+  },
+  {
+    "id": 612,
+    "name": "Haxorus",
+    "slug": "haxorus",
+    "image": "icons/612.png",
+    "collected": false
+  },
+  {
+    "id": 613,
+    "name": "Cubchoo",
+    "slug": "cubchoo",
+    "image": "icons/613.png",
+    "collected": false
+  },
+  {
+    "id": 614,
+    "name": "Beartic",
+    "slug": "beartic",
+    "image": "icons/614.png",
+    "collected": false
+  },
+  {
+    "id": 615,
+    "name": "Cryogonal",
+    "slug": "cryogonal",
+    "image": "icons/615.png",
+    "collected": false
+  },
+  {
+    "id": 616,
+    "name": "Shelmet",
+    "slug": "shelmet",
+    "image": "icons/616.png",
+    "collected": false
+  },
+  {
+    "id": 617,
+    "name": "Accelgor",
+    "slug": "accelgor",
+    "image": "icons/617.png",
+    "collected": false
+  },
+  {
+    "id": 618,
+    "name": "Stunfisk",
+    "slug": "stunfisk",
+    "image": "icons/618.png",
+    "collected": false
+  },
+  {
+    "id": 619,
+    "name": "Mienfoo",
+    "slug": "mienfoo",
+    "image": "icons/619.png",
+    "collected": false
+  },
+  {
+    "id": 620,
+    "name": "Mienshao",
+    "slug": "mienshao",
+    "image": "icons/620.png",
+    "collected": false
+  },
+  {
+    "id": 621,
+    "name": "Druddigon",
+    "slug": "druddigon",
+    "image": "icons/621.png",
+    "collected": false
+  },
+  {
+    "id": 622,
+    "name": "Golett",
+    "slug": "golett",
+    "image": "icons/622.png",
+    "collected": false
+  },
+  {
+    "id": 623,
+    "name": "Golurk",
+    "slug": "golurk",
+    "image": "icons/623.png",
+    "collected": false
+  },
+  {
+    "id": 624,
+    "name": "Pawniard",
+    "slug": "pawniard",
+    "image": "icons/624.png",
+    "collected": false
+  },
+  {
+    "id": 625,
+    "name": "Bisharp",
+    "slug": "bisharp",
+    "image": "icons/625.png",
+    "collected": false
+  },
+  {
+    "id": 626,
+    "name": "Bouffalant",
+    "slug": "bouffalant",
+    "image": "icons/626.png",
+    "collected": false
+  },
+  {
+    "id": 627,
+    "name": "Rufflet",
+    "slug": "rufflet",
+    "image": "icons/627.png",
+    "collected": false
+  },
+  {
+    "id": 628,
+    "name": "Braviary",
+    "slug": "braviary",
+    "image": "icons/628.png",
+    "collected": false
+  },
+  {
+    "id": 629,
+    "name": "Vullaby",
+    "slug": "vullaby",
+    "image": "icons/629.png",
+    "collected": false
+  },
+  {
+    "id": 630,
+    "name": "Mandibuzz",
+    "slug": "mandibuzz",
+    "image": "icons/630.png",
+    "collected": false
+  },
+  {
+    "id": 631,
+    "name": "Heatmor",
+    "slug": "heatmor",
+    "image": "icons/631.png",
+    "collected": false
+  },
+  {
+    "id": 632,
+    "name": "Durant",
+    "slug": "durant",
+    "image": "icons/632.png",
+    "collected": false
+  },
+  {
+    "id": 633,
+    "name": "Deino",
+    "slug": "deino",
+    "image": "icons/633.png",
+    "collected": false
+  },
+  {
+    "id": 634,
+    "name": "Zweilous",
+    "slug": "zweilous",
+    "image": "icons/634.png",
+    "collected": false
+  },
+  {
+    "id": 635,
+    "name": "Hydreigon",
+    "slug": "hydreigon",
+    "image": "icons/635.png",
+    "collected": false
+  },
+  {
+    "id": 636,
+    "name": "Larvesta",
+    "slug": "larvesta",
+    "image": "icons/636.png",
+    "collected": false
+  },
+  {
+    "id": 637,
+    "name": "Volcarona",
+    "slug": "volcarona",
+    "image": "icons/637.png",
+    "collected": false
+  },
+  {
+    "id": 638,
+    "name": "Cobalion",
+    "slug": "cobalion",
+    "image": "icons/638.png",
+    "collected": false
+  },
+  {
+    "id": 639,
+    "name": "Terrakion",
+    "slug": "terrakion",
+    "image": "icons/639.png",
+    "collected": false
+  },
+  {
+    "id": 640,
+    "name": "Virizion",
+    "slug": "virizion",
+    "image": "icons/640.png",
+    "collected": false
+  },
+  {
+    "id": 641,
+    "name": "Tornadus Incarnate",
+    "slug": "tornadus-incarnate",
+    "image": "icons/641.png",
+    "collected": false
+  },
+  {
+    "id": 642,
+    "name": "Thundurus Incarnate",
+    "slug": "thundurus-incarnate",
+    "image": "icons/642.png",
+    "collected": false
+  },
+  {
+    "id": 643,
+    "name": "Reshiram",
+    "slug": "reshiram",
+    "image": "icons/643.png",
+    "collected": false
+  },
+  {
+    "id": 644,
+    "name": "Zekrom",
+    "slug": "zekrom",
+    "image": "icons/644.png",
+    "collected": false
+  },
+  {
+    "id": 645,
+    "name": "Landorus Incarnate",
+    "slug": "landorus-incarnate",
+    "image": "icons/645.png",
+    "collected": false
+  },
+  {
+    "id": 646,
+    "name": "Kyurem",
+    "slug": "kyurem",
+    "image": "icons/646.png",
+    "collected": false
+  },
+  {
+    "id": 647,
+    "name": "Keldeo Ordinary",
+    "slug": "keldeo-ordinary",
+    "image": "icons/647.png",
+    "collected": false
+  },
+  {
+    "id": 648,
+    "name": "Meloetta Aria",
+    "slug": "meloetta-aria",
+    "image": "icons/648.png",
+    "collected": false
+  },
+  {
+    "id": 649,
+    "name": "Genesect",
+    "slug": "genesect",
+    "image": "icons/649.png",
+    "collected": false
+  },
+  {
+    "id": 650,
+    "name": "Chespin",
+    "slug": "chespin",
+    "image": "icons/650.png",
+    "collected": false
+  },
+  {
+    "id": 651,
+    "name": "Quilladin",
+    "slug": "quilladin",
+    "image": "icons/651.png",
+    "collected": false
+  },
+  {
+    "id": 652,
+    "name": "Chesnaught",
+    "slug": "chesnaught",
+    "image": "icons/652.png",
+    "collected": false
+  },
+  {
+    "id": 653,
+    "name": "Fennekin",
+    "slug": "fennekin",
+    "image": "icons/653.png",
+    "collected": false
+  },
+  {
+    "id": 654,
+    "name": "Braixen",
+    "slug": "braixen",
+    "image": "icons/654.png",
+    "collected": false
+  },
+  {
+    "id": 655,
+    "name": "Delphox",
+    "slug": "delphox",
+    "image": "icons/655.png",
+    "collected": false
+  },
+  {
+    "id": 656,
+    "name": "Froakie",
+    "slug": "froakie",
+    "image": "icons/656.png",
+    "collected": false
+  },
+  {
+    "id": 657,
+    "name": "Frogadier",
+    "slug": "frogadier",
+    "image": "icons/657.png",
+    "collected": false
+  },
+  {
+    "id": 658,
+    "name": "Greninja",
+    "slug": "greninja",
+    "image": "icons/658.png",
+    "collected": false
+  },
+  {
+    "id": 659,
+    "name": "Bunnelby",
+    "slug": "bunnelby",
+    "image": "icons/659.png",
+    "collected": false
+  },
+  {
+    "id": 660,
+    "name": "Diggersby",
+    "slug": "diggersby",
+    "image": "icons/660.png",
+    "collected": false
+  },
+  {
+    "id": 661,
+    "name": "Fletchling",
+    "slug": "fletchling",
+    "image": "icons/661.png",
+    "collected": false
+  },
+  {
+    "id": 662,
+    "name": "Fletchinder",
+    "slug": "fletchinder",
+    "image": "icons/662.png",
+    "collected": false
+  },
+  {
+    "id": 663,
+    "name": "Talonflame",
+    "slug": "talonflame",
+    "image": "icons/663.png",
+    "collected": false
+  },
+  {
+    "id": 664,
+    "name": "Scatterbug",
+    "slug": "scatterbug",
+    "image": "icons/664.png",
+    "collected": false
+  },
+  {
+    "id": 665,
+    "name": "Spewpa",
+    "slug": "spewpa",
+    "image": "icons/665.png",
+    "collected": false
+  },
+  {
+    "id": 666,
+    "name": "Vivillon",
+    "slug": "vivillon",
+    "image": "icons/666.png",
+    "collected": false
+  },
+  {
+    "id": 667,
+    "name": "Litleo",
+    "slug": "litleo",
+    "image": "icons/667.png",
+    "collected": false
+  },
+  {
+    "id": 668,
+    "name": "Pyroar Male",
+    "slug": "pyroar-male",
+    "image": "icons/668.png",
+    "collected": false
+  },
+  {
+    "id": 669,
+    "name": "Flabebe",
+    "slug": "flabebe",
+    "image": "icons/669.png",
+    "collected": false
+  },
+  {
+    "id": 670,
+    "name": "Floette",
+    "slug": "floette",
+    "image": "icons/670.png",
+    "collected": false
+  },
+  {
+    "id": 671,
+    "name": "Florges",
+    "slug": "florges",
+    "image": "icons/671.png",
+    "collected": false
+  },
+  {
+    "id": 672,
+    "name": "Skiddo",
+    "slug": "skiddo",
+    "image": "icons/672.png",
+    "collected": false
+  },
+  {
+    "id": 673,
+    "name": "Gogoat",
+    "slug": "gogoat",
+    "image": "icons/673.png",
+    "collected": false
+  },
+  {
+    "id": 674,
+    "name": "Pancham",
+    "slug": "pancham",
+    "image": "icons/674.png",
+    "collected": false
+  },
+  {
+    "id": 675,
+    "name": "Pangoro",
+    "slug": "pangoro",
+    "image": "icons/675.png",
+    "collected": false
+  },
+  {
+    "id": 676,
+    "name": "Furfrou",
+    "slug": "furfrou",
+    "image": "icons/676.png",
+    "collected": false
+  },
+  {
+    "id": 677,
+    "name": "Espurr",
+    "slug": "espurr",
+    "image": "icons/677.png",
+    "collected": false
+  },
+  {
+    "id": 678,
+    "name": "Meowstic Male",
+    "slug": "meowstic-male",
+    "image": "icons/678.png",
+    "collected": false
+  },
+  {
+    "id": 679,
+    "name": "Honedge",
+    "slug": "honedge",
+    "image": "icons/679.png",
+    "collected": false
+  },
+  {
+    "id": 680,
+    "name": "Doublade",
+    "slug": "doublade",
+    "image": "icons/680.png",
+    "collected": false
+  },
+  {
+    "id": 681,
+    "name": "Aegislash Shield",
+    "slug": "aegislash-shield",
+    "image": "icons/681.png",
+    "collected": false
+  },
+  {
+    "id": 682,
+    "name": "Spritzee",
+    "slug": "spritzee",
+    "image": "icons/682.png",
+    "collected": false
+  },
+  {
+    "id": 683,
+    "name": "Aromatisse",
+    "slug": "aromatisse",
+    "image": "icons/683.png",
+    "collected": false
+  },
+  {
+    "id": 684,
+    "name": "Swirlix",
+    "slug": "swirlix",
+    "image": "icons/684.png",
+    "collected": false
+  },
+  {
+    "id": 685,
+    "name": "Slurpuff",
+    "slug": "slurpuff",
+    "image": "icons/685.png",
+    "collected": false
+  },
+  {
+    "id": 686,
+    "name": "Inkay",
+    "slug": "inkay",
+    "image": "icons/686.png",
+    "collected": false
+  },
+  {
+    "id": 687,
+    "name": "Malamar",
+    "slug": "malamar",
+    "image": "icons/687.png",
+    "collected": false
+  },
+  {
+    "id": 688,
+    "name": "Binacle",
+    "slug": "binacle",
+    "image": "icons/688.png",
+    "collected": false
+  },
+  {
+    "id": 689,
+    "name": "Barbaracle",
+    "slug": "barbaracle",
+    "image": "icons/689.png",
+    "collected": false
+  },
+  {
+    "id": 690,
+    "name": "Skrelp",
+    "slug": "skrelp",
+    "image": "icons/690.png",
+    "collected": false
+  },
+  {
+    "id": 691,
+    "name": "Dragalge",
+    "slug": "dragalge",
+    "image": "icons/691.png",
+    "collected": false
+  },
+  {
+    "id": 692,
+    "name": "Clauncher",
+    "slug": "clauncher",
+    "image": "icons/692.png",
+    "collected": false
+  },
+  {
+    "id": 693,
+    "name": "Clawitzer",
+    "slug": "clawitzer",
+    "image": "icons/693.png",
+    "collected": false
+  },
+  {
+    "id": 694,
+    "name": "Helioptile",
+    "slug": "helioptile",
+    "image": "icons/694.png",
+    "collected": false
+  },
+  {
+    "id": 695,
+    "name": "Heliolisk",
+    "slug": "heliolisk",
+    "image": "icons/695.png",
+    "collected": false
+  },
+  {
+    "id": 696,
+    "name": "Tyrunt",
+    "slug": "tyrunt",
+    "image": "icons/696.png",
+    "collected": false
+  },
+  {
+    "id": 697,
+    "name": "Tyrantrum",
+    "slug": "tyrantrum",
+    "image": "icons/697.png",
+    "collected": false
+  },
+  {
+    "id": 698,
+    "name": "Amaura",
+    "slug": "amaura",
+    "image": "icons/698.png",
+    "collected": false
+  },
+  {
+    "id": 699,
+    "name": "Aurorus",
+    "slug": "aurorus",
+    "image": "icons/699.png",
+    "collected": false
+  },
+  {
+    "id": 700,
+    "name": "Sylveon",
+    "slug": "sylveon",
+    "image": "icons/700.png",
+    "collected": false
+  },
+  {
+    "id": 701,
+    "name": "Hawlucha",
+    "slug": "hawlucha",
+    "image": "icons/701.png",
+    "collected": false
+  },
+  {
+    "id": 702,
+    "name": "Dedenne",
+    "slug": "dedenne",
+    "image": "icons/702.png",
+    "collected": false
+  },
+  {
+    "id": 703,
+    "name": "Carbink",
+    "slug": "carbink",
+    "image": "icons/703.png",
+    "collected": false
+  },
+  {
+    "id": 704,
+    "name": "Goomy",
+    "slug": "goomy",
+    "image": "icons/704.png",
+    "collected": false
+  },
+  {
+    "id": 705,
+    "name": "Sliggoo",
+    "slug": "sliggoo",
+    "image": "icons/705.png",
+    "collected": false
+  },
+  {
+    "id": 706,
+    "name": "Goodra",
+    "slug": "goodra",
+    "image": "icons/706.png",
+    "collected": false
+  },
+  {
+    "id": 707,
+    "name": "Klefki",
+    "slug": "klefki",
+    "image": "icons/707.png",
+    "collected": false
+  },
+  {
+    "id": 708,
+    "name": "Phantump",
+    "slug": "phantump",
+    "image": "icons/708.png",
+    "collected": false
+  },
+  {
+    "id": 709,
+    "name": "Trevenant",
+    "slug": "trevenant",
+    "image": "icons/709.png",
+    "collected": false
+  },
+  {
+    "id": 710,
+    "name": "Pumpkaboo Average",
+    "slug": "pumpkaboo-average",
+    "image": "icons/710.png",
+    "collected": false
+  },
+  {
+    "id": 711,
+    "name": "Gourgeist Average",
+    "slug": "gourgeist-average",
+    "image": "icons/711.png",
+    "collected": false
+  },
+  {
+    "id": 712,
+    "name": "Bergmite",
+    "slug": "bergmite",
+    "image": "icons/712.png",
+    "collected": false
+  },
+  {
+    "id": 713,
+    "name": "Avalugg",
+    "slug": "avalugg",
+    "image": "icons/713.png",
+    "collected": false
+  },
+  {
+    "id": 714,
+    "name": "Noibat",
+    "slug": "noibat",
+    "image": "icons/714.png",
+    "collected": false
+  },
+  {
+    "id": 715,
+    "name": "Noivern",
+    "slug": "noivern",
+    "image": "icons/715.png",
+    "collected": false
+  },
+  {
+    "id": 716,
+    "name": "Xerneas",
+    "slug": "xerneas",
+    "image": "icons/716.png",
+    "collected": false
+  },
+  {
+    "id": 717,
+    "name": "Yveltal",
+    "slug": "yveltal",
+    "image": "icons/717.png",
+    "collected": false
+  },
+  {
+    "id": 718,
+    "name": "Zygarde 50",
+    "slug": "zygarde-50",
+    "image": "icons/718.png",
+    "collected": false
+  },
+  {
+    "id": 719,
+    "name": "Diancie",
+    "slug": "diancie",
+    "image": "icons/719.png",
+    "collected": false
+  },
+  {
+    "id": 720,
+    "name": "Hoopa",
+    "slug": "hoopa",
+    "image": "icons/720.png",
+    "collected": false
+  },
+  {
+    "id": 721,
+    "name": "Volcanion",
+    "slug": "volcanion",
+    "image": "icons/721.png",
+    "collected": false
+  },
+  {
+    "id": 722,
+    "name": "Rowlet",
+    "slug": "rowlet",
+    "image": "icons/722.png",
+    "collected": false
+  },
+  {
+    "id": 723,
+    "name": "Dartrix",
+    "slug": "dartrix",
+    "image": "icons/723.png",
+    "collected": false
+  },
+  {
+    "id": 724,
+    "name": "Decidueye",
+    "slug": "decidueye",
+    "image": "icons/724.png",
+    "collected": false
+  },
+  {
+    "id": 725,
+    "name": "Litten",
+    "slug": "litten",
+    "image": "icons/725.png",
+    "collected": false
+  },
+  {
+    "id": 726,
+    "name": "Torracat",
+    "slug": "torracat",
+    "image": "icons/726.png",
+    "collected": false
+  },
+  {
+    "id": 727,
+    "name": "Incineroar",
+    "slug": "incineroar",
+    "image": "icons/727.png",
+    "collected": false
+  },
+  {
+    "id": 728,
+    "name": "Popplio",
+    "slug": "popplio",
+    "image": "icons/728.png",
+    "collected": false
+  },
+  {
+    "id": 729,
+    "name": "Brionne",
+    "slug": "brionne",
+    "image": "icons/729.png",
+    "collected": false
+  },
+  {
+    "id": 730,
+    "name": "Primarina",
+    "slug": "primarina",
+    "image": "icons/730.png",
+    "collected": false
+  },
+  {
+    "id": 731,
+    "name": "Pikipek",
+    "slug": "pikipek",
+    "image": "icons/731.png",
+    "collected": false
+  },
+  {
+    "id": 732,
+    "name": "Trumbeak",
+    "slug": "trumbeak",
+    "image": "icons/732.png",
+    "collected": false
+  },
+  {
+    "id": 733,
+    "name": "Toucannon",
+    "slug": "toucannon",
+    "image": "icons/733.png",
+    "collected": false
+  },
+  {
+    "id": 734,
+    "name": "Yungoos",
+    "slug": "yungoos",
+    "image": "icons/734.png",
+    "collected": false
+  },
+  {
+    "id": 735,
+    "name": "Gumshoos",
+    "slug": "gumshoos",
+    "image": "icons/735.png",
+    "collected": false
+  },
+  {
+    "id": 736,
+    "name": "Grubbin",
+    "slug": "grubbin",
+    "image": "icons/736.png",
+    "collected": false
+  },
+  {
+    "id": 737,
+    "name": "Charjabug",
+    "slug": "charjabug",
+    "image": "icons/737.png",
+    "collected": false
+  },
+  {
+    "id": 738,
+    "name": "Vikavolt",
+    "slug": "vikavolt",
+    "image": "icons/738.png",
+    "collected": false
+  },
+  {
+    "id": 739,
+    "name": "Crabrawler",
+    "slug": "crabrawler",
+    "image": "icons/739.png",
+    "collected": false
+  },
+  {
+    "id": 740,
+    "name": "Crabominable",
+    "slug": "crabominable",
+    "image": "icons/740.png",
+    "collected": false
+  },
+  {
+    "id": 741,
+    "name": "Oricorio Baile",
+    "slug": "oricorio-baile",
+    "image": "icons/741.png",
+    "collected": false
+  },
+  {
+    "id": 742,
+    "name": "Cutiefly",
+    "slug": "cutiefly",
+    "image": "icons/742.png",
+    "collected": false
+  },
+  {
+    "id": 743,
+    "name": "Ribombee",
+    "slug": "ribombee",
+    "image": "icons/743.png",
+    "collected": false
+  },
+  {
+    "id": 744,
+    "name": "Rockruff",
+    "slug": "rockruff",
+    "image": "icons/744.png",
+    "collected": false
+  },
+  {
+    "id": 745,
+    "name": "Lycanroc Midday",
+    "slug": "lycanroc-midday",
+    "image": "icons/745.png",
+    "collected": false
+  },
+  {
+    "id": 746,
+    "name": "Wishiwashi Solo",
+    "slug": "wishiwashi-solo",
+    "image": "icons/746.png",
+    "collected": false
+  },
+  {
+    "id": 747,
+    "name": "Mareanie",
+    "slug": "mareanie",
+    "image": "icons/747.png",
+    "collected": false
+  },
+  {
+    "id": 748,
+    "name": "Toxapex",
+    "slug": "toxapex",
+    "image": "icons/748.png",
+    "collected": false
+  },
+  {
+    "id": 749,
+    "name": "Mudbray",
+    "slug": "mudbray",
+    "image": "icons/749.png",
+    "collected": false
+  },
+  {
+    "id": 750,
+    "name": "Mudsdale",
+    "slug": "mudsdale",
+    "image": "icons/750.png",
+    "collected": false
+  },
+  {
+    "id": 751,
+    "name": "Dewpider",
+    "slug": "dewpider",
+    "image": "icons/751.png",
+    "collected": false
+  },
+  {
+    "id": 752,
+    "name": "Araquanid",
+    "slug": "araquanid",
+    "image": "icons/752.png",
+    "collected": false
+  },
+  {
+    "id": 753,
+    "name": "Fomantis",
+    "slug": "fomantis",
+    "image": "icons/753.png",
+    "collected": false
+  },
+  {
+    "id": 754,
+    "name": "Lurantis",
+    "slug": "lurantis",
+    "image": "icons/754.png",
+    "collected": false
+  },
+  {
+    "id": 755,
+    "name": "Morelull",
+    "slug": "morelull",
+    "image": "icons/755.png",
+    "collected": false
+  },
+  {
+    "id": 756,
+    "name": "Shiinotic",
+    "slug": "shiinotic",
+    "image": "icons/756.png",
+    "collected": false
+  },
+  {
+    "id": 757,
+    "name": "Salandit",
+    "slug": "salandit",
+    "image": "icons/757.png",
+    "collected": false
+  },
+  {
+    "id": 758,
+    "name": "Salazzle",
+    "slug": "salazzle",
+    "image": "icons/758.png",
+    "collected": false
+  },
+  {
+    "id": 759,
+    "name": "Stufful",
+    "slug": "stufful",
+    "image": "icons/759.png",
+    "collected": false
+  },
+  {
+    "id": 760,
+    "name": "Bewear",
+    "slug": "bewear",
+    "image": "icons/760.png",
+    "collected": false
+  },
+  {
+    "id": 761,
+    "name": "Bounsweet",
+    "slug": "bounsweet",
+    "image": "icons/761.png",
+    "collected": false
+  },
+  {
+    "id": 762,
+    "name": "Steenee",
+    "slug": "steenee",
+    "image": "icons/762.png",
+    "collected": false
+  },
+  {
+    "id": 763,
+    "name": "Tsareena",
+    "slug": "tsareena",
+    "image": "icons/763.png",
+    "collected": false
+  },
+  {
+    "id": 764,
+    "name": "Comfey",
+    "slug": "comfey",
+    "image": "icons/764.png",
+    "collected": false
+  },
+  {
+    "id": 765,
+    "name": "Oranguru",
+    "slug": "oranguru",
+    "image": "icons/765.png",
+    "collected": false
+  },
+  {
+    "id": 766,
+    "name": "Passimian",
+    "slug": "passimian",
+    "image": "icons/766.png",
+    "collected": false
+  },
+  {
+    "id": 767,
+    "name": "Wimpod",
+    "slug": "wimpod",
+    "image": "icons/767.png",
+    "collected": false
+  },
+  {
+    "id": 768,
+    "name": "Golisopod",
+    "slug": "golisopod",
+    "image": "icons/768.png",
+    "collected": false
+  },
+  {
+    "id": 769,
+    "name": "Sandygast",
+    "slug": "sandygast",
+    "image": "icons/769.png",
+    "collected": false
+  },
+  {
+    "id": 770,
+    "name": "Palossand",
+    "slug": "palossand",
+    "image": "icons/770.png",
+    "collected": false
+  },
+  {
+    "id": 771,
+    "name": "Pyukumuku",
+    "slug": "pyukumuku",
+    "image": "icons/771.png",
+    "collected": false
+  },
+  {
+    "id": 772,
+    "name": "Type Null",
+    "slug": "type-null",
+    "image": "icons/772.png",
+    "collected": false
+  },
+  {
+    "id": 773,
+    "name": "Silvally",
+    "slug": "silvally",
+    "image": "icons/773.png",
+    "collected": false
+  },
+  {
+    "id": 774,
+    "name": "Minior Red Meteor",
+    "slug": "minior-red-meteor",
+    "image": "icons/774.png",
+    "collected": false
+  },
+  {
+    "id": 775,
+    "name": "Komala",
+    "slug": "komala",
+    "image": "icons/775.png",
+    "collected": false
+  },
+  {
+    "id": 776,
+    "name": "Turtonator",
+    "slug": "turtonator",
+    "image": "icons/776.png",
+    "collected": false
+  },
+  {
+    "id": 777,
+    "name": "Togedemaru",
+    "slug": "togedemaru",
+    "image": "icons/777.png",
+    "collected": false
+  },
+  {
+    "id": 778,
+    "name": "Mimikyu Disguised",
+    "slug": "mimikyu-disguised",
+    "image": "icons/778.png",
+    "collected": false
+  },
+  {
+    "id": 779,
+    "name": "Bruxish",
+    "slug": "bruxish",
+    "image": "icons/779.png",
+    "collected": false
+  },
+  {
+    "id": 780,
+    "name": "Drampa",
+    "slug": "drampa",
+    "image": "icons/780.png",
+    "collected": false
+  },
+  {
+    "id": 781,
+    "name": "Dhelmise",
+    "slug": "dhelmise",
+    "image": "icons/781.png",
+    "collected": false
+  },
+  {
+    "id": 782,
+    "name": "Jangmo O",
+    "slug": "jangmo-o",
+    "image": "icons/782.png",
+    "collected": false
+  },
+  {
+    "id": 783,
+    "name": "Hakamo O",
+    "slug": "hakamo-o",
+    "image": "icons/783.png",
+    "collected": false
+  },
+  {
+    "id": 784,
+    "name": "Kommo O",
+    "slug": "kommo-o",
+    "image": "icons/784.png",
+    "collected": false
+  },
+  {
+    "id": 785,
+    "name": "Tapu Koko",
+    "slug": "tapu-koko",
+    "image": "icons/785.png",
+    "collected": false
+  },
+  {
+    "id": 786,
+    "name": "Tapu Lele",
+    "slug": "tapu-lele",
+    "image": "icons/786.png",
+    "collected": false
+  },
+  {
+    "id": 787,
+    "name": "Tapu Bulu",
+    "slug": "tapu-bulu",
+    "image": "icons/787.png",
+    "collected": false
+  },
+  {
+    "id": 788,
+    "name": "Tapu Fini",
+    "slug": "tapu-fini",
+    "image": "icons/788.png",
+    "collected": false
+  },
+  {
+    "id": 789,
+    "name": "Cosmog",
+    "slug": "cosmog",
+    "image": "icons/789.png",
+    "collected": false
+  },
+  {
+    "id": 790,
+    "name": "Cosmoem",
+    "slug": "cosmoem",
+    "image": "icons/790.png",
+    "collected": false
+  },
+  {
+    "id": 791,
+    "name": "Solgaleo",
+    "slug": "solgaleo",
+    "image": "icons/791.png",
+    "collected": false
+  },
+  {
+    "id": 792,
+    "name": "Lunala",
+    "slug": "lunala",
+    "image": "icons/792.png",
+    "collected": false
+  },
+  {
+    "id": 793,
+    "name": "Nihilego",
+    "slug": "nihilego",
+    "image": "icons/793.png",
+    "collected": false
+  },
+  {
+    "id": 794,
+    "name": "Buzzwole",
+    "slug": "buzzwole",
+    "image": "icons/794.png",
+    "collected": false
+  },
+  {
+    "id": 795,
+    "name": "Pheromosa",
+    "slug": "pheromosa",
+    "image": "icons/795.png",
+    "collected": false
+  },
+  {
+    "id": 796,
+    "name": "Xurkitree",
+    "slug": "xurkitree",
+    "image": "icons/796.png",
+    "collected": false
+  },
+  {
+    "id": 797,
+    "name": "Celesteela",
+    "slug": "celesteela",
+    "image": "icons/797.png",
+    "collected": false
+  },
+  {
+    "id": 798,
+    "name": "Kartana",
+    "slug": "kartana",
+    "image": "icons/798.png",
+    "collected": false
+  },
+  {
+    "id": 799,
+    "name": "Guzzlord",
+    "slug": "guzzlord",
+    "image": "icons/799.png",
+    "collected": false
+  },
+  {
+    "id": 800,
+    "name": "Necrozma",
+    "slug": "necrozma",
+    "image": "icons/800.png",
+    "collected": false
+  },
+  {
+    "id": 801,
+    "name": "Magearna",
+    "slug": "magearna",
+    "image": "icons/801.png",
+    "collected": false
+  },
+  {
+    "id": 802,
+    "name": "Marshadow",
+    "slug": "marshadow",
+    "image": "icons/802.png",
+    "collected": false
+  },
+  {
+    "id": 803,
+    "name": "Poipole",
+    "slug": "poipole",
+    "image": "icons/803.png",
+    "collected": false
+  },
+  {
+    "id": 804,
+    "name": "Naganadel",
+    "slug": "naganadel",
+    "image": "icons/804.png",
+    "collected": false
+  },
+  {
+    "id": 805,
+    "name": "Stakataka",
+    "slug": "stakataka",
+    "image": "icons/805.png",
+    "collected": false
+  },
+  {
+    "id": 806,
+    "name": "Blacephalon",
+    "slug": "blacephalon",
+    "image": "icons/806.png",
+    "collected": false
+  },
+  {
+    "id": 807,
+    "name": "Zeraora",
+    "slug": "zeraora",
+    "image": "icons/807.png",
+    "collected": false
+  },
+  {
+    "id": 808,
+    "name": "Meltan",
+    "slug": "meltan",
+    "image": "icons/808.png",
+    "collected": false
+  },
+  {
+    "id": 809,
+    "name": "Melmetal",
+    "slug": "melmetal",
+    "image": "icons/809.png",
+    "collected": false
+  },
+  {
+    "id": 810,
+    "name": "Grookey",
+    "slug": "grookey",
+    "image": "icons/810.png",
+    "collected": false
+  },
+  {
+    "id": 811,
+    "name": "Thwackey",
+    "slug": "thwackey",
+    "image": "icons/811.png",
+    "collected": false
+  },
+  {
+    "id": 812,
+    "name": "Rillaboom",
+    "slug": "rillaboom",
+    "image": "icons/812.png",
+    "collected": false
+  },
+  {
+    "id": 813,
+    "name": "Scorbunny",
+    "slug": "scorbunny",
+    "image": "icons/813.png",
+    "collected": false
+  },
+  {
+    "id": 814,
+    "name": "Raboot",
+    "slug": "raboot",
+    "image": "icons/814.png",
+    "collected": false
+  },
+  {
+    "id": 815,
+    "name": "Cinderace",
+    "slug": "cinderace",
+    "image": "icons/815.png",
+    "collected": false
+  },
+  {
+    "id": 816,
+    "name": "Sobble",
+    "slug": "sobble",
+    "image": "icons/816.png",
+    "collected": false
+  },
+  {
+    "id": 817,
+    "name": "Drizzile",
+    "slug": "drizzile",
+    "image": "icons/817.png",
+    "collected": false
+  },
+  {
+    "id": 818,
+    "name": "Inteleon",
+    "slug": "inteleon",
+    "image": "icons/818.png",
+    "collected": false
+  },
+  {
+    "id": 819,
+    "name": "Skwovet",
+    "slug": "skwovet",
+    "image": "icons/819.png",
+    "collected": false
+  },
+  {
+    "id": 820,
+    "name": "Greedent",
+    "slug": "greedent",
+    "image": "icons/820.png",
+    "collected": false
+  },
+  {
+    "id": 821,
+    "name": "Rookidee",
+    "slug": "rookidee",
+    "image": "icons/821.png",
+    "collected": false
+  },
+  {
+    "id": 822,
+    "name": "Corvisquire",
+    "slug": "corvisquire",
+    "image": "icons/822.png",
+    "collected": false
+  },
+  {
+    "id": 823,
+    "name": "Corviknight",
+    "slug": "corviknight",
+    "image": "icons/823.png",
+    "collected": false
+  },
+  {
+    "id": 824,
+    "name": "Blipbug",
+    "slug": "blipbug",
+    "image": "icons/824.png",
+    "collected": false
+  },
+  {
+    "id": 825,
+    "name": "Dottler",
+    "slug": "dottler",
+    "image": "icons/825.png",
+    "collected": false
+  },
+  {
+    "id": 826,
+    "name": "Orbeetle",
+    "slug": "orbeetle",
+    "image": "icons/826.png",
+    "collected": false
+  },
+  {
+    "id": 827,
+    "name": "Nickit",
+    "slug": "nickit",
+    "image": "icons/827.png",
+    "collected": false
+  },
+  {
+    "id": 828,
+    "name": "Thievul",
+    "slug": "thievul",
+    "image": "icons/828.png",
+    "collected": false
+  },
+  {
+    "id": 829,
+    "name": "Gossifleur",
+    "slug": "gossifleur",
+    "image": "icons/829.png",
+    "collected": false
+  },
+  {
+    "id": 830,
+    "name": "Eldegoss",
+    "slug": "eldegoss",
+    "image": "icons/830.png",
+    "collected": false
+  },
+  {
+    "id": 831,
+    "name": "Wooloo",
+    "slug": "wooloo",
+    "image": "icons/831.png",
+    "collected": false
+  },
+  {
+    "id": 832,
+    "name": "Dubwool",
+    "slug": "dubwool",
+    "image": "icons/832.png",
+    "collected": false
+  },
+  {
+    "id": 833,
+    "name": "Chewtle",
+    "slug": "chewtle",
+    "image": "icons/833.png",
+    "collected": false
+  },
+  {
+    "id": 834,
+    "name": "Drednaw",
+    "slug": "drednaw",
+    "image": "icons/834.png",
+    "collected": false
+  },
+  {
+    "id": 835,
+    "name": "Yamper",
+    "slug": "yamper",
+    "image": "icons/835.png",
+    "collected": false
+  },
+  {
+    "id": 836,
+    "name": "Boltund",
+    "slug": "boltund",
+    "image": "icons/836.png",
+    "collected": false
+  },
+  {
+    "id": 837,
+    "name": "Rolycoly",
+    "slug": "rolycoly",
+    "image": "icons/837.png",
+    "collected": false
+  },
+  {
+    "id": 838,
+    "name": "Carkol",
+    "slug": "carkol",
+    "image": "icons/838.png",
+    "collected": false
+  },
+  {
+    "id": 839,
+    "name": "Coalossal",
+    "slug": "coalossal",
+    "image": "icons/839.png",
+    "collected": false
+  },
+  {
+    "id": 840,
+    "name": "Applin",
+    "slug": "applin",
+    "image": "icons/840.png",
+    "collected": false
+  },
+  {
+    "id": 841,
+    "name": "Flapple",
+    "slug": "flapple",
+    "image": "icons/841.png",
+    "collected": false
+  },
+  {
+    "id": 842,
+    "name": "Appletun",
+    "slug": "appletun",
+    "image": "icons/842.png",
+    "collected": false
+  },
+  {
+    "id": 843,
+    "name": "Silicobra",
+    "slug": "silicobra",
+    "image": "icons/843.png",
+    "collected": false
+  },
+  {
+    "id": 844,
+    "name": "Sandaconda",
+    "slug": "sandaconda",
+    "image": "icons/844.png",
+    "collected": false
+  },
+  {
+    "id": 845,
+    "name": "Cramorant",
+    "slug": "cramorant",
+    "image": "icons/845.png",
+    "collected": false
+  },
+  {
+    "id": 846,
+    "name": "Arrokuda",
+    "slug": "arrokuda",
+    "image": "icons/846.png",
+    "collected": false
+  },
+  {
+    "id": 847,
+    "name": "Barraskewda",
+    "slug": "barraskewda",
+    "image": "icons/847.png",
+    "collected": false
+  },
+  {
+    "id": 848,
+    "name": "Toxel",
+    "slug": "toxel",
+    "image": "icons/848.png",
+    "collected": false
+  },
+  {
+    "id": 849,
+    "name": "Toxtricity Amped",
+    "slug": "toxtricity-amped",
+    "image": "icons/849.png",
+    "collected": false
+  },
+  {
+    "id": 850,
+    "name": "Sizzlipede",
+    "slug": "sizzlipede",
+    "image": "icons/850.png",
+    "collected": false
+  },
+  {
+    "id": 851,
+    "name": "Centiskorch",
+    "slug": "centiskorch",
+    "image": "icons/851.png",
+    "collected": false
+  },
+  {
+    "id": 852,
+    "name": "Clobbopus",
+    "slug": "clobbopus",
+    "image": "icons/852.png",
+    "collected": false
+  },
+  {
+    "id": 853,
+    "name": "Grapploct",
+    "slug": "grapploct",
+    "image": "icons/853.png",
+    "collected": false
+  },
+  {
+    "id": 854,
+    "name": "Sinistea",
+    "slug": "sinistea",
+    "image": "icons/854.png",
+    "collected": false
+  },
+  {
+    "id": 855,
+    "name": "Polteageist",
+    "slug": "polteageist",
+    "image": "icons/855.png",
+    "collected": false
+  },
+  {
+    "id": 856,
+    "name": "Hatenna",
+    "slug": "hatenna",
+    "image": "icons/856.png",
+    "collected": false
+  },
+  {
+    "id": 857,
+    "name": "Hattrem",
+    "slug": "hattrem",
+    "image": "icons/857.png",
+    "collected": false
+  },
+  {
+    "id": 858,
+    "name": "Hatterene",
+    "slug": "hatterene",
+    "image": "icons/858.png",
+    "collected": false
+  },
+  {
+    "id": 859,
+    "name": "Impidimp",
+    "slug": "impidimp",
+    "image": "icons/859.png",
+    "collected": false
+  },
+  {
+    "id": 860,
+    "name": "Morgrem",
+    "slug": "morgrem",
+    "image": "icons/860.png",
+    "collected": false
+  },
+  {
+    "id": 861,
+    "name": "Grimmsnarl",
+    "slug": "grimmsnarl",
+    "image": "icons/861.png",
+    "collected": false
+  },
+  {
+    "id": 862,
+    "name": "Obstagoon",
+    "slug": "obstagoon",
+    "image": "icons/862.png",
+    "collected": false
+  },
+  {
+    "id": 863,
+    "name": "Perrserker",
+    "slug": "perrserker",
+    "image": "icons/863.png",
+    "collected": false
+  },
+  {
+    "id": 864,
+    "name": "Cursola",
+    "slug": "cursola",
+    "image": "icons/864.png",
+    "collected": false
+  },
+  {
+    "id": 865,
+    "name": "Sirfetchd",
+    "slug": "sirfetchd",
+    "image": "icons/865.png",
+    "collected": false
+  },
+  {
+    "id": 866,
+    "name": "Mr Rime",
+    "slug": "mr-rime",
+    "image": "icons/866.png",
+    "collected": false
+  },
+  {
+    "id": 867,
+    "name": "Runerigus",
+    "slug": "runerigus",
+    "image": "icons/867.png",
+    "collected": false
+  },
+  {
+    "id": 868,
+    "name": "Milcery",
+    "slug": "milcery",
+    "image": "icons/868.png",
+    "collected": false
+  },
+  {
+    "id": 869,
+    "name": "Alcremie",
+    "slug": "alcremie",
+    "image": "icons/869.png",
+    "collected": false
+  },
+  {
+    "id": 870,
+    "name": "Falinks",
+    "slug": "falinks",
+    "image": "icons/870.png",
+    "collected": false
+  },
+  {
+    "id": 871,
+    "name": "Pincurchin",
+    "slug": "pincurchin",
+    "image": "icons/871.png",
+    "collected": false
+  },
+  {
+    "id": 872,
+    "name": "Snom",
+    "slug": "snom",
+    "image": "icons/872.png",
+    "collected": false
+  },
+  {
+    "id": 873,
+    "name": "Frosmoth",
+    "slug": "frosmoth",
+    "image": "icons/873.png",
+    "collected": false
+  },
+  {
+    "id": 874,
+    "name": "Stonjourner",
+    "slug": "stonjourner",
+    "image": "icons/874.png",
+    "collected": false
+  },
+  {
+    "id": 875,
+    "name": "Eiscue Ice",
+    "slug": "eiscue-ice",
+    "image": "icons/875.png",
+    "collected": false
+  },
+  {
+    "id": 876,
+    "name": "Indeedee Male",
+    "slug": "indeedee-male",
+    "image": "icons/876.png",
+    "collected": false
+  },
+  {
+    "id": 877,
+    "name": "Morpeko Full Belly",
+    "slug": "morpeko-full-belly",
+    "image": "icons/877.png",
+    "collected": false
+  },
+  {
+    "id": 878,
+    "name": "Cufant",
+    "slug": "cufant",
+    "image": "icons/878.png",
+    "collected": false
+  },
+  {
+    "id": 879,
+    "name": "Copperajah",
+    "slug": "copperajah",
+    "image": "icons/879.png",
+    "collected": false
+  },
+  {
+    "id": 880,
+    "name": "Dracozolt",
+    "slug": "dracozolt",
+    "image": "icons/880.png",
+    "collected": false
+  },
+  {
+    "id": 881,
+    "name": "Arctozolt",
+    "slug": "arctozolt",
+    "image": "icons/881.png",
+    "collected": false
+  },
+  {
+    "id": 882,
+    "name": "Dracovish",
+    "slug": "dracovish",
+    "image": "icons/882.png",
+    "collected": false
+  },
+  {
+    "id": 883,
+    "name": "Arctovish",
+    "slug": "arctovish",
+    "image": "icons/883.png",
+    "collected": false
+  },
+  {
+    "id": 884,
+    "name": "Duraludon",
+    "slug": "duraludon",
+    "image": "icons/884.png",
+    "collected": false
+  },
+  {
+    "id": 885,
+    "name": "Dreepy",
+    "slug": "dreepy",
+    "image": "icons/885.png",
+    "collected": false
+  },
+  {
+    "id": 886,
+    "name": "Drakloak",
+    "slug": "drakloak",
+    "image": "icons/886.png",
+    "collected": false
+  },
+  {
+    "id": 887,
+    "name": "Dragapult",
+    "slug": "dragapult",
+    "image": "icons/887.png",
+    "collected": false
+  },
+  {
+    "id": 888,
+    "name": "Zacian",
+    "slug": "zacian",
+    "image": "icons/888.png",
+    "collected": false
+  },
+  {
+    "id": 889,
+    "name": "Zamazenta",
+    "slug": "zamazenta",
+    "image": "icons/889.png",
+    "collected": false
+  },
+  {
+    "id": 890,
+    "name": "Eternatus",
+    "slug": "eternatus",
+    "image": "icons/890.png",
+    "collected": false
+  },
+  {
+    "id": 891,
+    "name": "Kubfu",
+    "slug": "kubfu",
+    "image": "icons/891.png",
+    "collected": false
+  },
+  {
+    "id": 892,
+    "name": "Urshifu Single Strike",
+    "slug": "urshifu-single-strike",
+    "image": "icons/892.png",
+    "collected": false
+  },
+  {
+    "id": 893,
+    "name": "Zarude",
+    "slug": "zarude",
+    "image": "icons/893.png",
+    "collected": false
+  },
+  {
+    "id": 894,
+    "name": "Regieleki",
+    "slug": "regieleki",
+    "image": "icons/894.png",
+    "collected": false
+  },
+  {
+    "id": 895,
+    "name": "Regidrago",
+    "slug": "regidrago",
+    "image": "icons/895.png",
+    "collected": false
+  },
+  {
+    "id": 896,
+    "name": "Glastrier",
+    "slug": "glastrier",
+    "image": "icons/896.png",
+    "collected": false
+  },
+  {
+    "id": 897,
+    "name": "Spectrier",
+    "slug": "spectrier",
+    "image": "icons/897.png",
+    "collected": false
+  },
+  {
+    "id": 898,
+    "name": "Calyrex",
+    "slug": "calyrex",
+    "image": "icons/898.png",
+    "collected": false
+  },
+  {
+    "id": 899,
+    "name": "Wyrdeer",
+    "slug": "wyrdeer",
+    "image": "icons/899.png",
+    "collected": false
+  },
+  {
+    "id": 900,
+    "name": "Kleavor",
+    "slug": "kleavor",
+    "image": "icons/900.png",
+    "collected": false
+  },
+  {
+    "id": 901,
+    "name": "Ursaluna",
+    "slug": "ursaluna",
+    "image": "icons/901.png",
+    "collected": false
+  },
+  {
+    "id": 902,
+    "name": "Basculegion Male",
+    "slug": "basculegion-male",
+    "image": "icons/902.png",
+    "collected": false
+  },
+  {
+    "id": 903,
+    "name": "Sneasler",
+    "slug": "sneasler",
+    "image": "icons/903.png",
+    "collected": false
+  },
+  {
+    "id": 904,
+    "name": "Overqwil",
+    "slug": "overqwil",
+    "image": "icons/904.png",
+    "collected": false
+  },
+  {
+    "id": 905,
+    "name": "Enamorus Incarnate",
+    "slug": "enamorus-incarnate",
+    "image": "icons/905.png",
+    "collected": false
+  },
+  {
+    "id": 906,
+    "name": "Sprigatito",
+    "slug": "sprigatito",
+    "image": "icons/906.png",
+    "collected": false
+  },
+  {
+    "id": 907,
+    "name": "Floragato",
+    "slug": "floragato",
+    "image": "icons/907.png",
+    "collected": false
+  },
+  {
+    "id": 908,
+    "name": "Meowscarada",
+    "slug": "meowscarada",
+    "image": "icons/908.png",
+    "collected": false
+  },
+  {
+    "id": 909,
+    "name": "Fuecoco",
+    "slug": "fuecoco",
+    "image": "icons/909.png",
+    "collected": false
+  },
+  {
+    "id": 910,
+    "name": "Crocalor",
+    "slug": "crocalor",
+    "image": "icons/910.png",
+    "collected": false
+  },
+  {
+    "id": 911,
+    "name": "Skeledirge",
+    "slug": "skeledirge",
+    "image": "icons/911.png",
+    "collected": false
+  },
+  {
+    "id": 912,
+    "name": "Quaxly",
+    "slug": "quaxly",
+    "image": "icons/912.png",
+    "collected": false
+  },
+  {
+    "id": 913,
+    "name": "Quaxwell",
+    "slug": "quaxwell",
+    "image": "icons/913.png",
+    "collected": false
+  },
+  {
+    "id": 914,
+    "name": "Quaquaval",
+    "slug": "quaquaval",
+    "image": "icons/914.png",
+    "collected": false
+  },
+  {
+    "id": 915,
+    "name": "Lechonk",
+    "slug": "lechonk",
+    "image": "icons/915.png",
+    "collected": false
+  },
+  {
+    "id": 916,
+    "name": "Oinkologne Male",
+    "slug": "oinkologne-male",
+    "image": "icons/916.png",
+    "collected": false
+  },
+  {
+    "id": 917,
+    "name": "Tarountula",
+    "slug": "tarountula",
+    "image": "icons/917.png",
+    "collected": false
+  },
+  {
+    "id": 918,
+    "name": "Spidops",
+    "slug": "spidops",
+    "image": "icons/918.png",
+    "collected": false
+  },
+  {
+    "id": 919,
+    "name": "Nymble",
+    "slug": "nymble",
+    "image": "icons/919.png",
+    "collected": false
+  },
+  {
+    "id": 920,
+    "name": "Lokix",
+    "slug": "lokix",
+    "image": "icons/920.png",
+    "collected": false
+  },
+  {
+    "id": 921,
+    "name": "Pawmi",
+    "slug": "pawmi",
+    "image": "icons/921.png",
+    "collected": false
+  },
+  {
+    "id": 922,
+    "name": "Pawmo",
+    "slug": "pawmo",
+    "image": "icons/922.png",
+    "collected": false
+  },
+  {
+    "id": 923,
+    "name": "Pawmot",
+    "slug": "pawmot",
+    "image": "icons/923.png",
+    "collected": false
+  },
+  {
+    "id": 924,
+    "name": "Tandemaus",
+    "slug": "tandemaus",
+    "image": "icons/924.png",
+    "collected": false
+  },
+  {
+    "id": 925,
+    "name": "Maushold Family Of Four",
+    "slug": "maushold-family-of-four",
+    "image": "icons/925.png",
+    "collected": false
+  },
+  {
+    "id": 926,
+    "name": "Fidough",
+    "slug": "fidough",
+    "image": "icons/926.png",
+    "collected": false
+  },
+  {
+    "id": 927,
+    "name": "Dachsbun",
+    "slug": "dachsbun",
+    "image": "icons/927.png",
+    "collected": false
+  },
+  {
+    "id": 928,
+    "name": "Smoliv",
+    "slug": "smoliv",
+    "image": "icons/928.png",
+    "collected": false
+  },
+  {
+    "id": 929,
+    "name": "Dolliv",
+    "slug": "dolliv",
+    "image": "icons/929.png",
+    "collected": false
+  },
+  {
+    "id": 930,
+    "name": "Arboliva",
+    "slug": "arboliva",
+    "image": "icons/930.png",
+    "collected": false
+  },
+  {
+    "id": 931,
+    "name": "Squawkabilly Green Plumage",
+    "slug": "squawkabilly-green-plumage",
+    "image": "icons/931.png",
+    "collected": false
+  },
+  {
+    "id": 932,
+    "name": "Nacli",
+    "slug": "nacli",
+    "image": "icons/932.png",
+    "collected": false
+  },
+  {
+    "id": 933,
+    "name": "Naclstack",
+    "slug": "naclstack",
+    "image": "icons/933.png",
+    "collected": false
+  },
+  {
+    "id": 934,
+    "name": "Garganacl",
+    "slug": "garganacl",
+    "image": "icons/934.png",
+    "collected": false
+  },
+  {
+    "id": 935,
+    "name": "Charcadet",
+    "slug": "charcadet",
+    "image": "icons/935.png",
+    "collected": false
+  },
+  {
+    "id": 936,
+    "name": "Armarouge",
+    "slug": "armarouge",
+    "image": "icons/936.png",
+    "collected": false
+  },
+  {
+    "id": 937,
+    "name": "Ceruledge",
+    "slug": "ceruledge",
+    "image": "icons/937.png",
+    "collected": false
+  },
+  {
+    "id": 938,
+    "name": "Tadbulb",
+    "slug": "tadbulb",
+    "image": "icons/938.png",
+    "collected": false
+  },
+  {
+    "id": 939,
+    "name": "Bellibolt",
+    "slug": "bellibolt",
+    "image": "icons/939.png",
+    "collected": false
+  },
+  {
+    "id": 940,
+    "name": "Wattrel",
+    "slug": "wattrel",
+    "image": "icons/940.png",
+    "collected": false
+  },
+  {
+    "id": 941,
+    "name": "Kilowattrel",
+    "slug": "kilowattrel",
+    "image": "icons/941.png",
+    "collected": false
+  },
+  {
+    "id": 942,
+    "name": "Maschiff",
+    "slug": "maschiff",
+    "image": "icons/942.png",
+    "collected": false
+  },
+  {
+    "id": 943,
+    "name": "Mabosstiff",
+    "slug": "mabosstiff",
+    "image": "icons/943.png",
+    "collected": false
+  },
+  {
+    "id": 944,
+    "name": "Shroodle",
+    "slug": "shroodle",
+    "image": "icons/944.png",
+    "collected": false
+  },
+  {
+    "id": 945,
+    "name": "Grafaiai",
+    "slug": "grafaiai",
+    "image": "icons/945.png",
+    "collected": false
+  },
+  {
+    "id": 946,
+    "name": "Bramblin",
+    "slug": "bramblin",
+    "image": "icons/946.png",
+    "collected": false
+  },
+  {
+    "id": 947,
+    "name": "Brambleghast",
+    "slug": "brambleghast",
+    "image": "icons/947.png",
+    "collected": false
+  },
+  {
+    "id": 948,
+    "name": "Toedscool",
+    "slug": "toedscool",
+    "image": "icons/948.png",
+    "collected": false
+  },
+  {
+    "id": 949,
+    "name": "Toedscruel",
+    "slug": "toedscruel",
+    "image": "icons/949.png",
+    "collected": false
+  },
+  {
+    "id": 950,
+    "name": "Klawf",
+    "slug": "klawf",
+    "image": "icons/950.png",
+    "collected": false
+  },
+  {
+    "id": 951,
+    "name": "Capsakid",
+    "slug": "capsakid",
+    "image": "icons/951.png",
+    "collected": false
+  },
+  {
+    "id": 952,
+    "name": "Scovillain",
+    "slug": "scovillain",
+    "image": "icons/952.png",
+    "collected": false
+  },
+  {
+    "id": 953,
+    "name": "Rellor",
+    "slug": "rellor",
+    "image": "icons/953.png",
+    "collected": false
+  },
+  {
+    "id": 954,
+    "name": "Rabsca",
+    "slug": "rabsca",
+    "image": "icons/954.png",
+    "collected": false
+  },
+  {
+    "id": 955,
+    "name": "Flittle",
+    "slug": "flittle",
+    "image": "icons/955.png",
+    "collected": false
+  },
+  {
+    "id": 956,
+    "name": "Espathra",
+    "slug": "espathra",
+    "image": "icons/956.png",
+    "collected": false
+  },
+  {
+    "id": 957,
+    "name": "Tinkatink",
+    "slug": "tinkatink",
+    "image": "icons/957.png",
+    "collected": false
+  },
+  {
+    "id": 958,
+    "name": "Tinkatuff",
+    "slug": "tinkatuff",
+    "image": "icons/958.png",
+    "collected": false
+  },
+  {
+    "id": 959,
+    "name": "Tinkaton",
+    "slug": "tinkaton",
+    "image": "icons/959.png",
+    "collected": false
+  },
+  {
+    "id": 960,
+    "name": "Wiglett",
+    "slug": "wiglett",
+    "image": "icons/960.png",
+    "collected": false
+  },
+  {
+    "id": 961,
+    "name": "Wugtrio",
+    "slug": "wugtrio",
+    "image": "icons/961.png",
+    "collected": false
+  },
+  {
+    "id": 962,
+    "name": "Bombirdier",
+    "slug": "bombirdier",
+    "image": "icons/962.png",
+    "collected": false
+  },
+  {
+    "id": 963,
+    "name": "Finizen",
+    "slug": "finizen",
+    "image": "icons/963.png",
+    "collected": false
+  },
+  {
+    "id": 964,
+    "name": "Palafin Zero",
+    "slug": "palafin-zero",
+    "image": "icons/964.png",
+    "collected": false
+  },
+  {
+    "id": 965,
+    "name": "Varoom",
+    "slug": "varoom",
+    "image": "icons/965.png",
+    "collected": false
+  },
+  {
+    "id": 966,
+    "name": "Revavroom",
+    "slug": "revavroom",
+    "image": "icons/966.png",
+    "collected": false
+  },
+  {
+    "id": 967,
+    "name": "Cyclizar",
+    "slug": "cyclizar",
+    "image": "icons/967.png",
+    "collected": false
+  },
+  {
+    "id": 968,
+    "name": "Orthworm",
+    "slug": "orthworm",
+    "image": "icons/968.png",
+    "collected": false
+  },
+  {
+    "id": 969,
+    "name": "Glimmet",
+    "slug": "glimmet",
+    "image": "icons/969.png",
+    "collected": false
+  },
+  {
+    "id": 970,
+    "name": "Glimmora",
+    "slug": "glimmora",
+    "image": "icons/970.png",
+    "collected": false
+  },
+  {
+    "id": 971,
+    "name": "Greavard",
+    "slug": "greavard",
+    "image": "icons/971.png",
+    "collected": false
+  },
+  {
+    "id": 972,
+    "name": "Houndstone",
+    "slug": "houndstone",
+    "image": "icons/972.png",
+    "collected": false
+  },
+  {
+    "id": 973,
+    "name": "Flamigo",
+    "slug": "flamigo",
+    "image": "icons/973.png",
+    "collected": false
+  },
+  {
+    "id": 974,
+    "name": "Cetoddle",
+    "slug": "cetoddle",
+    "image": "icons/974.png",
+    "collected": false
+  },
+  {
+    "id": 975,
+    "name": "Cetitan",
+    "slug": "cetitan",
+    "image": "icons/975.png",
+    "collected": false
+  },
+  {
+    "id": 976,
+    "name": "Veluza",
+    "slug": "veluza",
+    "image": "icons/976.png",
+    "collected": false
+  },
+  {
+    "id": 977,
+    "name": "Dondozo",
+    "slug": "dondozo",
+    "image": "icons/977.png",
+    "collected": false
+  },
+  {
+    "id": 978,
+    "name": "Tatsugiri Curly",
+    "slug": "tatsugiri-curly",
+    "image": "icons/978.png",
+    "collected": false
+  },
+  {
+    "id": 979,
+    "name": "Annihilape",
+    "slug": "annihilape",
+    "image": "icons/979.png",
+    "collected": false
+  },
+  {
+    "id": 980,
+    "name": "Clodsire",
+    "slug": "clodsire",
+    "image": "icons/980.png",
+    "collected": false
+  },
+  {
+    "id": 981,
+    "name": "Farigiraf",
+    "slug": "farigiraf",
+    "image": "icons/981.png",
+    "collected": false
+  },
+  {
+    "id": 982,
+    "name": "Dudunsparce Two Segment",
+    "slug": "dudunsparce-two-segment",
+    "image": "icons/982.png",
+    "collected": false
+  },
+  {
+    "id": 983,
+    "name": "Kingambit",
+    "slug": "kingambit",
+    "image": "icons/983.png",
+    "collected": false
+  },
+  {
+    "id": 984,
+    "name": "Great Tusk",
+    "slug": "great-tusk",
+    "image": "icons/984.png",
+    "collected": false
+  },
+  {
+    "id": 985,
+    "name": "Scream Tail",
+    "slug": "scream-tail",
+    "image": "icons/985.png",
+    "collected": false
+  },
+  {
+    "id": 986,
+    "name": "Brute Bonnet",
+    "slug": "brute-bonnet",
+    "image": "icons/986.png",
+    "collected": false
+  },
+  {
+    "id": 987,
+    "name": "Flutter Mane",
+    "slug": "flutter-mane",
+    "image": "icons/987.png",
+    "collected": false
+  },
+  {
+    "id": 988,
+    "name": "Slither Wing",
+    "slug": "slither-wing",
+    "image": "icons/988.png",
+    "collected": false
+  },
+  {
+    "id": 989,
+    "name": "Sandy Shocks",
+    "slug": "sandy-shocks",
+    "image": "icons/989.png",
+    "collected": false
+  },
+  {
+    "id": 990,
+    "name": "Iron Treads",
+    "slug": "iron-treads",
+    "image": "icons/990.png",
+    "collected": false
+  },
+  {
+    "id": 991,
+    "name": "Iron Bundle",
+    "slug": "iron-bundle",
+    "image": "icons/991.png",
+    "collected": false
+  },
+  {
+    "id": 992,
+    "name": "Iron Hands",
+    "slug": "iron-hands",
+    "image": "icons/992.png",
+    "collected": false
+  },
+  {
+    "id": 993,
+    "name": "Iron Jugulis",
+    "slug": "iron-jugulis",
+    "image": "icons/993.png",
+    "collected": false
+  },
+  {
+    "id": 994,
+    "name": "Iron Moth",
+    "slug": "iron-moth",
+    "image": "icons/994.png",
+    "collected": false
+  },
+  {
+    "id": 995,
+    "name": "Iron Thorns",
+    "slug": "iron-thorns",
+    "image": "icons/995.png",
+    "collected": false
+  },
+  {
+    "id": 996,
+    "name": "Frigibax",
+    "slug": "frigibax",
+    "image": "icons/996.png",
+    "collected": false
+  },
+  {
+    "id": 997,
+    "name": "Arctibax",
+    "slug": "arctibax",
+    "image": "icons/997.png",
+    "collected": false
+  },
+  {
+    "id": 998,
+    "name": "Baxcalibur",
+    "slug": "baxcalibur",
+    "image": "icons/998.png",
+    "collected": false
+  },
+  {
+    "id": 999,
+    "name": "Gimmighoul",
+    "slug": "gimmighoul",
+    "image": "icons/999.png",
+    "collected": false
+  },
+  {
+    "id": 1000,
+    "name": "Gholdengo",
+    "slug": "gholdengo",
+    "image": "icons/1000.png",
+    "collected": false
+  },
+  {
+    "id": 1001,
+    "name": "Wo Chien",
+    "slug": "wo-chien",
+    "image": "icons/1001.png",
+    "collected": false
+  },
+  {
+    "id": 1002,
+    "name": "Chien Pao",
+    "slug": "chien-pao",
+    "image": "icons/1002.png",
+    "collected": false
+  },
+  {
+    "id": 1003,
+    "name": "Ting Lu",
+    "slug": "ting-lu",
+    "image": "icons/1003.png",
+    "collected": false
+  },
+  {
+    "id": 1004,
+    "name": "Chi Yu",
+    "slug": "chi-yu",
+    "image": "icons/1004.png",
+    "collected": false
+  },
+  {
+    "id": 1005,
+    "name": "Roaring Moon",
+    "slug": "roaring-moon",
+    "image": "icons/1005.png",
+    "collected": false
+  },
+  {
+    "id": 1006,
+    "name": "Iron Valiant",
+    "slug": "iron-valiant",
+    "image": "icons/1006.png",
+    "collected": false
+  },
+  {
+    "id": 1007,
+    "name": "Koraidon",
+    "slug": "koraidon",
+    "image": "icons/1007.png",
+    "collected": false
+  },
+  {
+    "id": 1008,
+    "name": "Miraidon",
+    "slug": "miraidon",
+    "image": "icons/1008.png",
+    "collected": false
+  },
+  {
+    "id": 1009,
+    "name": "Walking Wake",
+    "slug": "walking-wake",
+    "image": "icons/1009.png",
+    "collected": false
+  },
+  {
+    "id": 1010,
+    "name": "Iron Leaves",
+    "slug": "iron-leaves",
+    "image": "icons/1010.png",
+    "collected": false
+  },
+  {
+    "id": 1011,
+    "name": "Dipplin",
+    "slug": "dipplin",
+    "image": "icons/1011.png",
+    "collected": false
+  },
+  {
+    "id": 1012,
+    "name": "Poltchageist",
+    "slug": "poltchageist",
+    "image": "icons/1012.png",
+    "collected": false
+  },
+  {
+    "id": 1013,
+    "name": "Sinistcha",
+    "slug": "sinistcha",
+    "image": "icons/1013.png",
+    "collected": false
+  },
+  {
+    "id": 1014,
+    "name": "Okidogi",
+    "slug": "okidogi",
+    "image": "icons/1014.png",
+    "collected": false
+  },
+  {
+    "id": 1015,
+    "name": "Munkidori",
+    "slug": "munkidori",
+    "image": "icons/1015.png",
+    "collected": false
+  },
+  {
+    "id": 1016,
+    "name": "Fezandipiti",
+    "slug": "fezandipiti",
+    "image": "icons/1016.png",
+    "collected": false
+  },
+  {
+    "id": 1017,
+    "name": "Ogerpon",
+    "slug": "ogerpon",
+    "image": "icons/1017.png",
+    "collected": false
+  },
+  {
+    "id": 1018,
+    "name": "Archaludon",
+    "slug": "archaludon",
+    "image": "icons/1018.png",
+    "collected": false
+  },
+  {
+    "id": 1019,
+    "name": "Hydrapple",
+    "slug": "hydrapple",
+    "image": "icons/1019.png",
+    "collected": false
+  },
+  {
+    "id": 1020,
+    "name": "Gouging Fire",
+    "slug": "gouging-fire",
+    "image": "icons/1020.png",
+    "collected": false
+  },
+  {
+    "id": 1021,
+    "name": "Raging Bolt",
+    "slug": "raging-bolt",
+    "image": "icons/1021.png",
+    "collected": false
+  },
+  {
+    "id": 1022,
+    "name": "Iron Boulder",
+    "slug": "iron-boulder",
+    "image": "icons/1022.png",
+    "collected": false
+  },
+  {
+    "id": 1023,
+    "name": "Iron Crown",
+    "slug": "iron-crown",
+    "image": "icons/1023.png",
+    "collected": false
+  },
+  {
+    "id": 1024,
+    "name": "Terapagos",
+    "slug": "terapagos",
+    "image": "icons/1024.png",
+    "collected": false
+  },
+  {
+    "id": 1025,
+    "name": "Pecharunt",
+    "slug": "pecharunt",
+    "image": "icons/1025.png",
+    "collected": false
+  }
+]
