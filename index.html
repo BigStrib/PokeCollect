@@ -3,74 +3,609 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Collection Vault</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Vault X 16-Pocket Binder View</title>
+  <style>
+    :root {
+      --bg: #000000;
+      --binder-shell: #0c0c0e;
+      --sheet-bg: #121215;
+      --pocket-bg: #19191d;
+      --pocket-empty: #0e0e11;
+      --border: #2c2c33;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #ef4444;
+      --accent-dark: #991b1b;
+      --accent-glow: rgba(239, 68, 68, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 18px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    .app {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 4px;
+      font-size: 1.45rem;
+    }
+
+    .subtitle {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1 1 250px;
+      padding: 11px 14px;
+      font-size: 0.98rem;
+      color: var(--text);
+      background: var(--sheet-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .btn,
+    .select {
+      padding: 10px 12px;
+      background: var(--sheet-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn:hover:not(:disabled),
+    .select:hover {
+      border-color: var(--accent);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .btn.active {
+      background: var(--accent-dark);
+      border-color: var(--accent);
+    }
+
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .match-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .match-pill {
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--sheet-bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-transform: capitalize;
+    }
+
+    .match-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-glow);
+    }
+
+    .binder-frame {
+      background: var(--binder-shell);
+      border: 2px solid #232329;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
+    }
+
+    .page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .page-badge {
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .side-pill {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      background: var(--accent-dark);
+      color: #fecaca;
+      border: 1px solid var(--accent);
+    }
+
+    .slot-range {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .side-toggle {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .pocket-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 820px) {
+      .pocket-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 460px) {
+      .pocket-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .pocket {
+      background: var(--pocket-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      min-height: 185px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+    }
+
+    .pocket.empty {
+      background: var(--pocket-empty);
+      border-style: dashed;
+      opacity: 0.55;
+    }
+
+    .pocket.dimmed {
+      opacity: 0.35;
+    }
+
+    .pocket.highlighted {
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+      opacity: 1;
+      transform: translateY(-2px);
+    }
+
+    .pocket-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .pocket-num {
+      font-weight: 700;
+      color: #d1d5db;
+    }
+
+    .dex-tag {
+      color: #fca5a5;
+      font-weight: 700;
+    }
+
+    .card-art {
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0;
+    }
+
+    .card-art img {
+      max-height: 86px;
+      max-width: 86px;
+      object-fit: contain;
+    }
+
+    .poke-name {
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-transform: capitalize;
+      text-align: center;
+    }
+
+    .empty-label {
+      margin: auto;
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .matches-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .match-card {
+      background: var(--sheet-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .match-card:hover {
+      border-color: var(--accent);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand-row">
-        <div class="brand">
-          <span class="brand-accent"></span>
-          <h1>Collection <span>Vault</span></h1>
-        </div>
-        <div class="meta-strip">
-          <span class="count-badge" id="countBadge">Loading CSV...</span>
-        </div>
-      </div>
+  <div class="app">
+    <h1>Vault X 16-Pocket Binder View</h1>
+    <p class="subtitle">Each sheet shows 16 pockets—Page 1 Front (slots 1–16), Page 1 Back (slots 17–32), and so on.</p>
 
-      <div class="controls">
-        <div class="search-wrap">
-          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-          </svg>
-          <input
-            type="search"
-            id="searchInput"
-            placeholder="Search name, set, artist, number, ID, rarity, variant, notes..."
-            autocomplete="off"
-          />
-          <button type="button" id="clearSearch" aria-label="Clear search">&times;</button>
-        </div>
+    <div class="toolbar">
+      <input
+        id="searchInput"
+        class="search-input"
+        type="search"
+        placeholder="Find Pokémon by name or # (e.g. koffing, 109)..."
+        autocomplete="off"
+      />
 
-        <select class="pro-select" id="seriesSelect" aria-label="Filter by Series">
-          <option value="">All Series</option>
-        </select>
+      <button id="prevPageBtn" class="btn" type="button">← Prev</button>
+      <select id="pageSelect" class="select" aria-label="Select binder page"></select>
+      <button id="nextPageBtn" class="btn" type="button">Next →</button>
 
-        <select class="pro-select" id="variantSelect" aria-label="Filter by Variant">
-          <option value="">All Variants</option>
-        </select>
-
-        <select class="pro-select" id="sortSelect" aria-label="Sort cards">
-          <option value="name-asc">Sort: Name (A–Z)</option>
-          <option value="name-desc">Sort: Name (Z–A)</option>
-          <option value="set-asc">Sort: Set (A–Z)</option>
-          <option value="qty-desc">Sort: Quantity (High–Low)</option>
-        </select>
-      </div>
+      <button id="modeSheetBtn" class="btn active" type="button">Binder Page</button>
+      <button id="modeListBtn" class="btn" type="button">Search Results</button>
     </div>
-  </header>
 
-  <main class="container">
-    <div class="grid" id="cardGrid"></div>
-    <div class="status-box" id="statusBox" hidden></div>
-  </main>
+    <div class="status-bar">
+      <span id="statusText"></span>
+      <span id="binderSummary">34 Pages • 68 Sides • 1,088 Pockets</span>
+    </div>
 
-  <!-- Card Inspection & Enlarged Art Modal -->
-  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-dialog" id="modalDialog">
-      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
+    <div id="matchPills" class="match-pills"></div>
 
-      <div class="modal-media" id="modalMedia" title="Click image to toggle full-size zoom">
-        <div class="modal-art-wrap" id="modalArtWrap"></div>
-        <span class="zoom-hint" id="zoomHint">Click card to enlarge photo</span>
+    <section id="binderSection" class="binder-frame">
+      <div class="page-header">
+        <div class="page-title-group">
+          <span id="pageHeading" class="page-badge">Page 1</span>
+          <span id="sideBadge" class="side-pill">Front</span>
+          <span id="slotRangeText" class="slot-range">Binder Slots 1–16</span>
+        </div>
+
+        <div class="side-toggle">
+          <button id="frontBtn" class="btn active" type="button">Front (1–16)</button>
+          <button id="backBtn" class="btn" type="button">Back (17–32)</button>
+        </div>
       </div>
 
-      <div class="modal-body" id="modalBody"></div>
-    </div>
+      <div id="pocketGrid" class="pocket-grid"></div>
+    </section>
+
+    <section id="matchesSection" class="matches-grid hidden"></section>
   </div>
 
-  <script src="script.js"></script>
+  <script>
+    const TOTAL_PAGES = 34;
+    const POCKETS_PER_SIDE = 16;
+
+    const searchInput = document.getElementById('searchInput');
+    const prevPageBtn = document.getElementById('prevPageBtn');
+    const nextPageBtn = document.getElementById('nextPageBtn');
+    const pageSelect = document.getElementById('pageSelect');
+    const frontBtn = document.getElementById('frontBtn');
+    const backBtn = document.getElementById('backBtn');
+    const modeSheetBtn = document.getElementById('modeSheetBtn');
+    const modeListBtn = document.getElementById('modeListBtn');
+    const statusText = document.getElementById('statusText');
+    const matchPills = document.getElementById('matchPills');
+    const binderSection = document.getElementById('binderSection');
+    const matchesSection = document.getElementById('matchesSection');
+    const pageHeading = document.getElementById('pageHeading');
+    const sideBadge = document.getElementById('sideBadge');
+    const slotRangeText = document.getElementById('slotRangeText');
+    const pocketGrid = document.getElementById('pocketGrid');
+
+    let entries = [];
+    let slotMap = new Map();
+    let currentPage = 1;
+    let currentSide = 'front';
+    let viewMode = 'sheet';
+    let matchedSlotSet = new Set();
+    let matchedItems = [];
+
+    for (let p = 1; p <= TOTAL_PAGES; p++) {
+      const opt = document.createElement('option');
+      opt.value = String(p);
+      opt.textContent = `Page ${p}`;
+      pageSelect.appendChild(opt);
+    }
+
+    function formatName(slug) {
+      return String(slug || '').replace(/-/g, ' ');
+    }
+
+    function rebuildSlotMap() {
+      slotMap = new Map();
+      entries.forEach((item) => {
+        const slot = Number(item.binderSlot ?? item.dex);
+        if (slot >= 1 && slot <= 1088) {
+          slotMap.set(slot, item);
+        }
+      });
+    }
+
+    function getSideStartSlot(page, side) {
+      const pageStart = (page - 1) * 32 + 1;
+      return side === 'front' ? pageStart : pageStart + POCKETS_PER_SIDE;
+    }
+
+    function goToLocation(page, side, switchToSheet = true) {
+      currentPage = Math.min(Math.max(Number(page) || 1, 1), TOTAL_PAGES);
+      currentSide = side === 'back' ? 'back' : 'front';
+      if (switchToSheet) {
+        viewMode = 'sheet';
+      }
+      render();
+    }
+
+    function updateMatches() {
+      const rawQuery = searchInput.value.trim();
+      const q = rawQuery.toLowerCase();
+      matchedSlotSet = new Set();
+      matchedItems = [];
+
+      if (!q) {
+        statusText.textContent = `Loaded ${entries.length} Pokémon. Viewing Page ${currentPage} ${currentSide === 'front' ? 'Front' : 'Back'}.`;
+        matchPills.innerHTML = '';
+        return;
+      }
+
+      const numQuery = q.replace(/^#/, '');
+      matchedItems = entries.filter((item) => {
+        const nameHit = String(item.name || '').toLowerCase().includes(q);
+        const dexHit = String(item.dex || '') === numQuery || String(item.dex || '').startsWith(numQuery);
+        return nameHit || dexHit;
+      });
+
+      matchedItems.forEach((item) => {
+        matchedSlotSet.add(Number(item.binderSlot ?? item.dex));
+      });
+
+      statusText.textContent = `${matchedItems.length} match${matchedItems.length === 1 ? '' : 'es'} for "${rawQuery}".`;
+
+      matchPills.innerHTML = '';
+      matchedItems.slice(0, 12).forEach((item) => {
+        const pill = document.createElement('button');
+        pill.type = 'button';
+        pill.className = 'match-pill';
+        const sideLabel = item.side === 'back' ? 'Back' : 'Front';
+        pill.textContent = `#${item.dex} ${formatName(item.name)} → P${item.page} ${sideLabel} #${item.pocket}`;
+        pill.addEventListener('click', () => {
+          goToLocation(item.page, item.side, true);
+        });
+        matchPills.appendChild(pill);
+      });
+    }
+
+    function renderBinderSheet() {
+      pageSelect.value = String(currentPage);
+      frontBtn.classList.toggle('active', currentSide === 'front');
+      backBtn.classList.toggle('active', currentSide === 'back');
+      prevPageBtn.disabled = currentPage <= 1;
+      nextPageBtn.disabled = currentPage >= TOTAL_PAGES;
+
+      const startSlot = getSideStartSlot(currentPage, currentSide);
+      const endSlot = startSlot + POCKETS_PER_SIDE - 1;
+
+      pageHeading.textContent = `Page ${currentPage}`;
+      sideBadge.textContent = currentSide === 'front' ? 'Front' : 'Back';
+      slotRangeText.textContent = `Binder Slots ${startSlot}–${endSlot}`;
+
+      pocketGrid.innerHTML = '';
+      const hasActiveSearch = searchInput.value.trim().length > 0;
+      const frag = document.createDocumentFragment();
+
+      for (let pocket = 1; pocket <= POCKETS_PER_SIDE; pocket++) {
+        const slot = startSlot + pocket - 1;
+        const item = slotMap.get(slot);
+        const isMatched = matchedSlotSet.has(slot);
+
+        const cell = document.createElement('div');
+        cell.className = 'pocket';
+
+        if (!item) {
+          cell.classList.add('empty');
+          cell.innerHTML = `
+            <div class="pocket-meta">
+              <span class="pocket-num">Pocket ${pocket}</span>
+              <span>Slot ${slot}</span>
+            </div>
+            <div class="empty-label">Open Pocket</div>
+          `;
+        } else {
+          if (isMatched) {
+            cell.classList.add('highlighted');
+          } else if (hasActiveSearch) {
+            cell.classList.add('dimmed');
+          }
+
+          cell.innerHTML = `
+            <div class="pocket-meta">
+              <span class="pocket-num">Pocket ${pocket}</span>
+              <span class="dex-tag">#${String(item.dex).padStart(4, '0')}</span>
+            </div>
+            <div class="card-art">
+              <img src="${item.image || ''}" alt="${formatName(item.name)}" loading="lazy" />
+            </div>
+            <div class="poke-name">${formatName(item.name)}</div>
+          `;
+        }
+
+        frag.appendChild(cell);
+      }
+
+      pocketGrid.appendChild(frag);
+    }
+
+    function renderSearchList() {
+      matchesSection.innerHTML = '';
+      if (!matchedItems.length) {
+        matchesSection.innerHTML = '<div class="status-bar">No matching Pokémon found.</div>';
+        return;
+      }
+
+      const frag = document.createDocumentFragment();
+      matchedItems.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'match-card';
+        const sideLabel = item.side === 'back' ? 'Back' : 'Front';
+        card.innerHTML = `
+          <div class="pocket-meta">
+            <span class="dex-tag">#${String(item.dex).padStart(4, '0')}</span>
+            <span>Slot ${item.binderSlot ?? item.dex}</span>
+          </div>
+          <div class="card-art">
+            <img src="${item.image || ''}" alt="${formatName(item.name)}" loading="lazy" />
+          </div>
+          <div class="poke-name">${formatName(item.name)}</div>
+          <div class="slot-range" style="text-align:center;">
+            Page ${item.page} • ${sideLabel} • Pocket ${item.pocket}
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          goToLocation(item.page, item.side, true);
+        });
+        frag.appendChild(card);
+      });
+      matchesSection.appendChild(frag);
+    }
+
+    function render() {
+      modeSheetBtn.classList.toggle('active', viewMode === 'sheet');
+      modeListBtn.classList.toggle('active', viewMode === 'list');
+      binderSection.classList.toggle('hidden', viewMode !== 'sheet');
+      matchesSection.classList.toggle('hidden', viewMode !== 'list');
+
+      if (viewMode === 'sheet') {
+        renderBinderSheet();
+      } else {
+        renderSearchList();
+      }
+    }
+
+    searchInput.addEventListener('input', () => {
+      updateMatches();
+      if (matchedItems.length > 0 && viewMode === 'sheet') {
+        const first = matchedItems[0];
+        currentPage = Number(first.page) || currentPage;
+        currentSide = first.side === 'back' ? 'back' : 'front';
+      }
+      render();
+    });
+
+    prevPageBtn.addEventListener('click', () => goToLocation(currentPage - 1, currentSide, true));
+    nextPageBtn.addEventListener('click', () => goToLocation(currentPage + 1, currentSide, true));
+    pageSelect.addEventListener('change', (e) => goToLocation(Number(e.target.value), currentSide, true));
+    frontBtn.addEventListener('click', () => goToLocation(currentPage, 'front', true));
+    backBtn.addEventListener('click', () => goToLocation(currentPage, 'back', true));
+
+    modeSheetBtn.addEventListener('click', () => {
+      viewMode = 'sheet';
+      render();
+    });
+
+    modeListBtn.addEventListener('click', () => {
+      viewMode = 'list';
+      render();
+    });
+
+    async function loadJsonData(data) {
+      if (!Array.isArray(data)) return;
+      entries = data;
+      rebuildSlotMap();
+      updateMatches();
+      render();
+    }
+
+    (async () => {
+      try {
+        const jsonUrl = new URL('./vaultx-16pocket-dex.json', window.location.href).href;
+        const res = await fetch(jsonUrl, { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        await loadJsonData(data);
+      } catch {
+        return;
+      }
+    })();
+  </script>
 </body>
 </html>
