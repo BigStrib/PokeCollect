@@ -3,470 +3,120 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>National Dex 4×4 Binder</title>
+  <title>National Pokédex • 4×4 Card Binder</title>
+  <link rel="stylesheet" href="styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --bg: #0a0a0c;
-      --surface: #141418;
-      --pocket: #1b1b22;
-      --pocket-border: #2b2b36;
-      --accent: #991b1b;
-      --accent-hover: #b91c1c;
-      --caught-glow: #15803d;
-      --text: #e5e7eb;
-      --muted: #9ca3af;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, sans-serif;
-      padding: 1.25rem;
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--surface);
-      border: 1px solid var(--pocket-border);
-      border-radius: 12px;
-      padding: 1rem 1.25rem;
-      margin-bottom: 1.25rem;
-    }
-
-    .title-group h1 {
-      font-size: 1.35rem;
-      letter-spacing: 0.5px;
-    }
-
-    .stats {
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-top: 0.25rem;
-    }
-
-    .stats strong {
-      color: #fff;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.65rem;
-      align-items: center;
-    }
-
-    input[type="search"] {
-      background: var(--bg);
-      border: 1px solid var(--pocket-border);
-      color: var(--text);
-      padding: 0.55rem 0.85rem;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      width: 220px;
-      outline: none;
-    }
-
-    input[type="search"]:focus {
-      border-color: var(--accent);
-    }
-
-    .tabs {
-      display: flex;
-      background: var(--bg);
-      border: 1px solid var(--pocket-border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 0.55rem 0.95rem;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.9rem;
-      transition: 0.15s;
-    }
-
-    .tab-btn.active {
-      background: var(--accent);
-      color: #fff;
-    }
-
-    /* 4x4 Binder Page */
-    .binder-page {
-      background: var(--surface);
-      border: 2px solid var(--pocket-border);
-      border-radius: 16px;
-      padding: 1.1rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
-    }
-
-    .binder-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 0.85rem;
-    }
-
-    @media (max-width: 640px) {
-      .binder-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    .pocket {
-      background: linear-gradient(145deg, #1d1d25, #131318);
-      border: 1px solid var(--pocket-border);
-      border-radius: 10px;
-      padding: 0.75rem 0.5rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      position: relative;
-      transition: transform 0.12s ease, border-color 0.15s ease;
-    }
-
-    .pocket:hover {
-      transform: translateY(-2px);
-      border-color: #4b5563;
-    }
-
-    .pocket.is-caught {
-      border-color: var(--caught-glow);
-      background: linear-gradient(145deg, #132218, #121614);
-    }
-
-    .dex-num {
-      position: absolute;
-      top: 6px;
-      left: 8px;
-      font-size: 0.75rem;
-      color: var(--muted);
-      font-weight: 700;
-    }
-
-    .pocket img {
-      width: 84px;
-      height: 84px;
-      object-fit: contain;
-      image-rendering: pixelated;
-      margin: 0.4rem 0;
-    }
-
-    .poke-name {
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-align: center;
-      margin-bottom: 0.55rem;
-      text-transform: capitalize;
-    }
-
-    .toggle-btn {
-      width: 90%;
-      padding: 0.4rem;
-      border-radius: 6px;
-      border: 1px solid var(--pocket-border);
-      background: #23232d;
-      color: var(--text);
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-
-    .toggle-btn:hover {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #fff;
-    }
-
-    .pocket.is-caught .toggle-btn {
-      background: var(--caught-glow);
-      border-color: #16a34a;
-      color: #fff;
-    }
-
-    .pocket.is-caught .toggle-btn:hover {
-      background: #991b1b;
-      border-color: #b91c1c;
-    }
-
-    /* Pagination */
-    .pagination {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 1rem;
-      margin-top: 1.25rem;
-    }
-
-    .page-btn {
-      background: var(--surface);
-      border: 1px solid var(--pocket-border);
-      color: var(--text);
-      padding: 0.5rem 1rem;
-      border-radius: 8px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .page-btn:disabled {
-      opacity: 0.35;
-      cursor: not-allowed;
-    }
-
-    .page-btn:not(:disabled):hover {
-      border-color: var(--accent);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 3rem 1rem;
-      color: var(--muted);
-    }
-
-    .sync-badge {
-      font-size: 0.75rem;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      background: #1f2937;
-      color: var(--muted);
-    }
-  </style>
 </head>
 <body>
-
-  <header>
-    <div class="title-group">
-      <h1>National Dex Binder <span class="sync-badge" id="syncStatus">Connecting...</span></h1>
-      <div class="stats">
-        Caught: <strong id="caughtCount">0</strong> / <strong id="totalCount">1025</strong>
-        &nbsp;•&nbsp; Remaining: <strong id="neededCount">1025</strong>
+  <div class="app-shell">
+    <!-- Top Header & Stats -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="26" height="26">
+            <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/>
+            <path d="M2 12h20" stroke="currentColor" stroke-width="2"/>
+            <circle cx="12" cy="12" r="3.2" fill="#000" stroke="currentColor" stroke-width="2"/>
+          </svg>
+        </div>
+        <div>
+          <h1>National Dex 4×4 Binder</h1>
+          <p class="subtitle">16-Pocket Side-Loading Master Tracker</p>
+        </div>
       </div>
-    </div>
 
-    <div class="controls">
-      <input type="search" id="searchInput" placeholder="Search name or #..." />
-      <div class="tabs">
-        <button class="tab-btn active" id="tabNeeded" onclick="switchTab('needed')">Needed Binder</button>
-        <button class="tab-btn" id="tabCaught" onclick="switchTab('caught')">Caught Collection</button>
+      <div class="status-cluster">
+        <div class="progress-card">
+          <div class="progress-labels">
+            <span>Collection Progress</span>
+            <strong id="progressText">0 / 1,025 (0%)</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+        <span class="sync-pill" id="syncStatus">Initializing...</span>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="binder-page">
-    <div class="binder-grid" id="binderGrid"></div>
-    <div class="empty-state" id="emptyState" style="display:none;"></div>
-  </main>
+    <!-- Navigation & Search Toolbar -->
+    <section class="toolbar">
+      <div class="view-tabs" role="tablist">
+        <button class="tab-btn active" data-view="all" id="tabAll">
+          Master Binder <span class="badge" id="countAll">1025</span>
+        </button>
+        <button class="tab-btn" data-view="missing" id="tabMissing">
+          Needed <span class="badge" id="countMissing">1025</span>
+        </button>
+        <button class="tab-btn" data-view="caught" id="tabCaught">
+          Caught <span class="badge badge-caught" id="countCaught">0</span>
+        </button>
+      </div>
 
-  <div class="pagination" id="paginationBar">
-    <button class="page-btn" id="prevBtn" onclick="changePage(-1)">← Prev Page</button>
-    <span id="pageIndicator">Page 1 of 1</span>
-    <button class="page-btn" id="nextBtn" onclick="changePage(1)">Next Page →</button>
+      <div class="search-controls">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input type="search" id="searchInput" placeholder="Search Pokémon name or #..." autocomplete="off" />
+        </div>
+
+        <div class="page-jump">
+          <label for="pageJumpInput">Page</label>
+          <input type="number" id="pageJumpInput" min="1" max="65" value="1" />
+          <span id="totalPagesLabel">/ 65</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Physical Binder Spread -->
+    <main class="binder-frame">
+      <div class="binder-header">
+        <div class="page-title" id="binderPageTitle">Binder Page 1</div>
+        <div class="page-range" id="binderPageRange">Slots 1–16 • Dex #0001 – #0016</div>
+      </div>
+
+      <div class="binder-grid" id="binderGrid"></div>
+      <div class="empty-state" id="emptyState" hidden></div>
+    </main>
+
+    <!-- Bottom Page Turn Controls -->
+    <footer class="pagination">
+      <button class="nav-btn" id="firstPageBtn" title="First Page">« First</button>
+      <button class="nav-btn" id="prevPageBtn">← Previous Page</button>
+      <span class="page-readout" id="pageIndicator">Page 1 of 65</span>
+      <button class="nav-btn" id="nextPageBtn">Next Page →</button>
+      <button class="nav-btn" id="lastPageBtn" title="Last Page">Last »</button>
+    </footer>
   </div>
 
-  <script>
-    // ==========================================
-    // 1. SUPABASE CONFIGURATION
-    // ==========================================
-    const SUPABASE_URL = "YOUR_SUPABASE_URL";
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+  <!-- Confirmation Modal -->
+  <div class="modal-backdrop" id="confirmModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Confirm Collection Update</h2>
+        <button class="close-modal" id="closeModalBtn" aria-label="Close">✕</button>
+      </div>
 
-    const useSupabase = SUPABASE_URL.startsWith("http") && SUPABASE_ANON_KEY.length > 20;
-    const sb = useSupabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+      <div class="modal-body">
+        <div class="modal-preview">
+          <img id="modalSprite" src="" alt="" />
+          <div class="modal-meta">
+            <span class="modal-dex" id="modalDex">#0001</span>
+            <h3 id="modalName">Bulbasaur</h3>
+            <span class="modal-location" id="modalLocation">Page 1 • Slot 1</span>
+          </div>
+        </div>
+        <p class="modal-message" id="modalMessage"></p>
+      </div>
 
-    // ==========================================
-    // 2. APP STATE
-    // ==========================================
-    const POCKETS_PER_PAGE = 16; // 4x4 Binder Layout
-    let allPokemon = [];
-    let caughtIds = new Set();
-    let currentTab = "needed"; // "needed" | "caught"
-    let currentPage = 1;
-    let searchQuery = "";
+      <div class="modal-actions">
+        <button class="btn-secondary" id="cancelModalBtn">Cancel</button>
+        <button class="btn-primary" id="confirmModalBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
 
-    const gridEl = document.getElementById("binderGrid");
-    const emptyEl = document.getElementById("emptyState");
-    const syncStatusEl = document.getElementById("syncStatus");
-
-    // ==========================================
-    // 3. INITIALIZE DATA
-    // ==========================================
-    async function init() {
-      try {
-        const res = await fetch("pokemon.json");
-        allPokemon = await res.json();
-      } catch (err) {
-        emptyEl.style.display = "block";
-        emptyEl.textContent = "Could not load pokemon.json. Make sure it is in the same folder as index.html.";
-        return;
-      }
-
-      if (useSupabase) {
-        const { data, error } = await sb.from("caught_pokemon").select("id");
-        if (!error && data) {
-          caughtIds = new Set(data.map(row => row.id));
-          syncStatusEl.textContent = "Supabase Synced";
-        } else {
-          console.error(error);
-          syncStatusEl.textContent = "Supabase Error (Local Mode)";
-          loadLocalFallback();
-        }
-      } else {
-        syncStatusEl.textContent = "Local Storage Mode";
-        loadLocalFallback();
-      }
-
-      updateStats();
-      renderBinder();
-    }
-
-    function loadLocalFallback() {
-      const saved = JSON.parse(localStorage.getItem("caught_pokemon_ids") || "[]");
-      caughtIds = new Set(saved);
-    }
-
-    function saveLocalFallback() {
-      localStorage.setItem("caught_pokemon_ids", JSON.stringify([...caughtIds]));
-    }
-
-    // ==========================================
-    // 4. TOGGLE CAUGHT & SYNC TO SUPABASE
-    // ==========================================
-    async function toggleCaught(id, name) {
-      const isCurrentlyCaught = caughtIds.has(id);
-
-      // Optimistic UI update so moving between lists feels instant
-      if (isCurrentlyCaught) {
-        caughtIds.delete(id);
-      } else {
-        caughtIds.add(id);
-      }
-
-      updateStats();
-      renderBinder();
-
-      if (useSupabase) {
-        syncStatusEl.textContent = "Saving...";
-        if (isCurrentlyCaught) {
-          const { error } = await sb.from("caught_pokemon").delete().eq("id", id);
-          syncStatusEl.textContent = error ? "Sync Failed" : "Supabase Synced";
-        } else {
-          const { error } = await sb.from("caught_pokemon").upsert({ id, name });
-          syncStatusEl.textContent = error ? "Sync Failed" : "Supabase Synced";
-        }
-      } else {
-        saveLocalFallback();
-      }
-    }
-
-    // ==========================================
-    // 5. FILTERING & RENDERING (4x4 BINDER)
-    // ==========================================
-    function getFilteredList() {
-      return allPokemon.filter(p => {
-        const isCaught = caughtIds.has(p.id);
-
-        // Separate Needed vs Caught sections
-        if (currentTab === "needed" && isCaught) return false;
-        if (currentTab === "caught" && !isCaught) return false;
-
-        // Search by name or Dex number
-        if (searchQuery) {
-          const q = searchQuery.toLowerCase().trim();
-          const matchName = p.name.toLowerCase().includes(q);
-          const matchId = String(p.id) === q || `#${p.id}` === q;
-          return matchName || matchId;
-        }
-        return true;
-      });
-    }
-
-    function renderBinder() {
-      const filtered = getFilteredList();
-      const totalPages = Math.max(1, Math.ceil(filtered.length / POCKETS_PER_PAGE));
-      if (currentPage > totalPages) currentPage = totalPages;
-
-      const start = (currentPage - 1) * POCKETS_PER_PAGE;
-      const pageItems = filtered.slice(start, start + POCKETS_PER_PAGE);
-
-      gridEl.innerHTML = "";
-
-      if (pageItems.length === 0) {
-        emptyEl.style.display = "block";
-        emptyEl.textContent = currentTab === "caught"
-          ? "No caught Pokémon match your filter yet."
-          : "All matching Pokémon have been caught!";
-      } else {
-        emptyEl.style.display = "none";
-      }
-
-      pageItems.forEach(p => {
-        const isCaught = caughtIds.has(p.id);
-        const pocket = document.createElement("div");
-        pocket.className = `pocket ${isCaught ? "is-caught" : ""}`;
-
-        pocket.innerHTML = `
-          <span class="dex-num">#${String(p.id).padStart(4, "0")}</span>
-          <img src="${p.image}" alt="${p.name}" loading="lazy" />
-          <div class="poke-name">${p.name}</div>
-          <button class="toggle-btn" onclick="toggleCaught(${p.id}, '${p.name.replace(/'/g, "\\'")}')">
-            ${isCaught ? "✓ Caught (Undo)" : "+ Mark Caught"}
-          </button>
-        `;
-
-        gridEl.appendChild(pocket);
-      });
-
-      document.getElementById("pageIndicator").textContent = `Page ${currentPage} of ${totalPages}`;
-      document.getElementById("prevBtn").disabled = currentPage <= 1;
-      document.getElementById("nextBtn").disabled = currentPage >= totalPages;
-    }
-
-    function updateStats() {
-      const total = allPokemon.length;
-      const caught = caughtIds.size;
-      document.getElementById("totalCount").textContent = total;
-      document.getElementById("caughtCount").textContent = caught;
-      document.getElementById("neededCount").textContent = total - caught;
-    }
-
-    function switchTab(tab) {
-      currentTab = tab;
-      currentPage = 1;
-      document.getElementById("tabNeeded").classList.toggle("active", tab === "needed");
-      document.getElementById("tabCaught").classList.toggle("active", tab === "caught");
-      renderBinder();
-    }
-
-    function changePage(delta) {
-      currentPage += delta;
-      renderBinder();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    document.getElementById("searchInput").addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      currentPage = 1;
-      renderBinder();
-    });
-
-    init();
-  </script>
+  <script src="script.js"></script>
 </body>
 </html>
