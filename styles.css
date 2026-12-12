@@ -12,13 +12,12 @@
   --crimson: #e11d48;
   --crimson-hover: #be123c;
   --crimson-soft: rgba(225, 29, 72, 0.15);
-  --crimson-glow: rgba(225, 29, 72, 0.4);
+  --crimson-glow: rgba(225, 29, 72, 0.35);
 
   --emerald: #10b981;
   --emerald-soft: rgba(16, 185, 129, 0.15);
   --emerald-border: rgba(16, 185, 129, 0.5);
   --emerald-text: #6ee7b7;
-  --emerald-glow: rgba(16, 185, 129, 0.35);
 
   --amber: #f59e0b;
   --amber-soft: rgba(245, 158, 11, 0.15);
@@ -26,11 +25,8 @@
   --radius-lg: 16px;
   --radius-md: 12px;
   --radius-sm: 8px;
-  --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.45);
   --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.75);
-
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 *,
@@ -71,14 +67,14 @@ textarea {
 }
 
 /* ==========================================================================
-   Top Sticky Header
+   Top Header (Sync indicator removed on Mobile)
    ========================================================================== */
 
 .topbar {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(11, 11, 16, 0.88);
+  background: rgba(11, 11, 16, 0.92);
   backdrop-filter: blur(20px) saturate(150%);
   -webkit-backdrop-filter: blur(20px) saturate(150%);
   border-bottom: 1px solid var(--line-subtle);
@@ -112,12 +108,6 @@ textarea {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  filter: drop-shadow(0 0 10px var(--crimson-glow));
-  transition: transform 0.3s var(--ease-spring);
-}
-
-.brand-mark:hover {
-  transform: rotate(15deg) scale(1.1);
 }
 
 .brand h1 {
@@ -143,7 +133,7 @@ textarea {
   gap: 6px;
 }
 
-/* Sync Pill (Hidden on Mobile) */
+/* Sync indicator (Desktop only) */
 .sync-pill {
   display: inline-flex;
   align-items: center;
@@ -155,7 +145,6 @@ textarea {
   border: 1px solid var(--line-subtle);
   background: var(--bg-elevated);
   color: var(--text-secondary);
-  transition: all 0.25s ease;
 }
 
 .sync-dot {
@@ -173,7 +162,6 @@ textarea {
 
 .sync-pill.status-saved .sync-dot {
   background: var(--emerald);
-  box-shadow: 0 0 8px var(--emerald);
 }
 
 .sync-pill.status-syncing {
@@ -184,7 +172,6 @@ textarea {
 
 .sync-pill.status-syncing .sync-dot {
   background: var(--amber);
-  animation: pulseDot 1s infinite alternate;
 }
 
 .sync-pill.status-error {
@@ -197,11 +184,6 @@ textarea {
   background: var(--crimson);
 }
 
-@keyframes pulseDot {
-  from { transform: scale(0.85); opacity: 0.5; }
-  to { transform: scale(1.25); opacity: 1; }
-}
-
 .user-chip {
   font-size: 0.72rem;
   font-weight: 600;
@@ -212,16 +194,17 @@ textarea {
   border-radius: 999px;
 }
 
-/* Remove Sync Pill on mobile devices */
+/* Remove sync indicators on mobile screens */
 @media (max-width: 639px) {
   .sync-pill,
-  .sync-caught {
+  .sync-caught,
+  [class*="sync"] {
     display: none !important;
   }
 }
 
 /* ==========================================================================
-   Telemetry & Shimmer Progress Bar
+   Telemetry & Clean Meter (No Looping Animation)
    ========================================================================== */
 
 .progress-panel {
@@ -293,20 +276,12 @@ textarea {
   height: 100%;
   width: 0%;
   border-radius: 999px;
-  background: linear-gradient(90deg, var(--crimson) 0%, #fb7185 50%, var(--crimson) 100%);
-  background-size: 200% 100%;
-  box-shadow: 0 0 10px var(--crimson-glow);
-  transition: width 0.4s var(--ease-out);
-  animation: shimmerTrack 2.5s infinite linear;
-}
-
-@keyframes shimmerTrack {
-  0% { background-position: 100% 0; }
-  100% { background-position: -100% 0; }
+  background: linear-gradient(90deg, var(--crimson), #fb7185);
+  transition: width 0.3s ease;
 }
 
 /* ==========================================================================
-   Toolbar & Search (Mobile Safe 16px Font)
+   Toolbar & Search (Mobile Safe 16px Font - No Auto Zoom)
    ========================================================================== */
 
 .toolbar {
@@ -321,7 +296,6 @@ textarea {
   flex: 1;
 }
 
-/* 16px font-size prevents mobile Safari/Chrome from zooming in while typing */
 .search-box input {
   width: 100%;
   height: 36px;
@@ -332,12 +306,11 @@ textarea {
   padding: 0 32px 0 11px;
   font-size: 16px;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.15s ease;
 }
 
 .search-box input:focus {
   border-color: var(--crimson);
-  box-shadow: 0 0 0 3px var(--crimson-soft);
 }
 
 .clear-btn {
@@ -356,11 +329,9 @@ textarea {
   align-items: center;
   justify-content: center;
   touch-action: manipulation;
-  transition: transform 0.15s ease, background 0.15s ease;
 }
 
 .clear-btn:active {
-  transform: scale(0.9);
   background: rgba(255, 255, 255, 0.2);
 }
 
@@ -384,22 +355,17 @@ textarea {
   border-radius: var(--radius-sm);
   cursor: pointer;
   touch-action: manipulation;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
   white-space: nowrap;
-}
-
-.seg-btn:active {
-  transform: scale(0.95);
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .seg-btn.active {
   background: var(--text-primary);
   color: var(--bg-canvas);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
 }
 
 /* ==========================================================================
-   Pager Bar & Screen-Constrained Mobile Dropdown
+   Pager Bar & Screen-Bound Dropdown (Fixed Mobile Dropdown Bug)
    ========================================================================== */
 
 .pager-bar {
@@ -433,11 +399,6 @@ textarea {
   cursor: pointer;
   touch-action: manipulation;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-  transition: transform 0.15s var(--ease-spring), border-color 0.2s ease;
-}
-
-.page-picker-trigger:active {
-  transform: scale(0.95);
 }
 
 .picker-prefix,
@@ -460,7 +421,7 @@ textarea {
   color: var(--text-secondary);
   font-size: 0.74rem;
   margin-left: 2px;
-  transition: transform 0.25s var(--ease-spring);
+  transition: transform 0.15s ease;
 }
 
 .page-picker-trigger[aria-expanded="true"] .picker-chevron {
@@ -468,22 +429,21 @@ textarea {
   color: #fda4af;
 }
 
-/* Screen-Bound Mobile Dropdown: Clamped right below topbar, never goes off screen */
+/* Mobile Dropdown Fix: Pinned right below topbar, never goes off screen */
 @media (max-width: 599px) {
   .page-dropdown-menu {
     position: fixed !important;
-    top: max(68px, calc(env(safe-area-inset-top) + 58px)) !important;
+    top: max(58px, calc(env(safe-area-inset-top) + 50px)) !important;
     bottom: auto !important;
     left: 10px !important;
     right: 10px !important;
     width: auto !important;
-    max-height: calc(100dvh - 86px) !important;
+    max-height: calc(100dvh - 78px) !important;
     transform: none !important;
     z-index: 100 !important;
   }
 }
 
-/* Tablet & Desktop Anchored Dropdown */
 @media (min-width: 600px) {
   .page-dropdown-menu {
     position: absolute;
@@ -504,14 +464,8 @@ textarea {
   -webkit-backdrop-filter: blur(24px);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-elevated), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  box-shadow: var(--shadow-elevated);
   overflow: hidden;
-  animation: dropdownEnter 0.2s var(--ease-out);
-}
-
-@keyframes dropdownEnter {
-  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .page-dropdown-head {
@@ -561,11 +515,7 @@ textarea {
   font-variant-numeric: tabular-nums;
   cursor: pointer;
   touch-action: manipulation;
-  transition: background-color 0.15s ease, transform 0.1s ease;
-}
-
-.page-option:active {
-  transform: scale(0.98);
+  transition: background-color 0.12s ease;
 }
 
 .page-option.is-selected {
@@ -604,57 +554,68 @@ textarea {
 }
 
 /* ==========================================================================
-   Buttons
+   DROPDOWN: "SIDE BY SIDE" OPTION (Visible ONLY in Caught & Uncaught tabs)
    ========================================================================== */
 
-.btn {
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  touch-action: manipulation;
-  min-height: 38px;
-  padding: 6px 14px;
-  display: inline-flex;
+/* Hidden on ALL tab by default */
+.page-dropdown-list::before,
+.page-option-side-by-side,
+.page-option.side-by-side {
+  display: none !important;
+}
+
+/* 1. When in CAUGHT tab (2nd button): Add Side by Side option at top */
+body:has(.segmented .seg-btn:nth-child(2).active) .page-dropdown-list::before,
+body:has(.segmented .seg-btn:nth-child(2).active) .page-option-side-by-side,
+body:has(.segmented .seg-btn:nth-child(2).active) .page-option.side-by-side {
+  content: "⊞ View All Caught (Side by Side)";
+  display: flex !important;
   align-items: center;
   justify-content: center;
-  transition: transform 0.12s var(--ease-spring), background-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.btn:active:not(:disabled) {
-  transform: scale(0.95);
-}
-
-.btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-.btn-ghost {
-  background: var(--bg-card);
-  border-color: var(--line-strong);
-  color: var(--text-primary);
-}
-
-.btn-surface {
-  background: var(--bg-card);
-  border-color: var(--line-subtle);
-  color: var(--text-primary);
-}
-
-.btn-crimson {
-  background: linear-gradient(180deg, #f43f5e 0%, var(--crimson) 100%);
-  color: #ffffff;
-  box-shadow: 0 4px 14px var(--crimson-glow);
-}
-
-.pager-btn {
   width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 5px;
+  background: var(--emerald-soft);
+  border: 1px solid var(--emerald-border);
+  border-radius: var(--radius-sm);
+  color: var(--emerald-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* 2. When in UNCAUGHT / MISSING tab (3rd button): Add Side by Side option at top */
+body:has(.segmented .seg-btn:nth-child(3).active) .page-dropdown-list::before,
+body:has(.segmented .seg-btn:last-child.active) .page-dropdown-list::before,
+body:has(.segmented .seg-btn:nth-child(3).active) .page-option-side-by-side,
+body:has(.segmented .seg-btn:last-child.active) .page-option.side-by-side {
+  content: "⊞ View All Uncaught (Side by Side)";
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 5px;
+  background: var(--crimson-soft);
+  border: 1px solid rgba(225, 29, 72, 0.45);
+  border-radius: var(--radius-sm);
+  color: #fda4af;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* Never show in ALL tab */
+body:has(.segmented .seg-btn:first-child.active) .page-dropdown-list::before,
+body:has(.segmented .seg-btn:first-child.active) .page-option-side-by-side,
+body:has(.segmented .seg-btn:first-child.active) .page-option.side-by-side {
+  display: none !important;
 }
 
 /* ==========================================================================
-   4x4 Binder Grid & Dex Cards
+   4x4 Binder Grid & Dex Cards (No Bouncing or Floating Animations)
    ========================================================================== */
 
 .binder-stage {
@@ -689,27 +650,19 @@ textarea {
   touch-action: manipulation;
   box-shadow: var(--shadow-card);
   overflow: hidden;
-  transition: transform 0.2s var(--ease-spring), border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .dex-card:active {
-  transform: scale(0.93);
+  opacity: 0.85;
 }
 
-/* Caught Celebration Glow & Animated Pop */
+/* Caught Card Colors */
 .dex-card.is-caught {
   background: 
     radial-gradient(circle at 50% 40%, rgba(16, 185, 129, 0.22), transparent 70%),
     linear-gradient(165deg, rgba(16, 185, 129, 0.12) 0%, #0f1613 100%);
   border-color: var(--emerald-border);
-  box-shadow: 0 4px 16px var(--emerald-glow), inset 0 1px 0 rgba(110, 231, 183, 0.2);
-  animation: cardCaughtPop 0.35s var(--ease-spring);
-}
-
-@keyframes cardCaughtPop {
-  0% { transform: scale(0.9); }
-  50% { transform: scale(1.05); }
-  100% { transform: scale(1); }
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
 }
 
 .dex-num {
@@ -733,16 +686,6 @@ textarea {
   pointer-events: none;
   -webkit-user-drag: none;
   -webkit-touch-callout: none;
-  transition: transform 0.25s var(--ease-spring);
-}
-
-.dex-card.is-caught .dex-sprite {
-  animation: floatSprite 3s ease-in-out infinite;
-}
-
-@keyframes floatSprite {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
 }
 
 .dex-name {
@@ -776,71 +719,127 @@ textarea {
 }
 
 /* ==========================================================================
-   ADVANCED FILTERING & SEARCH ORDERING LOGIC
+   SIDE-BY-SIDE ORDERING & AUTO-HIDE LOGIC
    ========================================================================== */
 
-/* 1. SEARCH: Completely hide non-matching Pokémon and pull matches together */
+/* 1. SEARCH: Completely hide non-matches and pull matching Pokémon side-by-side */
 .dex-card.is-dimmed {
   display: none !important;
 }
 
-/* Unhide all matching Pokémon across all pages when searching */
 body:has(.search-box input:not(:placeholder-shown)) .dex-card:not(.is-dimmed) {
   display: flex !important;
 }
 
-body:has(.search-box input:not(:placeholder-shown)) .binder-grid > .hidden:has(.dex-card:not(.is-dimmed)),
-body:has(.search-box input:not(:placeholder-shown)) .binder-page {
+body:has(.search-box input:not(:placeholder-shown)) .hidden:has(.dex-card:not(.is-dimmed)),
+body:has(.search-box input:not(:placeholder-shown)) .binder-page.hidden {
   display: contents !important;
 }
 
-/* 2. CAUGHT VIEW: Hide all uncaught Pokémon */
+/* 2. CAUGHT TAB: Show ALL caught cards across all pages side-by-side in number order */
 body:has(.segmented .seg-btn:nth-child(2).active) .dex-card:not(.is-caught),
 .app-shell:has(.segmented .seg-btn:nth-child(2).active) .dex-card:not(.is-caught) {
   display: none !important;
 }
 
-/* 3. MISSING VIEW: Hide all caught Pokémon */
-body:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught,
-.app-shell:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught {
-  display: none !important;
-}
-
-/* 4. DEFAULT CAUGHT: Sit right next to each other continuously in order */
-body:has(.segmented .seg-btn:nth-child(2).active):not(:has(.page-picker-wrap:focus-within)) .dex-card.is-caught,
-.app-shell:has(.segmented .seg-btn:nth-child(2).active):not(:has(.page-picker-wrap:focus-within)) .dex-card.is-caught {
+body:has(.segmented .seg-btn:nth-child(2).active) .dex-card.is-caught,
+.app-shell:has(.segmented .seg-btn:nth-child(2).active) .dex-card.is-caught {
   display: flex !important;
 }
 
-/* Un-box any page wrappers so cards from all pages flow seamlessly into the 4x4 grid */
-body:has(.segmented .seg-btn:nth-child(2).active):not(:has(.page-picker-wrap:focus-within)) .binder-page,
-body:has(.segmented .seg-btn:nth-child(2).active):not(:has(.page-picker-wrap:focus-within)) .binder-grid > .hidden:has(.dex-card.is-caught) {
+/* Unhide any page wrappers/containers so cards sit directly next to each other */
+body:has(.segmented .seg-btn:nth-child(2).active) .binder-grid > .hidden,
+body:has(.segmented .seg-btn:nth-child(2).active) .binder-page.hidden,
+body:has(.segmented .seg-btn:nth-child(2).active) .hidden:has(.dex-card.is-caught) {
   display: contents !important;
 }
 
-/* 5. PAGE-BY-PAGE INSPECTION:
-      When the user selects/focuses a page in the dropdown, respect pagination
-      so ONLY that page's caught cards appear! */
-body:has(.segmented .seg-btn:nth-child(2).active):has(.page-picker-wrap:focus-within) .dex-card.hidden,
-.app-shell:has(.segmented .seg-btn:nth-child(2).active):has(.page-picker-wrap:focus-within) .dex-card.hidden {
+/* 3. UNCAUGHT TAB: Show ALL uncaught cards across all pages side-by-side in number order */
+body:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught,
+body:has(.segmented .seg-btn:last-child.active) .dex-card.is-caught,
+.app-shell:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught,
+.app-shell:has(.segmented .seg-btn:last-child.active) .dex-card.is-caught {
   display: none !important;
 }
 
-/* Dynamic Mode Badge: Informs user how to return to Continuous View */
-body:has(.segmented .seg-btn:nth-child(2).active):not(:has(.page-picker-wrap:focus-within)) .page-meta::after {
-  content: "• ALL CAUGHT (ORDERED)";
-  color: var(--emerald-text);
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  font-size: 0.68rem;
+body:has(.segmented .seg-btn:nth-child(3).active) .dex-card:not(.is-caught),
+body:has(.segmented .seg-btn:last-child.active) .dex-card:not(.is-caught),
+.app-shell:has(.segmented .seg-btn:nth-child(3).active) .dex-card:not(.is-caught),
+.app-shell:has(.segmented .seg-btn:last-child.active) .dex-card:not(.is-caught) {
+  display: flex !important;
 }
 
-body:has(.segmented .seg-btn:nth-child(2).active):has(.page-picker-wrap:focus-within) .page-meta::after {
-  content: "• PAGE VIEW (TAP 'CAUGHT' FOR ALL)";
-  color: #fcd34d;
+body:has(.segmented .seg-btn:nth-child(3).active) .binder-grid > .hidden,
+body:has(.segmented .seg-btn:last-child.active) .binder-grid > .hidden,
+body:has(.segmented .seg-btn:nth-child(3).active) .binder-page.hidden,
+body:has(.segmented .seg-btn:last-child.active) .binder-page.hidden,
+body:has(.segmented .seg-btn:nth-child(3).active) .hidden:has(.dex-card:not(.is-caught)) {
+  display: contents !important;
+}
+
+/* Status indicator badge in header */
+body:has(.segmented .seg-btn:nth-child(2).active) .page-meta::after {
+  content: "• ALL CAUGHT (SIDE BY SIDE)";
+  color: var(--emerald-text);
   font-weight: 700;
-  letter-spacing: 0.04em;
-  font-size: 0.68rem;
+  font-size: 0.66rem;
+}
+
+body:has(.segmented .seg-btn:nth-child(3).active) .page-meta::after,
+body:has(.segmented .seg-btn:last-child.active) .page-meta::after {
+  content: "• ALL UNCAUGHT (SIDE BY SIDE)";
+  color: #fda4af;
+  font-weight: 700;
+  font-size: 0.66rem;
+}
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  min-height: 38px;
+  padding: 6px 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s ease;
+}
+
+.btn:active:not(:disabled) {
+  opacity: 0.85;
+}
+
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  background: var(--bg-card);
+  border-color: var(--line-strong);
+  color: var(--text-primary);
+}
+
+.btn-surface {
+  background: var(--bg-card);
+  border-color: var(--line-subtle);
+  color: var(--text-primary);
+}
+
+.btn-crimson {
+  background: linear-gradient(180deg, #f43f5e 0%, var(--crimson) 100%);
+  color: #ffffff;
+}
+
+.pager-btn {
+  width: 100%;
 }
 
 .mobile-hint {
@@ -851,7 +850,7 @@ body:has(.segmented .seg-btn:nth-child(2).active):has(.page-picker-wrap:focus-wi
 }
 
 /* ==========================================================================
-   Modals & Action Sheets
+   Modals & Action Sheets (No Animations)
    ========================================================================== */
 
 .backdrop {
@@ -865,12 +864,6 @@ body:has(.segmented .seg-btn:nth-child(2).active):has(.page-picker-wrap:focus-wi
   align-items: flex-end;
   justify-content: center;
   padding: 10px 10px max(10px, env(safe-area-inset-bottom));
-  animation: backdropIn 0.2s ease-out;
-}
-
-@keyframes backdropIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
 }
 
 .sheet {
@@ -881,12 +874,6 @@ body:has(.segmented .seg-btn:nth-child(2).active):has(.page-picker-wrap:focus-wi
   border-radius: var(--radius-lg);
   padding: 10px 18px 18px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
-  animation: sheetIn 0.25s var(--ease-out);
-}
-
-@keyframes sheetIn {
-  from { transform: translateY(100%); }
-  to { transform: translateY(0); }
 }
 
 .sheet-handle {
@@ -911,7 +898,6 @@ body:has(.segmented .seg-btn:nth-child(2).active):has(.page-picker-wrap:focus-wi
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
 .preview-sprite {
@@ -919,7 +905,6 @@ body:has(.segmented .seg-btn:nth-child(2).active):has(.page-picker-wrap:focus-wi
   height: 84px;
   object-fit: contain;
   image-rendering: pixelated;
-  animation: floatSprite 2.5s ease-in-out infinite;
 }
 
 .preview-meta {
@@ -975,12 +960,10 @@ body:has(.segmented .seg-btn:nth-child(2).active):has(.page-picker-wrap:focus-wi
   padding: 10px 12px;
   font-size: 16px; /* Prevents mobile Safari zoom */
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .input-group input:focus {
   border-color: var(--crimson);
-  box-shadow: 0 0 0 3px var(--crimson-soft);
 }
 
 .error-banner {
@@ -1046,7 +1029,7 @@ body:has(.segmented .seg-btn:nth-child(2).active):has(.page-picker-wrap:focus-wi
   }
 }
 
-/* Desktop Hover States */
+/* Mouse Hover States (Disabled on Touch to Prevent Stuck Styles) */
 @media (hover: hover) and (pointer: fine) {
   .page-picker-trigger:hover {
     border-color: rgba(225, 29, 72, 0.55);
@@ -1073,11 +1056,6 @@ body:has(.segmented .seg-btn:nth-child(2).active):has(.page-picker-wrap:focus-wi
 
   .dex-card:hover {
     border-color: var(--line-strong);
-    transform: translateY(-2px);
-  }
-
-  .dex-card:hover .dex-sprite {
-    transform: scale(1.08);
   }
 
   .dex-card.is-caught:hover {
