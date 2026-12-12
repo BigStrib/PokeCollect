@@ -1,6 +1,7 @@
 const TOTAL_POKEMON = 1025;
 const SLOTS_PER_PAGE = 16;
 const TOTAL_PAGES = Math.ceil(TOTAL_POKEMON / SLOTS_PER_PAGE); // 65
+const LOCAL_STORAGE_KEY = "pokedex_binder_caught_v1";
 
 const config = window.SUPABASE_CONFIG || {};
 const domainSuffix = config.USERNAME_EMAIL_DOMAIN || "binder.local";
@@ -14,9 +15,11 @@ const appState = {
   caughtSet: new Set(),
   page: 1,
   filter: "all", // "all" | "caught" | "uncaught"
+  sideBySide: false, // true when viewing all caught/uncaught side-by-side in order
   searchQuery: "",
   session: null,
   activeTarget: null,
+  pendingImportIds: null, // Holds imported IDs while waiting for override confirmation
   touchStartX: 0,
   touchStartY: 0
 };
@@ -61,6 +64,7 @@ const dom = {
 };
 
 function setPill(stateName, label) {
+  if (!dom.syncPill || !dom.syncLabel) return;
   dom.syncPill.className = `sync-pill status-${stateName}`;
   dom.syncLabel.textContent = label;
 }
@@ -83,6 +87,32 @@ function slotCoordinates(id) {
   return { page, slot };
 }
 
+function saveCaughtToLocal() {
+  try {
+    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify([...appState.caughtSet]));
+  } catch (e) {
+    console.warn("Could not save to localStorage:", e);
+  }
+}
+
+function loadCaughtFromLocal() {
+  try {
+    const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      for (const id of parsed) {
+        const num = Number(id);
+        if (num >= 1 && num <= TOTAL_POKEMON) {
+          appState.caughtSet.add(num);
+        }
+      }
+    }
+  } catch (e) {
+    console.warn("Could not read localStorage:", e);
+  }
+}
+
 function syncAccountHeader() {
   if (appState.session && appState.session.user) {
     const email = appState.session.user.email || "";
@@ -95,9 +125,167 @@ function syncAccountHeader() {
   } else {
     dom.userChip.textContent = "Guest";
     dom.authBtn.textContent = "Sign In";
-    setPill("idle", "Read-Only");
+    setPill("idle", "Local Mode");
   }
 }
+
+/* ==========================================================================
+   Export & Import Setup (With Override Confirmation)
+   ========================================================================== */
+
+function setupImportExportUI() {
+  const cluster = dom.authBtn ? dom.authBtn.parentElement : null;
+  if (!cluster) return;
+
+  // Create Export Button if not present
+  if (!document.getElementById("exportDataBtn")) {
+    const exportBtn = document.createElement("button");
+    exportBtn.type = "button";
+    exportBtn.id = "exportDataBtn";
+    exportBtn.className = "btn btn-surface btn-data";
+    exportBtn.textContent = "Export";
+    exportBtn.title = "Export caught Pokémon data";
+    exportBtn.addEventListener("click", handleExportData);
+    cluster.insertBefore(exportBtn, dom.authBtn);
+  }
+
+  // Create Import Button & Hidden File Input if not present
+  if (!document.getElementById("importDataBtn")) {
+    const importBtn = document.createElement("button");
+    importBtn.type = "button";
+    importBtn.id = "importDataBtn";
+    importBtn.className = "btn btn-surface btn-data";
+    importBtn.textContent = "Import";
+    importBtn.title = "Import caught Pokémon data";
+
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.id = "importFileInput";
+    fileInput.accept = ".json,application/json";
+    fileInput.className = "hidden";
+
+    importBtn.addEventListener("click", () => {
+      fileInput.value = "";
+      fileInput.click();
+    });
+
+    fileInput.addEventListener("change", handleImportFileSelect);
+
+    cluster.insertBefore(importBtn, dom.authBtn);
+    cluster.appendChild(fileInput);
+  }
+}
+
+function handleExportData() {
+  const sortedIds = [...appState.caughtSet].sort((a, b) => a - b);
+  const payload = {
+    app: "pokedex-binder",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    totalCaught: sortedIds.length,
+    caughtIds: sortedIds
+  };
+
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const datePart = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `pokedex-backup-${datePart}.json`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+function handleImportFileSelect(e) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = (event) => {
+    try {
+      const parsed = JSON.parse(String(event.target.result || ""));
+      const rawList = Array.isArray(parsed)
+        ? parsed
+        : Array.isArray(parsed.caughtIds)
+        ? parsed.caughtIds
+        : Array.isArray(parsed.caught)
+        ? parsed.caught
+        : null;
+
+      if (!rawList) {
+        alert("Invalid backup file format. Could not find a list of caught Pokémon IDs.");
+        return;
+      }
+
+      const validIds = [];
+      for (const item of rawList) {
+        const id = Number(typeof item === "object" && item !== null ? item.id || item.pokemon_id : item);
+        if (Number.isInteger(id) && id >= 1 && id <= TOTAL_POKEMON) {
+          validIds.push(id);
+        }
+      }
+
+      const uniqueIds = [...new Set(validIds)].sort((a, b) => a - b);
+      openImportOverrideConfirm(uniqueIds);
+    } catch (err) {
+      console.error("Import parse error:", err);
+      alert("Could not read backup file. Please make sure it is a valid JSON export.");
+    }
+  };
+  reader.readAsText(file);
+}
+
+function openImportOverrideConfirm(importedIds) {
+  appState.activeTarget = null;
+  appState.pendingImportIds = importedIds;
+
+  const previewId = importedIds[0] || 1;
+  dom.confirmImg.src = `icons/${previewId}.png`;
+  dom.confirmImg.alt = "Import Backup";
+  dom.confirmSub.textContent = `Backup File · ${importedIds.length} Caught Pokémon`;
+  dom.confirmHeading.textContent = "Override Existing Data?";
+  dom.confirmQuestion.textContent =
+    `Warning: Importing this file (${importedIds.length} caught Pokémon) will override any existing data. Are you sure you want to continue?`;
+  dom.confirmSubmitBtn.textContent = "Override & Import";
+  dom.confirmBackdrop.classList.remove("hidden");
+}
+
+async function commitImportOverride(importedIds) {
+  appState.caughtSet = new Set(importedIds);
+  saveCaughtToLocal();
+  renderBinder();
+
+  if (sb && appState.session && appState.session.user) {
+    const uid = appState.session.user.id;
+    setPill("syncing", "Syncing Import...");
+
+    const delRes = await sb.from("user_collections").delete().eq("user_id", uid);
+    if (delRes.error) {
+      console.error("Supabase clear error during import:", delRes.error);
+      setPill("error", "Sync Error");
+      return;
+    }
+
+    if (importedIds.length > 0) {
+      const rows = importedIds.map((pid) => ({ user_id: uid, pokemon_id: pid }));
+      const insRes = await sb
+        .from("user_collections")
+        .upsert(rows, { onConflict: "user_id,pokemon_id" });
+      if (insRes.error) {
+        console.error("Supabase insert error during import:", insRes.error);
+        setPill("error", "Sync Error");
+        return;
+      }
+    }
+    setPill("saved", "Caught Synced");
+  }
+}
+
+/* ==========================================================================
+   Data Fetching & Supabase Sync
+   ========================================================================== */
 
 async function fetchDexDataset() {
   const resp = await fetch("pokemon.json");
@@ -106,7 +294,6 @@ async function fetchDexDataset() {
   }
   const source = await resp.json();
   const entries = [];
-
   for (let id = 1; id <= TOTAL_POKEMON; id++) {
     const record = Array.isArray(source)
       ? source.find((row) => Number(row.id) === id)
@@ -118,59 +305,90 @@ async function fetchDexDataset() {
       sprite: `icons/${id}.png`
     });
   }
-
   appState.dex = entries;
 }
 
 async function loadCaughtFromSupabase() {
   appState.caughtSet.clear();
   if (!sb || !appState.session || !appState.session.user) {
+    loadCaughtFromLocal();
     renderBinder();
     return;
   }
-
   setPill("syncing", "Syncing...");
   const { data, error } = await sb
     .from("user_collections")
     .select("pokemon_id")
     .eq("user_id", appState.session.user.id);
-
   if (error) {
     console.error("Supabase load error:", error);
     setPill("error", "Sync Error");
+    loadCaughtFromLocal();
     renderBinder();
     return;
   }
-
   for (const row of data || []) {
     appState.caughtSet.add(Number(row.pokemon_id));
   }
-
+  saveCaughtToLocal();
   setPill("saved", "Caught Synced");
   renderBinder();
 }
+
+/* ==========================================================================
+   Page Dropdown (Includes "Side by Side" Option for Caught & Uncaught)
+   ========================================================================== */
 
 function buildPageDropdownOptions() {
   if (!dom.pageDropdownList) return;
   dom.pageDropdownList.innerHTML = "";
 
+  // Show "Side by Side" option ONLY when in Caught or Uncaught tab
+  if (appState.filter === "caught" || appState.filter === "uncaught") {
+    const isCaughtTab = appState.filter === "caught";
+    const totalCount = isCaughtTab
+      ? appState.caughtSet.size
+      : TOTAL_POKEMON - appState.caughtSet.size;
+
+    const sbsOpt = document.createElement("button");
+    sbsOpt.type = "button";
+    sbsOpt.role = "option";
+    sbsOpt.setAttribute("aria-selected", String(appState.sideBySide));
+    sbsOpt.className = `page-option page-option-sbs${appState.sideBySide ? " is-selected" : ""}`;
+    sbsOpt.innerHTML = `
+      <span class="page-option-main">
+        <span class="page-option-num">Side by Side</span>
+        <span class="page-option-range">All ${isCaughtTab ? "Caught" : "Uncaught"} in Order</span>
+      </span>
+      <span class="page-option-caught has-caught">
+        ${totalCount} Total
+      </span>
+    `;
+    sbsOpt.addEventListener("click", () => {
+      appState.sideBySide = true;
+      renderBinder();
+      closePageDropdown();
+    });
+    dom.pageDropdownList.appendChild(sbsOpt);
+  }
+
+  // Build Page 1..65 options
   for (let p = 1; p <= TOTAL_PAGES; p++) {
     const startId = (p - 1) * SLOTS_PER_PAGE + 1;
     const endId = Math.min(p * SLOTS_PER_PAGE, TOTAL_POKEMON);
     const slotCount = endId - startId + 1;
-
     let caughtOnPage = 0;
     for (let id = startId; id <= endId; id++) {
       if (appState.caughtSet.has(id)) caughtOnPage++;
     }
 
+    const isPageSelected = !appState.sideBySide && p === appState.page;
     const opt = document.createElement("button");
     opt.type = "button";
     opt.role = "option";
-    opt.setAttribute("aria-selected", String(p === appState.page));
-    opt.className = `page-option${p === appState.page ? " is-selected" : ""}`;
+    opt.setAttribute("aria-selected", String(isPageSelected));
+    opt.className = `page-option${isPageSelected ? " is-selected" : ""}`;
     opt.dataset.page = String(p);
-
     opt.innerHTML = `
       <span class="page-option-main">
         <span class="page-option-num">Page ${p}</span>
@@ -180,12 +398,11 @@ function buildPageDropdownOptions() {
         ${caughtOnPage}/${slotCount} Caught
       </span>
     `;
-
     opt.addEventListener("click", () => {
+      appState.sideBySide = false;
       setPage(p);
       closePageDropdown();
     });
-
     dom.pageDropdownList.appendChild(opt);
   }
 }
@@ -194,7 +411,6 @@ function openPageDropdown() {
   buildPageDropdownOptions();
   dom.pageDropdownMenu.classList.remove("hidden");
   dom.pageDropdownBtn.setAttribute("aria-expanded", "true");
-
   const activeEl = dom.pageDropdownList.querySelector(".page-option.is-selected");
   if (activeEl) {
     activeEl.scrollIntoView({ block: "nearest" });
@@ -215,20 +431,18 @@ function togglePageDropdown() {
   }
 }
 
-function openConfirmSheet(mon) {
-  if (!appState.session || !appState.session.user) {
-    openAuthSheet();
-    return;
-  }
+/* ==========================================================================
+   Catch Confirmation Modal
+   ========================================================================== */
 
+function openConfirmSheet(mon) {
+  appState.pendingImportIds = null;
   appState.activeTarget = mon;
   const alreadyCaught = appState.caughtSet.has(mon.id);
   const { page, slot } = slotCoordinates(mon.id);
-
   dom.confirmImg.src = mon.sprite;
   dom.confirmImg.alt = mon.displayName;
   dom.confirmSub.textContent = `${padDex(mon.id)} · Page ${page} · Slot ${slot}`;
-
   if (alreadyCaught) {
     dom.confirmHeading.textContent = `Uncatch ${mon.displayName}?`;
     dom.confirmQuestion.textContent = `Are you sure you want to unmark ${mon.displayName} as caught?`;
@@ -238,34 +452,32 @@ function openConfirmSheet(mon) {
     dom.confirmQuestion.textContent = `Are you sure you want to catch ${mon.displayName}?`;
     dom.confirmSubmitBtn.textContent = "Mark Caught";
   }
-
   dom.confirmBackdrop.classList.remove("hidden");
 }
 
 function closeConfirmSheet() {
   appState.activeTarget = null;
+  appState.pendingImportIds = null;
   dom.confirmBackdrop.classList.add("hidden");
 }
 
 async function commitCaughtToggle(mon) {
-  if (!sb || !appState.session || !appState.session.user) {
-    openAuthSheet();
-    return;
-  }
-
-  const uid = appState.session.user.id;
   const pid = mon.id;
   const wasCaught = appState.caughtSet.has(pid);
-
   if (wasCaught) {
     appState.caughtSet.delete(pid);
   } else {
     appState.caughtSet.add(pid);
   }
-
-  setPill("syncing", "Syncing...");
+  saveCaughtToLocal();
   renderBinder();
 
+  if (!sb || !appState.session || !appState.session.user) {
+    return;
+  }
+
+  const uid = appState.session.user.id;
+  setPill("syncing", "Syncing...");
   let err = null;
   if (wasCaught) {
     const res = await sb
@@ -283,7 +495,6 @@ async function commitCaughtToggle(mon) {
       );
     err = res.error;
   }
-
   if (err) {
     console.error("Supabase toggle error:", err);
     if (wasCaught) {
@@ -291,26 +502,38 @@ async function commitCaughtToggle(mon) {
     } else {
       appState.caughtSet.delete(pid);
     }
+    saveCaughtToLocal();
     setPill("error", "Sync Error");
     renderBinder();
     return;
   }
-
   setPill("saved", "Caught Synced");
   renderBinder();
 }
 
+/* ==========================================================================
+   Binder Rendering (Handles Search, Side-by-Side, and Page Views)
+   ========================================================================== */
+
+function createDexCard(mon, isCaught) {
+  const card = document.createElement("button");
+  card.type = "button";
+  card.className = `dex-card${isCaught ? " is-caught" : ""}`;
+  card.setAttribute(
+    "aria-label",
+    `${padDex(mon.id)} ${mon.displayName}, ${isCaught ? "Caught" : "Uncaught"}`
+  );
+  card.innerHTML = `
+    <span class="dex-num">${padDex(mon.id)}</span>
+    <img class="dex-sprite" src="${mon.sprite}" alt="${mon.displayName}" loading="lazy" />
+    <span class="dex-name">${mon.displayName}</span>
+    <span class="dex-tag">${isCaught ? "Caught" : "Uncaught"}</span>
+  `;
+  card.addEventListener("click", () => openConfirmSheet(mon));
+  return card;
+}
+
 function renderBinder() {
-  const start = (appState.page - 1) * SLOTS_PER_PAGE;
-  const slice = appState.dex.slice(start, start + SLOTS_PER_PAGE);
-  const firstId = start + 1;
-  const lastId = Math.min(start + SLOTS_PER_PAGE, TOTAL_POKEMON);
-
-  dom.pageMeta.textContent = `Binder Page ${appState.page} / ${TOTAL_PAGES} · ${padDex(firstId)}–${padDex(lastId)}`;
-  dom.pickerCurrentPage.textContent = String(appState.page);
-  dom.prevBtn.disabled = appState.page <= 1;
-  dom.nextBtn.disabled = appState.page >= TOTAL_PAGES;
-
   const totalCaught = appState.caughtSet.size;
   const pct = ((totalCaught / TOTAL_POKEMON) * 100).toFixed(1);
   dom.totalCaughtStat.textContent = `${totalCaught} / ${TOTAL_POKEMON}`;
@@ -322,57 +545,132 @@ function renderBinder() {
   }
 
   const q = appState.searchQuery.trim().toLowerCase();
-  let pageCaught = 0;
+  const cleanNumQuery = q.replace(/^#/, "");
   dom.binderGrid.innerHTML = "";
 
-  for (const mon of slice) {
-    const isCaught = appState.caughtSet.has(mon.id);
-    if (isCaught) pageCaught++;
+  // Calculate current page stats
+  const pageStart = (appState.page - 1) * SLOTS_PER_PAGE;
+  const pageSlice = appState.dex.slice(pageStart, pageStart + SLOTS_PER_PAGE);
+  let pageCaught = 0;
+  for (const mon of pageSlice) {
+    if (appState.caughtSet.has(mon.id)) pageCaught++;
+  }
+  dom.pageCaughtStat.textContent = `${pageCaught} / ${pageSlice.length}`;
 
-    const matchesStatus =
-      appState.filter === "all" ||
-      (appState.filter === "caught" && isCaught) ||
-      (appState.filter === "uncaught" && !isCaught);
+  // 1. GLOBAL SEARCH MODE: Show all matching Pokémon across the entire Pokédex side-by-side
+  if (q.length > 0) {
+    const matches = appState.dex.filter((mon) => {
+      const isCaught = appState.caughtSet.has(mon.id);
+      const matchesFilter =
+        appState.filter === "all" ||
+        (appState.filter === "caught" && isCaught) ||
+        (appState.filter === "uncaught" && !isCaught);
+      if (!matchesFilter) return false;
 
-    const matchesSearch =
-      !q ||
-      String(mon.id) === q.replace(/^#/, "") ||
-      padDex(mon.id).toLowerCase().includes(q) ||
-      mon.displayName.toLowerCase().includes(q) ||
-      mon.rawName.toLowerCase().includes(q);
+      return (
+        String(mon.id) === cleanNumQuery ||
+        padDex(mon.id).toLowerCase().includes(q) ||
+        mon.displayName.toLowerCase().includes(q) ||
+        mon.rawName.toLowerCase().includes(q)
+      );
+    });
 
-    const card = document.createElement("button");
-    card.type = "button";
-    card.className = `dex-card${isCaught ? " is-caught" : ""}${
-      !matchesStatus || !matchesSearch ? " is-dimmed" : ""
-    }`;
-    card.setAttribute(
-      "aria-label",
-      `${padDex(mon.id)} ${mon.displayName}, ${isCaught ? "Caught" : "Uncaught"}`
-    );
+    dom.pageMeta.textContent = `Search Results · ${matches.length} Found`;
+    dom.pickerCurrentPage.textContent = String(appState.page);
+    dom.prevBtn.disabled = true;
+    dom.nextBtn.disabled = true;
 
-    card.innerHTML = `
-      <span class="dex-num">${padDex(mon.id)}</span>
-      <img class="dex-sprite" src="${mon.sprite}" alt="${mon.displayName}" loading="lazy" />
-      <span class="dex-name">${mon.displayName}</span>
-      <span class="dex-tag">${isCaught ? "Caught" : "Uncaught"}</span>
-    `;
+    if (matches.length === 0) {
+      dom.binderGrid.innerHTML = `<div class="empty-grid-msg">No Pokémon found matching "${appState.searchQuery}".</div>`;
+      return;
+    }
 
-    card.addEventListener("click", () => openConfirmSheet(mon));
-    dom.binderGrid.appendChild(card);
+    const frag = document.createDocumentFragment();
+    for (const mon of matches) {
+      frag.appendChild(createDexCard(mon, appState.caughtSet.has(mon.id)));
+    }
+    dom.binderGrid.appendChild(frag);
+    return;
   }
 
-  dom.pageCaughtStat.textContent = `${pageCaught} / ${slice.length}`;
+  // 2. SIDE BY SIDE MODE (For Caught & Uncaught tabs)
+  if (appState.sideBySide && (appState.filter === "caught" || appState.filter === "uncaught")) {
+    const isCaughtMode = appState.filter === "caught";
+    const list = appState.dex.filter((mon) =>
+      isCaughtMode ? appState.caughtSet.has(mon.id) : !appState.caughtSet.has(mon.id)
+    );
+
+    dom.pageMeta.textContent = `${
+      isCaughtMode ? "All Caught" : "All Uncaught"
+    } · Side by Side (${list.length})`;
+    dom.pickerCurrentPage.textContent = "Side by Side";
+    dom.prevBtn.disabled = true;
+    dom.nextBtn.disabled = true;
+
+    if (list.length === 0) {
+      dom.binderGrid.innerHTML = `<div class="empty-grid-msg">No ${
+        isCaughtMode ? "caught" : "uncaught"
+      } Pokémon yet.</div>`;
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    for (const mon of list) {
+      frag.appendChild(createDexCard(mon, isCaughtMode));
+    }
+    dom.binderGrid.appendChild(frag);
+    return;
+  }
+
+  // 3. STANDARD PAGE VIEW (All tab, or when a user selects a specific Page in Caught/Uncaught)
+  const firstId = pageStart + 1;
+  const lastId = Math.min(pageStart + SLOTS_PER_PAGE, TOTAL_POKEMON);
+  dom.pageMeta.textContent = `Binder Page ${appState.page} / ${TOTAL_PAGES} · ${padDex(firstId)}–${padDex(lastId)}`;
+  dom.pickerCurrentPage.textContent = String(appState.page);
+  dom.prevBtn.disabled = appState.page <= 1;
+  dom.nextBtn.disabled = appState.page >= TOTAL_PAGES;
+
+  const visibleOnPage = pageSlice.filter((mon) => {
+    const isCaught = appState.caughtSet.has(mon.id);
+    if (appState.filter === "caught") return isCaught;
+    if (appState.filter === "uncaught") return !isCaught;
+    return true;
+  });
+
+  if (visibleOnPage.length === 0) {
+    const modeLabel = appState.filter === "caught" ? "caught" : "uncaught";
+    const emptyWrap = document.createElement("div");
+    emptyWrap.className = "empty-grid-msg";
+    emptyWrap.innerHTML = `
+      <span>No ${modeLabel} Pokémon on Page ${appState.page}.</span>
+      <button type="button" class="btn btn-surface empty-sbs-btn">View All Side by Side</button>
+    `;
+    emptyWrap.querySelector(".empty-sbs-btn").addEventListener("click", () => {
+      appState.sideBySide = true;
+      renderBinder();
+    });
+    dom.binderGrid.appendChild(emptyWrap);
+    return;
+  }
+
+  const frag = document.createDocumentFragment();
+  for (const mon of visibleOnPage) {
+    frag.appendChild(createDexCard(mon, appState.caughtSet.has(mon.id)));
+  }
+  dom.binderGrid.appendChild(frag);
 }
 
 function setPage(targetPage) {
   const safePage = Math.min(Math.max(Number(targetPage) || 1, 1), TOTAL_PAGES);
   appState.page = safePage;
+  appState.sideBySide = false;
   renderBinder();
 }
 
 function setFilterMode(nextFilter) {
   appState.filter = nextFilter;
+  // Automatically enable Side-by-Side order when pressing Caught or Uncaught
+  appState.sideBySide = nextFilter === "caught" || nextFilter === "uncaught";
   dom.filterAll.classList.toggle("active", nextFilter === "all");
   dom.filterCaught.classList.toggle("active", nextFilter === "caught");
   dom.filterUncaught.classList.toggle("active", nextFilter === "uncaught");
@@ -382,24 +680,6 @@ function setFilterMode(nextFilter) {
 function handleSearchInput(rawValue) {
   appState.searchQuery = rawValue;
   dom.clearSearchBtn.classList.toggle("hidden", rawValue.length === 0);
-
-  const cleaned = rawValue.trim().toLowerCase().replace(/^#/, "");
-  if (/^\d+$/.test(cleaned)) {
-    const num = Number(cleaned);
-    if (num >= 1 && num <= TOTAL_POKEMON) {
-      appState.page = Math.ceil(num / SLOTS_PER_PAGE);
-    }
-  } else if (cleaned.length >= 2) {
-    const match = appState.dex.find(
-      (item) =>
-        item.displayName.toLowerCase().startsWith(cleaned) ||
-        item.rawName.toLowerCase().startsWith(cleaned)
-    );
-    if (match) {
-      appState.page = Math.ceil(match.id / SLOTS_PER_PAGE);
-    }
-  }
-
   renderBinder();
 }
 
@@ -451,7 +731,7 @@ function attachListeners() {
     dom.quickSearchInput.focus();
   });
 
-  // Mobile swipe navigation across binder grid
+  // Mobile swipe navigation across binder grid (only when viewing pages)
   dom.binderStage.addEventListener(
     "touchstart",
     (e) => {
@@ -465,6 +745,7 @@ function attachListeners() {
   dom.binderStage.addEventListener(
     "touchend",
     (e) => {
+      if (appState.sideBySide || appState.searchQuery.trim().length > 0) return;
       if (!e.changedTouches || e.changedTouches.length === 0) return;
       const dx = e.changedTouches[0].clientX - appState.touchStartX;
       const dy = e.changedTouches[0].clientY - appState.touchStartY;
@@ -485,8 +766,14 @@ function attachListeners() {
   });
 
   dom.confirmSubmitBtn.addEventListener("click", async () => {
+    const importList = appState.pendingImportIds;
     const target = appState.activeTarget;
     closeConfirmSheet();
+
+    if (Array.isArray(importList)) {
+      await commitImportOverride(importList);
+      return;
+    }
     if (target) {
       await commitCaughtToggle(target);
     }
@@ -512,41 +799,34 @@ function attachListeners() {
       dom.authMessage.classList.remove("hidden");
       return;
     }
-
     const rawUser = dom.authUsername.value.trim().toLowerCase();
     const password = dom.authPassword.value;
     if (!rawUser) return;
-
     const email = rawUser.includes("@") ? rawUser : `${rawUser}@${domainSuffix}`;
     dom.authSubmitBtn.disabled = true;
     dom.authSubmitBtn.textContent = "Signing In...";
     dom.authMessage.classList.add("hidden");
-
     const { error } = await sb.auth.signInWithPassword({ email, password });
-
     dom.authSubmitBtn.disabled = false;
     dom.authSubmitBtn.textContent = "Sign In";
-
     if (error) {
       dom.authMessage.textContent = error.message || "Authentication failed.";
       dom.authMessage.classList.remove("hidden");
       return;
     }
-
     closeAuthSheet();
   });
 }
 
 async function boot() {
+  setupImportExportUI();
   attachListeners();
   await fetchDexDataset();
-
   if (sb) {
     const { data } = await sb.auth.getSession();
     appState.session = data.session || null;
     syncAccountHeader();
     await loadCaughtFromSupabase();
-
     sb.auth.onAuthStateChange(async (_event, session) => {
       appState.session = session || null;
       syncAccountHeader();
@@ -554,6 +834,7 @@ async function boot() {
     });
   } else {
     syncAccountHeader();
+    loadCaughtFromLocal();
     renderBinder();
   }
 }
