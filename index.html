@@ -2,186 +2,172 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>National Pokédex 4×4 Binder Tracker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070709" />
+  <title>1,025 Binder Studio — 4×4 Pokédex Tracker</title>
   <link rel="stylesheet" href="styles.css" />
-  <!-- Official @supabase/supabase-js v2 UMD bundle -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
 </head>
 <body>
-  <!-- Top Sticky Control & Utility Bar -->
-  <header class="top-bar">
-    <div class="top-bar__brand">
-      <div class="brand-title">
-        <span class="pokeball-icon" aria-hidden="true"></span>
-        <h1>National Dex 4×4 Binder</h1>
-      </div>
-      <div class="account-controls">
-        <span id="sync-indicator" class="sync-badge sync-badge--idle" title="Cloud Sync Status">
-          Offline / Read-Only
-        </span>
-        <span id="username-display" class="user-email hidden"></span>
-        <button id="open-auth-btn" class="btn btn--primary btn--sm" type="button">
-          Sign In
-        </button>
-        <button id="sign-out-btn" class="btn btn--ghost btn--sm hidden" type="button">
-          Sign Out
-        </button>
-      </div>
-    </div>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="topbar-main">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <div>
+            <h1>1,025 Binder Studio</h1>
+            <p id="pageMeta" class="page-meta">Binder Page 1 / 65 · #0001–#0016</p>
+          </div>
+        </div>
 
-    <!-- Progress Tally Bar -->
-    <div class="progress-section" aria-label="Collection Progress">
-      <div class="progress-stats">
-        <span id="progress-text">0 / 1,025 Collected — 0.0%</span>
-        <div class="backup-controls">
-          <button id="export-json-btn" class="btn btn--ghost btn--xs" type="button" title="Download backup JSON">
-            Export JSON
+        <div class="account-cluster">
+          <div id="syncPill" class="sync-pill status-idle" role="status" aria-live="polite">
+            <span class="sync-dot"></span>
+            <span id="syncLabel">Read-Only</span>
+          </div>
+          <span id="userChip" class="user-chip">Guest</span>
+          <button id="authBtn" type="button" class="btn btn-ghost">Sign In</button>
+        </div>
+      </div>
+
+      <div class="progress-panel">
+        <div class="metric-group">
+          <div class="metric-card">
+            <span class="metric-caption">Total Caught</span>
+            <strong id="totalCaughtStat" class="metric-value">0 / 1025</strong>
+          </div>
+          <div class="metric-card">
+            <span class="metric-caption">Page Caught</span>
+            <strong id="pageCaughtStat" class="metric-value">0 / 16</strong>
+          </div>
+          <div class="metric-card metric-wide">
+            <div class="meter-head">
+              <span class="metric-caption">Dex Completion</span>
+              <span id="completionPct" class="metric-pct">0.0%</span>
+            </div>
+            <div class="meter-track" aria-hidden="true">
+              <div id="completionBar" class="meter-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="search-box">
+            <input
+              id="quickSearchInput"
+              type="search"
+              placeholder="Jump by #1–1025 or name..."
+              aria-label="Jump to Pokémon by Dex number or name"
+              autocomplete="off"
+            />
+            <button id="clearSearchBtn" type="button" class="clear-btn hidden" aria-label="Clear search">×</button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Filter cards">
+            <button id="filterAll" type="button" class="seg-btn active">All</button>
+            <button id="filterCaught" type="button" class="seg-btn">Caught</button>
+            <button id="filterUncaught" type="button" class="seg-btn">Uncaught</button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="pager-bar" aria-label="Binder page navigation">
+        <button id="prevBtn" type="button" class="btn btn-surface pager-btn">← Prev Page</button>
+
+        <div class="pager-center page-picker-wrap">
+          <button
+            id="pageDropdownBtn"
+            type="button"
+            class="page-picker-trigger"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="pageDropdownMenu"
+          >
+            <span class="picker-prefix">Page</span>
+            <strong id="pickerCurrentPage" class="picker-current">1</strong>
+            <span class="picker-total">of 65</span>
+            <span class="picker-chevron" aria-hidden="true">▾</span>
           </button>
-          <label for="import-json-input" class="btn btn--ghost btn--xs" title="Import collected status from JSON">
-            Import JSON
-          </label>
-          <input id="import-json-input" type="file" accept=".json,application/json" class="sr-only" />
-        </div>
-      </div>
-      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="1025" aria-valuenow="0" id="progress-bar-container">
-        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
-      </div>
-    </div>
 
-    <!-- View Mode Switcher & Filters -->
-    <div class="controls-row">
-      <nav class="view-tabs" role="tablist" aria-label="Tracker Views">
-        <button id="tab-list-view" class="tab-btn active" role="tab" aria-selected="true" aria-controls="view-list" type="button">
-          List / Search
-        </button>
-        <button id="tab-binder-view" class="tab-btn" role="tab" aria-selected="false" aria-controls="view-binder" type="button">
-          4×4 Binder Pages
-        </button>
+          <div
+            id="pageDropdownMenu"
+            class="page-dropdown-menu hidden"
+            role="listbox"
+            aria-label="Select binder page"
+          >
+            <div class="page-dropdown-head">
+              <span class="page-dropdown-title">Jump to Binder Page</span>
+              <span class="page-dropdown-hint">16 slots / page</span>
+            </div>
+            <div id="pageDropdownList" class="page-dropdown-list"></div>
+          </div>
+        </div>
+
+        <button id="nextBtn" type="button" class="btn btn-surface pager-btn">Next Page →</button>
       </nav>
+    </header>
 
-      <div id="list-filters" class="filter-group">
-        <div class="search-wrapper">
-          <input
-            type="search"
-            id="search-input"
-            class="input-control"
-            placeholder="Search name or #ID (e.g. Pikachu, 25)..."
-            aria-label="Search Pokémon by name or Pokédex number"
-          />
-        </div>
-
-        <div class="status-pills" role="group" aria-label="Filter by collection status">
-          <button type="button" class="pill-btn active" data-filter="all">All</button>
-          <button type="button" class="pill-btn" data-filter="collected">Collected</button>
-          <button type="button" class="pill-btn" data-filter="missing">Missing</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- Read-Only Banner when Logged Out -->
-  <div id="readonly-banner" class="readonly-banner">
-    <span>Browsing in read-only mode. Sign in to track and sync your binder progress.</span>
-    <button id="banner-signin-btn" class="btn btn--primary btn--xs" type="button">Sign In</button>
+    <main id="binderStage" class="binder-stage">
+      <div id="binderGrid" class="binder-grid" role="grid" aria-label="4 by 4 Pokémon Binder Page"></div>
+      <p class="mobile-hint">Tap any card to confirm Caught status · Swipe left or right to flip binder pages</p>
+    </main>
   </div>
 
-  <!-- Main Workspace -->
-  <main class="main-container">
-    <!-- VIEW A: Searchable List / Responsive Grid View -->
-    <section id="view-list" class="view-section active" role="tabpanel" aria-labelledby="tab-list-view">
-      <div class="results-meta">
-        <span id="results-count">Loading Pokédex...</span>
+  <!-- Confirmation Modal -->
+  <div id="confirmBackdrop" class="backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmHeading">
+    <div class="sheet confirm-sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <div class="preview-frame">
+        <img id="confirmImg" src="" alt="" class="preview-sprite" />
       </div>
-      <div id="pokemon-grid" class="pokemon-grid" aria-live="polite">
-        <!-- Cards rendered dynamically by script.js -->
+      <p id="confirmSub" class="preview-meta">#0001 · Page 1 · Slot 1</p>
+      <h2 id="confirmHeading" class="confirm-title">Catch Bulbasaur?</h2>
+      <p id="confirmQuestion" class="confirm-question">
+        Are you sure you want to catch Bulbasaur?
+      </p>
+      <div class="sheet-actions">
+        <button id="confirmCancelBtn" type="button" class="btn btn-surface">Cancel</button>
+        <button id="confirmSubmitBtn" type="button" class="btn btn-crimson">Mark Caught</button>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- VIEW B: Visual 4x4 Binder Page Simulator -->
-    <section id="view-binder" class="view-section hidden" role="tabpanel" aria-labelledby="tab-binder-view">
-      <div class="binder-toolbar">
-        <button id="prev-page-btn" class="btn btn--secondary" type="button" aria-label="Previous Binder Page">
-          &larr; Prev Page
-        </button>
-
-        <div class="page-jumper">
-          <label for="page-select">Binder Page</label>
-          <select id="page-select" class="input-control" aria-label="Jump to binder page">
-            <!-- Options 1 to 65 populated dynamically -->
-          </select>
-          <span class="page-total">of 65</span>
-        </div>
-
-        <button id="next-page-btn" class="btn btn--secondary" type="button" aria-label="Next Binder Page">
-          Next Page &rarr;
-        </button>
-      </div>
-
-      <div class="binder-sheet-wrapper">
-        <div class="binder-rings" aria-hidden="true">
-          <span class="ring"></span>
-          <span class="ring"></span>
-          <span class="ring"></span>
-        </div>
-        <div id="binder-grid" class="binder-grid" aria-label="16-pocket 4x4 binder page">
-          <!-- 16 pockets rendered dynamically by script.js -->
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <!-- Authentication Modal (Username + Password Only) -->
-  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2 id="auth-modal-title">Trainer Sign In</h2>
-        <button id="close-auth-btn" class="btn-icon" type="button" aria-label="Close modal">&times;</button>
-      </div>
-
-      <form id="auth-form" class="auth-form">
-        <div class="form-group">
-          <label for="auth-username">Username</label>
+  <!-- Sign-In Modal -->
+  <div id="authBackdrop" class="backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authHeading">
+    <div class="sheet">
+      <div class="sheet-handle" aria-hidden="true"></div>
+      <h2 id="authHeading" class="sheet-title">Binder Account Sign In</h2>
+      <p class="sheet-desc">Sign in with your binder username to sync caught Pokémon across sessions.</p>
+      <form id="authForm" class="form-stack">
+        <label class="input-group">
+          <span>Username</span>
           <input
+            id="authUsername"
             type="text"
-            id="auth-username"
-            class="input-control"
-            required
-            placeholder="ash_ketchum"
             autocomplete="username"
-            autocapitalize="none"
-            spellcheck="false"
-          />
-        </div>
-
-        <div class="form-group">
-          <label for="auth-password">Password</label>
-          <input
-            type="password"
-            id="auth-password"
-            class="input-control"
+            placeholder="bigstrib"
             required
-            placeholder="••••••••"
-            autocomplete="current-password"
           />
-        </div>
-
-        <p id="auth-feedback" class="auth-feedback hidden" role="alert"></p>
-
-        <div class="auth-actions">
-          <button type="submit" id="auth-submit-btn" class="btn btn--primary btn--full">
-            Sign In
-          </button>
+        </label>
+        <label class="input-group">
+          <span>Password</span>
+          <input
+            id="authPassword"
+            type="password"
+            autocomplete="current-password"
+            required
+          />
+        </label>
+        <p id="authMessage" class="error-banner hidden"></p>
+        <div class="sheet-actions">
+          <button id="authCancelBtn" type="button" class="btn btn-surface">Cancel</button>
+          <button id="authSubmitBtn" type="submit" class="btn btn-crimson">Sign In</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="toast-container" aria-live="assertive"></div>
-
-  <!-- Supabase Config & Main App Logic -->
-  <script src="supabase-config.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

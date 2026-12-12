@@ -1,748 +1,564 @@
-/* ==========================================================================
-   1. Configuration & State
-   ========================================================================== */
 const TOTAL_POKEMON = 1025;
-const POCKETS_PER_PAGE = 16;
-const TOTAL_BINDER_PAGES = Math.ceil(TOTAL_POKEMON / POCKETS_PER_PAGE); // 65
-const POKEMON_JSON_URL = "pokemon.json";
+const SLOTS_PER_PAGE = 16;
+const TOTAL_PAGES = Math.ceil(TOTAL_POKEMON / SLOTS_PER_PAGE); // 65
 
 const config = window.SUPABASE_CONFIG || {};
-const USERNAME_DOMAIN = config.USERNAME_EMAIL_DOMAIN || "binder.local";
-
-if (!window.supabase || !config.SUPABASE_URL || !config.SUPABASE_PUBLISHABLE_KEY) {
-  console.warn("Supabase config missing. Check supabase-config.js and the @supabase/supabase-js v2 CDN script.");
-}
-
-const supabaseClient =
+const domainSuffix = config.USERNAME_EMAIL_DOMAIN || "binder.local";
+const sb =
   window.supabase && config.SUPABASE_URL && config.SUPABASE_PUBLISHABLE_KEY
     ? window.supabase.createClient(config.SUPABASE_URL, config.SUPABASE_PUBLISHABLE_KEY)
     : null;
 
-const state = {
-  catalog: [],              // Array of { id, name, slug, image, collected }
-  collectedSet: new Set(),  // O(1) lookup of collected pokemon_id integers
-  user: null,               // Current Supabase Auth user object or null
-  activeView: "list",       // "list" | "binder"
-  searchQuery: "",          // Live search string
-  statusFilter: "all",      // "all" | "collected" | "missing"
-  currentBinderPage: 1,     // 1..65
-  isSyncing: false,
-  hasSyncError: false
+const appState = {
+  dex: [],
+  caughtSet: new Set(),
+  page: 1,
+  filter: "all", // "all" | "caught" | "uncaught"
+  searchQuery: "",
+  session: null,
+  activeTarget: null,
+  touchStartX: 0,
+  touchStartY: 0
 };
 
-/* ==========================================================================
-   2. DOM References
-   ========================================================================== */
 const dom = {
-  syncIndicator: document.getElementById("sync-indicator"),
-  usernameDisplay: document.getElementById("username-display"),
-  openAuthBtn: document.getElementById("open-auth-btn"),
-  signOutBtn: document.getElementById("sign-out-btn"),
-  readonlyBanner: document.getElementById("readonly-banner"),
-  bannerSigninBtn: document.getElementById("banner-signin-btn"),
-
-  progressText: document.getElementById("progress-text"),
-  progressFill: document.getElementById("progress-fill"),
-  progressBarContainer: document.getElementById("progress-bar-container"),
-
-  exportJsonBtn: document.getElementById("export-json-btn"),
-  importJsonInput: document.getElementById("import-json-input"),
-
-  tabListView: document.getElementById("tab-list-view"),
-  tabBinderView: document.getElementById("tab-binder-view"),
-  viewList: document.getElementById("view-list"),
-  viewBinder: document.getElementById("view-binder"),
-  listFilters: document.getElementById("list-filters"),
-
-  searchInput: document.getElementById("search-input"),
-  statusPills: document.querySelectorAll(".pill-btn"),
-  resultsCount: document.getElementById("results-count"),
-  pokemonGrid: document.getElementById("pokemon-grid"),
-
-  prevPageBtn: document.getElementById("prev-page-btn"),
-  nextPageBtn: document.getElementById("next-page-btn"),
-  pageSelect: document.getElementById("page-select"),
-  binderGrid: document.getElementById("binder-grid"),
-
-  authModal: document.getElementById("auth-modal"),
-  closeAuthBtn: document.getElementById("close-auth-btn"),
-  authForm: document.getElementById("auth-form"),
-  authUsername: document.getElementById("auth-username"),
-  authPassword: document.getElementById("auth-password"),
-  authFeedback: document.getElementById("auth-feedback"),
-  authSubmitBtn: document.getElementById("auth-submit-btn"),
-
-  toastContainer: document.getElementById("toast-container")
+  pageMeta: document.getElementById("pageMeta"),
+  syncPill: document.getElementById("syncPill"),
+  syncLabel: document.getElementById("syncLabel"),
+  userChip: document.getElementById("userChip"),
+  authBtn: document.getElementById("authBtn"),
+  totalCaughtStat: document.getElementById("totalCaughtStat"),
+  pageCaughtStat: document.getElementById("pageCaughtStat"),
+  completionPct: document.getElementById("completionPct"),
+  completionBar: document.getElementById("completionBar"),
+  quickSearchInput: document.getElementById("quickSearchInput"),
+  clearSearchBtn: document.getElementById("clearSearchBtn"),
+  filterAll: document.getElementById("filterAll"),
+  filterCaught: document.getElementById("filterCaught"),
+  filterUncaught: document.getElementById("filterUncaught"),
+  prevBtn: document.getElementById("prevBtn"),
+  nextBtn: document.getElementById("nextBtn"),
+  pickerCurrentPage: document.getElementById("pickerCurrentPage"),
+  pageDropdownBtn: document.getElementById("pageDropdownBtn"),
+  pageDropdownMenu: document.getElementById("pageDropdownMenu"),
+  pageDropdownList: document.getElementById("pageDropdownList"),
+  binderStage: document.getElementById("binderStage"),
+  binderGrid: document.getElementById("binderGrid"),
+  confirmBackdrop: document.getElementById("confirmBackdrop"),
+  confirmImg: document.getElementById("confirmImg"),
+  confirmSub: document.getElementById("confirmSub"),
+  confirmHeading: document.getElementById("confirmHeading"),
+  confirmQuestion: document.getElementById("confirmQuestion"),
+  confirmCancelBtn: document.getElementById("confirmCancelBtn"),
+  confirmSubmitBtn: document.getElementById("confirmSubmitBtn"),
+  authBackdrop: document.getElementById("authBackdrop"),
+  authForm: document.getElementById("authForm"),
+  authUsername: document.getElementById("authUsername"),
+  authPassword: document.getElementById("authPassword"),
+  authMessage: document.getElementById("authMessage"),
+  authCancelBtn: document.getElementById("authCancelBtn"),
+  authSubmitBtn: document.getElementById("authSubmitBtn")
 };
 
-/* ==========================================================================
-   3. Core Binder Math Engine (4x4 Grid Logic)
-   ========================================================================== */
-/**
- * Calculates physical 16-pocket 4x4 binder placement for Pokédex IDs 1..1025.
- * Page 65 holds #1025 Pecharunt at Row 1, Slot 1.
- */
-function getBinderPlacement(id) {
-  const page = Math.ceil(id / POCKETS_PER_PAGE);
-  const row = ((Math.ceil(id / 4) - 1) % 4) + 1;
-  const slot = ((id - 1) % 4) + 1;
-  return {
-    page,
-    row,
-    slot,
-    label: `Page ${page} • Row ${row} • Slot ${slot}`,
-    shortLabel: `P${page} | R${row}-C${slot}`
-  };
+function setPill(stateName, label) {
+  dom.syncPill.className = `sync-pill status-${stateName}`;
+  dom.syncLabel.textContent = label;
 }
 
-function formatDexNumber(id) {
+function padDex(id) {
   return `#${String(id).padStart(4, "0")}`;
 }
 
-function getSpriteSrc(id) {
-  return `icons/${Number(id)}.png`;
+function titleCaseName(rawName) {
+  if (!rawName) return "";
+  return String(rawName)
+    .split("-")
+    .map((part) => (part ? part[0].toUpperCase() + part.slice(1) : ""))
+    .join(" ");
 }
 
-function createSpriteElement(id, altText, className, size) {
-  const img = document.createElement("img");
-  img.className = className;
-  img.src = getSpriteSrc(id);
-  img.alt = altText;
-  img.loading = "lazy";
-  img.width = size;
-  img.height = size;
-  img.addEventListener(
-    "error",
-    () => {
-      img.style.visibility = "hidden";
-    },
-    { once: true }
-  );
-  return img;
+function slotCoordinates(id) {
+  const page = Math.ceil(id / SLOTS_PER_PAGE);
+  const slot = ((id - 1) % SLOTS_PER_PAGE) + 1;
+  return { page, slot };
 }
 
-function usernameToAuthEmail(rawUsername) {
-  const cleaned = rawUsername.trim().toLowerCase();
-  if (cleaned.includes("@")) {
-    return cleaned;
-  }
-  return `${cleaned}@${USERNAME_DOMAIN}`;
-}
-
-function authEmailToUsername(email) {
-  if (!email) return "";
-  const suffix = `@${USERNAME_DOMAIN}`.toLowerCase();
-  return email.toLowerCase().endsWith(suffix)
-    ? email.slice(0, email.length - suffix.length)
-    : email;
-}
-
-/* ==========================================================================
-   4. UI Feedback & Sync Status
-   ========================================================================== */
-function showToast(message, type = "info") {
-  const toast = document.createElement("div");
-  toast.className = `toast ${type === "error" ? "toast--error" : ""}`;
-  toast.textContent = message;
-  dom.toastContainer.appendChild(toast);
-
-  setTimeout(() => {
-    toast.style.opacity = "0";
-    toast.style.transition = "opacity 0.25s ease";
-    setTimeout(() => toast.remove(), 260);
-  }, 3400);
-}
-
-function setSyncState({ syncing = false, error = false }) {
-  state.isSyncing = syncing;
-  state.hasSyncError = error;
-
-  dom.syncIndicator.className = "sync-badge";
-
-  if (!state.user) {
-    dom.syncIndicator.classList.add("sync-badge--idle");
-    dom.syncIndicator.textContent = "Read-Only";
-    return;
-  }
-
-  if (error) {
-    dom.syncIndicator.classList.add("sync-badge--error");
-    dom.syncIndicator.textContent = "Sync Error";
-    return;
-  }
-
-  if (syncing) {
-    dom.syncIndicator.classList.add("sync-badge--syncing");
-    dom.syncIndicator.textContent = "Syncing...";
-    return;
-  }
-
-  dom.syncIndicator.classList.add("sync-badge--saved");
-  dom.syncIndicator.textContent = "Saved";
-}
-
-function updateAuthUI() {
-  const isAuthenticated = Boolean(state.user);
-
-  dom.readonlyBanner.classList.toggle("hidden", isAuthenticated);
-  dom.openAuthBtn.classList.toggle("hidden", isAuthenticated);
-  dom.signOutBtn.classList.toggle("hidden", !isAuthenticated);
-  dom.usernameDisplay.classList.toggle("hidden", !isAuthenticated);
-
-  if (isAuthenticated) {
-    dom.usernameDisplay.textContent = authEmailToUsername(state.user.email);
+function syncAccountHeader() {
+  if (appState.session && appState.session.user) {
+    const email = appState.session.user.email || "";
+    const username = email.endsWith(`@${domainSuffix}`)
+      ? email.slice(0, -(domainSuffix.length + 1))
+      : email;
+    dom.userChip.textContent = username || "Signed In";
+    dom.authBtn.textContent = "Sign Out";
+    setPill("saved", "Caught Synced");
   } else {
-    dom.usernameDisplay.textContent = "";
+    dom.userChip.textContent = "Guest";
+    dom.authBtn.textContent = "Sign In";
+    setPill("idle", "Read-Only");
   }
-
-  setSyncState({ syncing: state.isSyncing, error: state.hasSyncError });
 }
 
-function updateProgressUI() {
-  const collectedCount = state.collectedSet.size;
-  const totalCount = state.catalog.length || TOTAL_POKEMON;
-  const pct = ((collectedCount / totalCount) * 100).toFixed(1);
-
-  dom.progressText.textContent = `${collectedCount.toLocaleString()} / ${totalCount.toLocaleString()} Collected — ${pct}%`;
-  dom.progressFill.style.width = `${Math.min(100, (collectedCount / totalCount) * 100)}%`;
-  dom.progressBarContainer.setAttribute("aria-valuenow", String(collectedCount));
-}
-
-/* ==========================================================================
-   5. Static Catalog & Supabase Data Hydration
-   ========================================================================== */
-async function loadCatalog() {
-  const response = await fetch(POKEMON_JSON_URL, { cache: "no-store" });
-  if (!response.ok) {
-    throw new Error(`Failed to fetch ${POKEMON_JSON_URL} (${response.status})`);
+async function fetchDexDataset() {
+  const resp = await fetch("pokemon.json");
+  if (!resp.ok) {
+    throw new Error(`Could not load pokemon.json (${resp.status})`);
   }
-  const rawData = await response.json();
-  if (!Array.isArray(rawData)) {
-    throw new Error("pokemon.json must be an array of Pokémon objects.");
-  }
+  const source = await resp.json();
+  const entries = [];
 
-  state.catalog = rawData.map((entry) => {
-    const id = Number(entry.id);
-    return {
+  for (let id = 1; id <= TOTAL_POKEMON; id++) {
+    const record = Array.isArray(source)
+      ? source.find((row) => Number(row.id) === id)
+      : source[String(id)];
+    entries.push({
       id,
-      name: String(entry.name || `Pokemon #${id}`),
-      slug: entry.slug ? String(entry.slug) : "",
-      image: getSpriteSrc(id),
-      collected: false
-    };
-  });
-
-  applyCollectedSetToCatalog();
-}
-
-function applyCollectedSetToCatalog() {
-  for (const item of state.catalog) {
-    item.collected = state.collectedSet.has(item.id);
+      rawName: record && record.name ? String(record.name) : `pokemon-${id}`,
+      displayName: titleCaseName(record && record.name ? record.name : `Pokemon ${id}`),
+      sprite: `icons/${id}.png`
+    });
   }
+
+  appState.dex = entries;
 }
 
-async function hydrateUserCollection(userId) {
-  if (!supabaseClient || !userId) {
-    state.collectedSet = new Set();
-    applyCollectedSetToCatalog();
-    updateProgressUI();
-    renderCurrentView();
+async function loadCaughtFromSupabase() {
+  appState.caughtSet.clear();
+  if (!sb || !appState.session || !appState.session.user) {
+    renderBinder();
     return;
   }
 
-  setSyncState({ syncing: true, error: false });
-
-  const { data, error } = await supabaseClient
+  setPill("syncing", "Syncing...");
+  const { data, error } = await sb
     .from("user_collections")
     .select("pokemon_id")
-    .eq("user_id", userId);
+    .eq("user_id", appState.session.user.id);
 
   if (error) {
-    console.error("Error loading user_collections:", error);
-    setSyncState({ syncing: false, error: true });
-    showToast("Could not load collection from cloud.", "error");
+    console.error("Supabase load error:", error);
+    setPill("error", "Sync Error");
+    renderBinder();
     return;
   }
 
-  state.collectedSet = new Set((data || []).map((row) => Number(row.pokemon_id)));
-  applyCollectedSetToCatalog();
-  setSyncState({ syncing: false, error: false });
-  updateProgressUI();
-  renderCurrentView();
+  for (const row of data || []) {
+    appState.caughtSet.add(Number(row.pokemon_id));
+  }
+
+  setPill("saved", "Caught Synced");
+  renderBinder();
 }
 
-/* ==========================================================================
-   6. Optimistic UI Toggling & Supabase Persistence
-   ========================================================================== */
-async function toggleCollected(pokemonId) {
-  const numericId = Number(pokemonId);
-  const item = state.catalog.find((p) => p.id === numericId);
-  if (!item) return;
+function buildPageDropdownOptions() {
+  if (!dom.pageDropdownList) return;
+  dom.pageDropdownList.innerHTML = "";
 
-  if (!state.user) {
-    showToast("Sign in first to save changes to your binder.", "error");
-    openAuthModal();
+  for (let p = 1; p <= TOTAL_PAGES; p++) {
+    const startId = (p - 1) * SLOTS_PER_PAGE + 1;
+    const endId = Math.min(p * SLOTS_PER_PAGE, TOTAL_POKEMON);
+    const slotCount = endId - startId + 1;
+
+    let caughtOnPage = 0;
+    for (let id = startId; id <= endId; id++) {
+      if (appState.caughtSet.has(id)) caughtOnPage++;
+    }
+
+    const opt = document.createElement("button");
+    opt.type = "button";
+    opt.role = "option";
+    opt.setAttribute("aria-selected", String(p === appState.page));
+    opt.className = `page-option${p === appState.page ? " is-selected" : ""}`;
+    opt.dataset.page = String(p);
+
+    opt.innerHTML = `
+      <span class="page-option-main">
+        <span class="page-option-num">Page ${p}</span>
+        <span class="page-option-range">${padDex(startId)}–${padDex(endId)}</span>
+      </span>
+      <span class="page-option-caught${caughtOnPage > 0 ? " has-caught" : ""}">
+        ${caughtOnPage}/${slotCount} Caught
+      </span>
+    `;
+
+    opt.addEventListener("click", () => {
+      setPage(p);
+      closePageDropdown();
+    });
+
+    dom.pageDropdownList.appendChild(opt);
+  }
+}
+
+function openPageDropdown() {
+  buildPageDropdownOptions();
+  dom.pageDropdownMenu.classList.remove("hidden");
+  dom.pageDropdownBtn.setAttribute("aria-expanded", "true");
+
+  const activeEl = dom.pageDropdownList.querySelector(".page-option.is-selected");
+  if (activeEl) {
+    activeEl.scrollIntoView({ block: "nearest" });
+  }
+}
+
+function closePageDropdown() {
+  dom.pageDropdownMenu.classList.add("hidden");
+  dom.pageDropdownBtn.setAttribute("aria-expanded", "false");
+}
+
+function togglePageDropdown() {
+  const isOpen = !dom.pageDropdownMenu.classList.contains("hidden");
+  if (isOpen) {
+    closePageDropdown();
+  } else {
+    openPageDropdown();
+  }
+}
+
+function openConfirmSheet(mon) {
+  if (!appState.session || !appState.session.user) {
+    openAuthSheet();
     return;
   }
 
-  if (!supabaseClient) {
-    showToast("Supabase client is not configured.", "error");
+  appState.activeTarget = mon;
+  const alreadyCaught = appState.caughtSet.has(mon.id);
+  const { page, slot } = slotCoordinates(mon.id);
+
+  dom.confirmImg.src = mon.sprite;
+  dom.confirmImg.alt = mon.displayName;
+  dom.confirmSub.textContent = `${padDex(mon.id)} · Page ${page} · Slot ${slot}`;
+
+  if (alreadyCaught) {
+    dom.confirmHeading.textContent = `Uncatch ${mon.displayName}?`;
+    dom.confirmQuestion.textContent = `Are you sure you want to unmark ${mon.displayName} as caught?`;
+    dom.confirmSubmitBtn.textContent = "Remove Caught";
+  } else {
+    dom.confirmHeading.textContent = `Catch ${mon.displayName}?`;
+    dom.confirmQuestion.textContent = `Are you sure you want to catch ${mon.displayName}?`;
+    dom.confirmSubmitBtn.textContent = "Mark Caught";
+  }
+
+  dom.confirmBackdrop.classList.remove("hidden");
+}
+
+function closeConfirmSheet() {
+  appState.activeTarget = null;
+  dom.confirmBackdrop.classList.add("hidden");
+}
+
+async function commitCaughtToggle(mon) {
+  if (!sb || !appState.session || !appState.session.user) {
+    openAuthSheet();
     return;
   }
 
-  const previousState = item.collected;
-  const nextState = !previousState;
+  const uid = appState.session.user.id;
+  const pid = mon.id;
+  const wasCaught = appState.caughtSet.has(pid);
 
-  // 1. Optimistic UI update
-  item.collected = nextState;
-  if (nextState) {
-    state.collectedSet.add(numericId);
+  if (wasCaught) {
+    appState.caughtSet.delete(pid);
   } else {
-    state.collectedSet.delete(numericId);
+    appState.caughtSet.add(pid);
   }
-  updateProgressUI();
-  renderCurrentView();
-  setSyncState({ syncing: true, error: false });
 
-  // 2. Persist to Supabase
-  let dbError = null;
+  setPill("syncing", "Syncing...");
+  renderBinder();
 
-  if (nextState) {
-    const { error } = await supabaseClient
-      .from("user_collections")
-      .upsert(
-        { user_id: state.user.id, pokemon_id: numericId },
-        { onConflict: "user_id,pokemon_id" }
-      );
-    dbError = error;
-  } else {
-    const { error } = await supabaseClient
+  let err = null;
+  if (wasCaught) {
+    const res = await sb
       .from("user_collections")
       .delete()
-      .match({ user_id: state.user.id, pokemon_id: numericId });
-    dbError = error;
+      .eq("user_id", uid)
+      .eq("pokemon_id", pid);
+    err = res.error;
+  } else {
+    const res = await sb
+      .from("user_collections")
+      .upsert(
+        { user_id: uid, pokemon_id: pid },
+        { onConflict: "user_id,pokemon_id" }
+      );
+    err = res.error;
   }
 
-  // 3. Rollback on failure
-  if (dbError) {
-    console.error("Supabase toggle error:", dbError);
-    item.collected = previousState;
-    if (previousState) {
-      state.collectedSet.add(numericId);
+  if (err) {
+    console.error("Supabase toggle error:", err);
+    if (wasCaught) {
+      appState.caughtSet.add(pid);
     } else {
-      state.collectedSet.delete(numericId);
+      appState.caughtSet.delete(pid);
     }
-    updateProgressUI();
-    renderCurrentView();
-    setSyncState({ syncing: false, error: true });
-    showToast(`Failed to save #${numericId} (${item.name}). Reverted change.`, "error");
+    setPill("error", "Sync Error");
+    renderBinder();
     return;
   }
 
-  setSyncState({ syncing: false, error: false });
+  setPill("saved", "Caught Synced");
+  renderBinder();
 }
 
-/* ==========================================================================
-   7. Rendering: View A (List/Grid) & View B (4x4 Binder Simulator)
-   ========================================================================== */
-function getFilteredCatalog() {
-  const query = state.searchQuery.trim().toLowerCase();
-  const normalizedIdQuery = query.startsWith("#") ? query.slice(1) : query;
+function renderBinder() {
+  const start = (appState.page - 1) * SLOTS_PER_PAGE;
+  const slice = appState.dex.slice(start, start + SLOTS_PER_PAGE);
+  const firstId = start + 1;
+  const lastId = Math.min(start + SLOTS_PER_PAGE, TOTAL_POKEMON);
 
-  return state.catalog.filter((item) => {
-    if (state.statusFilter === "collected" && !item.collected) return false;
-    if (state.statusFilter === "missing" && item.collected) return false;
+  dom.pageMeta.textContent = `Binder Page ${appState.page} / ${TOTAL_PAGES} · ${padDex(firstId)}–${padDex(lastId)}`;
+  dom.pickerCurrentPage.textContent = String(appState.page);
+  dom.prevBtn.disabled = appState.page <= 1;
+  dom.nextBtn.disabled = appState.page >= TOTAL_PAGES;
 
-    if (!query) return true;
+  const totalCaught = appState.caughtSet.size;
+  const pct = ((totalCaught / TOTAL_POKEMON) * 100).toFixed(1);
+  dom.totalCaughtStat.textContent = `${totalCaught} / ${TOTAL_POKEMON}`;
+  dom.completionPct.textContent = `${pct}%`;
+  dom.completionBar.style.width = `${pct}%`;
 
-    const idMatches = String(item.id).includes(normalizedIdQuery);
-    const paddedMatches = formatDexNumber(item.id).toLowerCase().includes(query);
-    const nameMatches = item.name.toLowerCase().includes(query);
-    const slugMatches = item.slug && item.slug.toLowerCase().includes(query);
-
-    return idMatches || paddedMatches || nameMatches || slugMatches;
-  });
-}
-
-function renderListView() {
-  const matches = getFilteredCatalog();
-  dom.resultsCount.textContent = `Showing ${matches.length.toLocaleString()} of ${state.catalog.length.toLocaleString()} Pokémon`;
-
-  const fragment = document.createDocumentFragment();
-
-  for (const item of matches) {
-    const placement = getBinderPlacement(item.id);
-    const card = document.createElement("article");
-    card.className = `poke-card ${item.collected ? "collected" : ""}`;
-    card.dataset.id = String(item.id);
-
-    const topRow = document.createElement("div");
-    topRow.className = "poke-card__top";
-
-    const dexSpan = document.createElement("span");
-    dexSpan.className = "dex-number";
-    dexSpan.textContent = formatDexNumber(item.id);
-
-    const badgeSpan = document.createElement("span");
-    badgeSpan.className = "binder-badge";
-    badgeSpan.title = placement.label;
-    badgeSpan.textContent = placement.label;
-
-    topRow.append(dexSpan, badgeSpan);
-
-    const body = document.createElement("div");
-    body.className = "poke-card__body";
-
-    const img = createSpriteElement(item.id, item.name, "poke-sprite", 64);
-
-    const nameEl = document.createElement("div");
-    nameEl.className = "poke-name";
-    nameEl.textContent = item.name;
-
-    body.append(img, nameEl);
-
-    const toggleBtn = document.createElement("button");
-    toggleBtn.type = "button";
-    toggleBtn.className = "toggle-collected-btn";
-    toggleBtn.setAttribute("aria-pressed", String(item.collected));
-    toggleBtn.textContent = item.collected ? "✓ Collected" : "Mark Collected";
-    toggleBtn.addEventListener("click", () => toggleCollected(item.id));
-
-    card.append(topRow, body, toggleBtn);
-    fragment.appendChild(card);
+  if (!dom.pageDropdownMenu.classList.contains("hidden")) {
+    buildPageDropdownOptions();
   }
 
-  dom.pokemonGrid.replaceChildren(fragment);
-}
+  const q = appState.searchQuery.trim().toLowerCase();
+  let pageCaught = 0;
+  dom.binderGrid.innerHTML = "";
 
-function renderBinderPage(pageNum = state.currentBinderPage) {
-  const clampedPage = Math.max(1, Math.min(TOTAL_BINDER_PAGES, Number(pageNum) || 1));
-  state.currentBinderPage = clampedPage;
-  dom.pageSelect.value = String(clampedPage);
-  dom.prevPageBtn.disabled = clampedPage <= 1;
-  dom.nextPageBtn.disabled = clampedPage >= TOTAL_BINDER_PAGES;
+  for (const mon of slice) {
+    const isCaught = appState.caughtSet.has(mon.id);
+    if (isCaught) pageCaught++;
 
-  const startId = (clampedPage - 1) * POCKETS_PER_PAGE + 1;
-  const fragment = document.createDocumentFragment();
+    const matchesStatus =
+      appState.filter === "all" ||
+      (appState.filter === "caught" && isCaught) ||
+      (appState.filter === "uncaught" && !isCaught);
 
-  for (let offset = 0; offset < POCKETS_PER_PAGE; offset++) {
-    const slotId = startId + offset;
-    const item = state.catalog.find((p) => p.id === slotId);
+    const matchesSearch =
+      !q ||
+      String(mon.id) === q.replace(/^#/, "") ||
+      padDex(mon.id).toLowerCase().includes(q) ||
+      mon.displayName.toLowerCase().includes(q) ||
+      mon.rawName.toLowerCase().includes(q);
 
-    if (!item) {
-      const emptyPocket = document.createElement("div");
-      emptyPocket.className = "binder-pocket binder-pocket--empty";
-      emptyPocket.textContent = "Empty Slot";
-      fragment.appendChild(emptyPocket);
-      continue;
-    }
-
-    const placement = getBinderPlacement(item.id);
-    const pocket = document.createElement("button");
-    pocket.type = "button";
-    pocket.className = `binder-pocket ${item.collected ? "collected" : ""}`;
-    pocket.setAttribute("aria-pressed", String(item.collected));
-    pocket.setAttribute(
+    const card = document.createElement("button");
+    card.type = "button";
+    card.className = `dex-card${isCaught ? " is-caught" : ""}${
+      !matchesStatus || !matchesSearch ? " is-dimmed" : ""
+    }`;
+    card.setAttribute(
       "aria-label",
-      `${formatDexNumber(item.id)} ${item.name}, ${placement.label}, ${item.collected ? "Collected" : "Missing"}`
+      `${padDex(mon.id)} ${mon.displayName}, ${isCaught ? "Caught" : "Uncaught"}`
     );
 
-    const header = document.createElement("div");
-    header.className = "pocket-header";
+    card.innerHTML = `
+      <span class="dex-num">${padDex(mon.id)}</span>
+      <img class="dex-sprite" src="${mon.sprite}" alt="${mon.displayName}" loading="lazy" />
+      <span class="dex-name">${mon.displayName}</span>
+      <span class="dex-tag">${isCaught ? "Caught" : "Uncaught"}</span>
+    `;
 
-    const dexText = document.createElement("span");
-    dexText.textContent = `${formatDexNumber(item.id)} · R${placement.row}-S${placement.slot}`;
-
-    const checkCircle = document.createElement("span");
-    checkCircle.className = "pocket-check";
-    checkCircle.textContent = item.collected ? "✓" : "";
-
-    header.append(dexText, checkCircle);
-
-    const img = createSpriteElement(item.id, item.name, "pocket-sprite", 58);
-
-    const nameEl = document.createElement("span");
-    nameEl.className = "pocket-name";
-    nameEl.textContent = item.name;
-
-    pocket.append(header, img, nameEl);
-    pocket.addEventListener("click", () => toggleCollected(item.id));
-    fragment.appendChild(pocket);
+    card.addEventListener("click", () => openConfirmSheet(mon));
+    dom.binderGrid.appendChild(card);
   }
 
-  dom.binderGrid.replaceChildren(fragment);
+  dom.pageCaughtStat.textContent = `${pageCaught} / ${slice.length}`;
 }
 
-function renderCurrentView() {
-  if (state.activeView === "binder") {
-    renderBinderPage(state.currentBinderPage);
-  } else {
-    renderListView();
-  }
+function setPage(targetPage) {
+  const safePage = Math.min(Math.max(Number(targetPage) || 1, 1), TOTAL_PAGES);
+  appState.page = safePage;
+  renderBinder();
 }
 
-function switchView(viewName) {
-  state.activeView = viewName;
-  const isBinder = viewName === "binder";
-
-  dom.tabListView.classList.toggle("active", !isBinder);
-  dom.tabListView.setAttribute("aria-selected", String(!isBinder));
-
-  dom.tabBinderView.classList.toggle("active", isBinder);
-  dom.tabBinderView.setAttribute("aria-selected", String(isBinder));
-
-  dom.viewList.classList.toggle("hidden", isBinder);
-  dom.viewBinder.classList.toggle("hidden", !isBinder);
-  dom.listFilters.classList.toggle("hidden", isBinder);
-
-  renderCurrentView();
+function setFilterMode(nextFilter) {
+  appState.filter = nextFilter;
+  dom.filterAll.classList.toggle("active", nextFilter === "all");
+  dom.filterCaught.classList.toggle("active", nextFilter === "caught");
+  dom.filterUncaught.classList.toggle("active", nextFilter === "uncaught");
+  renderBinder();
 }
 
-/* ==========================================================================
-   8. JSON Backup Export & Batch Import
-   ========================================================================== */
-function exportCollectionJson() {
-  const payload = state.catalog.map((item) => ({
-    id: item.id,
-    name: item.name,
-    slug: item.slug,
-    image: getSpriteSrc(item.id),
-    collected: state.collectedSet.has(item.id)
-  }));
+function handleSearchInput(rawValue) {
+  appState.searchQuery = rawValue;
+  dom.clearSearchBtn.classList.toggle("hidden", rawValue.length === 0);
 
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  const dateStr = new Date().toISOString().slice(0, 10);
-  link.href = url;
-  link.download = `national-dex-binder-${dateStr}.json`;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  URL.revokeObjectURL(url);
-  showToast("Exported binder backup JSON.");
-}
-
-async function handleImportJson(event) {
-  const file = event.target.files && event.target.files[0];
-  event.target.value = "";
-  if (!file) return;
-
-  if (!state.user || !supabaseClient) {
-    showToast("Sign in before importing collection data to Supabase.", "error");
-    openAuthModal();
-    return;
+  const cleaned = rawValue.trim().toLowerCase().replace(/^#/, "");
+  if (/^\d+$/.test(cleaned)) {
+    const num = Number(cleaned);
+    if (num >= 1 && num <= TOTAL_POKEMON) {
+      appState.page = Math.ceil(num / SLOTS_PER_PAGE);
+    }
+  } else if (cleaned.length >= 2) {
+    const match = appState.dex.find(
+      (item) =>
+        item.displayName.toLowerCase().startsWith(cleaned) ||
+        item.rawName.toLowerCase().startsWith(cleaned)
+    );
+    if (match) {
+      appState.page = Math.ceil(match.id / SLOTS_PER_PAGE);
+    }
   }
 
-  try {
-    const text = await file.text();
-    const parsed = JSON.parse(text);
-    if (!Array.isArray(parsed)) {
-      throw new Error("JSON root must be an array.");
-    }
-
-    const collectedIds = parsed
-      .filter((entry) => entry && entry.collected === true && Number.isInteger(Number(entry.id)))
-      .map((entry) => Number(entry.id))
-      .filter((id) => id >= 1 && id <= TOTAL_POKEMON);
-
-    if (collectedIds.length === 0) {
-      showToast("No collected: true entries found in JSON file.");
-      return;
-    }
-
-    setSyncState({ syncing: true, error: false });
-
-    const rows = collectedIds.map((pokemonId) => ({
-      user_id: state.user.id,
-      pokemon_id: pokemonId
-    }));
-
-    const { error } = await supabaseClient
-      .from("user_collections")
-      .upsert(rows, { onConflict: "user_id,pokemon_id" });
-
-    if (error) {
-      throw error;
-    }
-
-    for (const id of collectedIds) {
-      state.collectedSet.add(id);
-    }
-    applyCollectedSetToCatalog();
-    setSyncState({ syncing: false, error: false });
-    updateProgressUI();
-    renderCurrentView();
-    showToast(`Imported ${collectedIds.length} collected Pokémon.`);
-  } catch (err) {
-    console.error("JSON import error:", err);
-    setSyncState({ syncing: false, error: true });
-    showToast(`Import failed: ${err.message || "Invalid JSON"}`, "error");
-  }
+  renderBinder();
 }
 
-/* ==========================================================================
-   9. Authentication Lifecycle (Username + Password)
-   ========================================================================== */
-function openAuthModal() {
-  dom.authFeedback.classList.add("hidden");
-  dom.authFeedback.textContent = "";
-  dom.authModal.classList.remove("hidden");
+function openAuthSheet() {
+  dom.authMessage.textContent = "";
+  dom.authMessage.classList.add("hidden");
+  dom.authForm.reset();
+  dom.authBackdrop.classList.remove("hidden");
   dom.authUsername.focus();
 }
 
-function closeAuthModal() {
-  dom.authModal.classList.add("hidden");
-  dom.authForm.reset();
+function closeAuthSheet() {
+  dom.authBackdrop.classList.add("hidden");
 }
 
-async function handleAuthSubmit(event) {
-  event.preventDefault();
-  if (!supabaseClient) {
-    dom.authFeedback.textContent = "Supabase client is not initialized.";
-    dom.authFeedback.classList.remove("hidden");
-    return;
-  }
+function attachListeners() {
+  dom.prevBtn.addEventListener("click", () => setPage(appState.page - 1));
+  dom.nextBtn.addEventListener("click", () => setPage(appState.page + 1));
 
-  const username = dom.authUsername.value.trim();
-  const password = dom.authPassword.value;
-  const email = usernameToAuthEmail(username);
-
-  dom.authSubmitBtn.disabled = true;
-  dom.authSubmitBtn.textContent = "Signing In...";
-  dom.authFeedback.classList.add("hidden");
-
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
+  dom.pageDropdownBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    togglePageDropdown();
   });
 
-  dom.authSubmitBtn.disabled = false;
-  dom.authSubmitBtn.textContent = "Sign In";
-
-  if (error) {
-    dom.authFeedback.textContent = error.message || "Invalid username or password.";
-    dom.authFeedback.classList.remove("hidden");
-    return;
-  }
-
-  closeAuthModal();
-  showToast(`Signed in as ${username}.`);
-}
-
-async function handleSignOut() {
-  if (!supabaseClient) return;
-  const { error } = await supabaseClient.auth.signOut();
-  if (error) {
-    showToast("Error signing out.", "error");
-    return;
-  }
-  showToast("Signed out.");
-}
-
-/* ==========================================================================
-   10. Initialization & Event Listeners
-   ========================================================================== */
-function populatePageSelect() {
-  const fragment = document.createDocumentFragment();
-  for (let p = 1; p <= TOTAL_BINDER_PAGES; p++) {
-    const startId = (p - 1) * POCKETS_PER_PAGE + 1;
-    const endId = Math.min(TOTAL_POKEMON, p * POCKETS_PER_PAGE);
-    const opt = document.createElement("option");
-    opt.value = String(p);
-    opt.textContent = `Page ${p} (#${String(startId).padStart(4, "0")}–#${String(endId).padStart(4, "0")})`;
-    fragment.appendChild(opt);
-  }
-  dom.pageSelect.replaceChildren(fragment);
-}
-
-function bindEvents() {
-  dom.tabListView.addEventListener("click", () => switchView("list"));
-  dom.tabBinderView.addEventListener("click", () => switchView("binder"));
-
-  dom.searchInput.addEventListener("input", (e) => {
-    state.searchQuery = e.target.value;
-    renderListView();
-  });
-
-  dom.statusPills.forEach((pill) => {
-    pill.addEventListener("click", () => {
-      state.statusFilter = pill.dataset.filter || "all";
-      dom.statusPills.forEach((p) => p.classList.toggle("active", p === pill));
-      renderListView();
-    });
-  });
-
-  dom.prevPageBtn.addEventListener("click", () => {
-    if (state.currentBinderPage > 1) {
-      renderBinderPage(state.currentBinderPage - 1);
+  document.addEventListener("click", (e) => {
+    if (
+      !dom.pageDropdownMenu.classList.contains("hidden") &&
+      !dom.pageDropdownMenu.contains(e.target) &&
+      !dom.pageDropdownBtn.contains(e.target)
+    ) {
+      closePageDropdown();
     }
   });
 
-  dom.nextPageBtn.addEventListener("click", () => {
-    if (state.currentBinderPage < TOTAL_BINDER_PAGES) {
-      renderBinderPage(state.currentBinderPage + 1);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !dom.pageDropdownMenu.classList.contains("hidden")) {
+      closePageDropdown();
     }
   });
 
-  dom.pageSelect.addEventListener("change", (e) => {
-    renderBinderPage(Number(e.target.value));
+  dom.filterAll.addEventListener("click", () => setFilterMode("all"));
+  dom.filterCaught.addEventListener("click", () => setFilterMode("caught"));
+  dom.filterUncaught.addEventListener("click", () => setFilterMode("uncaught"));
+
+  dom.quickSearchInput.addEventListener("input", (e) => handleSearchInput(e.target.value));
+  dom.clearSearchBtn.addEventListener("click", () => {
+    dom.quickSearchInput.value = "";
+    handleSearchInput("");
+    dom.quickSearchInput.focus();
   });
 
-  dom.openAuthBtn.addEventListener("click", openAuthModal);
-  dom.bannerSigninBtn.addEventListener("click", openAuthModal);
-  dom.closeAuthBtn.addEventListener("click", closeAuthModal);
-  dom.authModal.addEventListener("click", (e) => {
-    if (e.target === dom.authModal) closeAuthModal();
-  });
-  dom.authForm.addEventListener("submit", handleAuthSubmit);
-  dom.signOutBtn.addEventListener("click", handleSignOut);
+  // Mobile swipe navigation across binder grid
+  dom.binderStage.addEventListener(
+    "touchstart",
+    (e) => {
+      if (!e.touches || e.touches.length === 0) return;
+      appState.touchStartX = e.touches[0].clientX;
+      appState.touchStartY = e.touches[0].clientY;
+    },
+    { passive: true }
+  );
 
-  dom.exportJsonBtn.addEventListener("click", exportCollectionJson);
-  dom.importJsonInput.addEventListener("change", handleImportJson);
-}
-
-async function initApp() {
-  populatePageSelect();
-  bindEvents();
-  updateAuthUI();
-
-  try {
-    await loadCatalog();
-    updateProgressUI();
-    renderCurrentView();
-  } catch (err) {
-    console.error(err);
-    dom.resultsCount.textContent = "Unable to load pokemon.json. Serve this folder over a local HTTP server.";
-    showToast("Failed to load pokemon.json catalog.", "error");
-  }
-
-  if (supabaseClient) {
-    const { data } = await supabaseClient.auth.getSession();
-    state.user = data && data.session ? data.session.user : null;
-    updateAuthUI();
-    if (state.user) {
-      await hydrateUserCollection(state.user.id);
-    }
-
-    supabaseClient.auth.onAuthStateChange(async (_event, session) => {
-      const nextUser = session ? session.user : null;
-      const changed = (state.user && state.user.id) !== (nextUser && nextUser.id);
-      state.user = nextUser;
-      updateAuthUI();
-
-      if (changed) {
-        if (state.user) {
-          await hydrateUserCollection(state.user.id);
-        } else {
-          state.collectedSet = new Set();
-          applyCollectedSetToCatalog();
-          updateProgressUI();
-          renderCurrentView();
+  dom.binderStage.addEventListener(
+    "touchend",
+    (e) => {
+      if (!e.changedTouches || e.changedTouches.length === 0) return;
+      const dx = e.changedTouches[0].clientX - appState.touchStartX;
+      const dy = e.changedTouches[0].clientY - appState.touchStartY;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (dx < 0 && appState.page < TOTAL_PAGES) {
+          setPage(appState.page + 1);
+        } else if (dx > 0 && appState.page > 1) {
+          setPage(appState.page - 1);
         }
       }
+    },
+    { passive: true }
+  );
+
+  dom.confirmCancelBtn.addEventListener("click", closeConfirmSheet);
+  dom.confirmBackdrop.addEventListener("click", (e) => {
+    if (e.target === dom.confirmBackdrop) closeConfirmSheet();
+  });
+
+  dom.confirmSubmitBtn.addEventListener("click", async () => {
+    const target = appState.activeTarget;
+    closeConfirmSheet();
+    if (target) {
+      await commitCaughtToggle(target);
+    }
+  });
+
+  dom.authBtn.addEventListener("click", async () => {
+    if (appState.session && sb) {
+      await sb.auth.signOut();
+      return;
+    }
+    openAuthSheet();
+  });
+
+  dom.authCancelBtn.addEventListener("click", closeAuthSheet);
+  dom.authBackdrop.addEventListener("click", (e) => {
+    if (e.target === dom.authBackdrop) closeAuthSheet();
+  });
+
+  dom.authForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!sb) {
+      dom.authMessage.textContent = "Supabase configuration is missing.";
+      dom.authMessage.classList.remove("hidden");
+      return;
+    }
+
+    const rawUser = dom.authUsername.value.trim().toLowerCase();
+    const password = dom.authPassword.value;
+    if (!rawUser) return;
+
+    const email = rawUser.includes("@") ? rawUser : `${rawUser}@${domainSuffix}`;
+    dom.authSubmitBtn.disabled = true;
+    dom.authSubmitBtn.textContent = "Signing In...";
+    dom.authMessage.classList.add("hidden");
+
+    const { error } = await sb.auth.signInWithPassword({ email, password });
+
+    dom.authSubmitBtn.disabled = false;
+    dom.authSubmitBtn.textContent = "Sign In";
+
+    if (error) {
+      dom.authMessage.textContent = error.message || "Authentication failed.";
+      dom.authMessage.classList.remove("hidden");
+      return;
+    }
+
+    closeAuthSheet();
+  });
+}
+
+async function boot() {
+  attachListeners();
+  await fetchDexDataset();
+
+  if (sb) {
+    const { data } = await sb.auth.getSession();
+    appState.session = data.session || null;
+    syncAccountHeader();
+    await loadCaughtFromSupabase();
+
+    sb.auth.onAuthStateChange(async (_event, session) => {
+      appState.session = session || null;
+      syncAccountHeader();
+      await loadCaughtFromSupabase();
     });
+  } else {
+    syncAccountHeader();
+    renderBinder();
   }
 }
 
-document.addEventListener("DOMContentLoaded", initApp);
+boot().catch((err) => {
+  console.error("Initialization error:", err);
+  setPill("error", "Load Error");
+});
