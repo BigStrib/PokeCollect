@@ -8,12 +8,12 @@
   --text-primary: #f5f5f7;
   --text-secondary: #a1a1aa;
   --text-muted: #71717a;
-  
+
   --crimson: #e11d48;
   --crimson-hover: #be123c;
-  --crimson-soft: rgba(225, 29, 72, 0.14);
+  --crimson-soft: rgba(225, 29, 72, 0.15);
   --crimson-glow: rgba(225, 29, 72, 0.4);
-  
+
   --emerald: #10b981;
   --emerald-soft: rgba(16, 185, 129, 0.15);
   --emerald-border: rgba(16, 185, 129, 0.5);
@@ -22,12 +22,12 @@
 
   --amber: #f59e0b;
   --amber-soft: rgba(245, 158, 11, 0.15);
-  
+
   --radius-lg: 16px;
   --radius-md: 12px;
   --radius-sm: 8px;
   --shadow-card: 0 6px 18px rgba(0, 0, 0, 0.45);
-  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.7);
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.75);
 
   --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -77,7 +77,7 @@ textarea {
 .topbar {
   position: sticky;
   top: 0;
-  z-index: 30;
+  z-index: 40;
   background: rgba(11, 11, 16, 0.88);
   backdrop-filter: blur(20px) saturate(150%);
   -webkit-backdrop-filter: blur(20px) saturate(150%);
@@ -113,7 +113,7 @@ textarea {
   justify-content: center;
   flex-shrink: 0;
   filter: drop-shadow(0 0 10px var(--crimson-glow));
-  transition: transform 0.25s var(--ease-spring);
+  transition: transform 0.3s var(--ease-spring);
 }
 
 .brand-mark:hover {
@@ -132,6 +132,9 @@ textarea {
   font-size: 0.72rem;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
+  display: flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .account-cluster {
@@ -140,7 +143,7 @@ textarea {
   gap: 6px;
 }
 
-/* Sync Pill */
+/* Sync Pill (Hidden on Mobile) */
 .sync-pill {
   display: inline-flex;
   align-items: center;
@@ -209,8 +212,16 @@ textarea {
   border-radius: 999px;
 }
 
+/* Remove Sync Pill on mobile devices */
+@media (max-width: 639px) {
+  .sync-pill,
+  .sync-caught {
+    display: none !important;
+  }
+}
+
 /* ==========================================================================
-   Telemetry & Animated Meter
+   Telemetry & Shimmer Progress Bar
    ========================================================================== */
 
 .progress-panel {
@@ -369,7 +380,7 @@ textarea {
   color: var(--text-secondary);
   font-size: 0.74rem;
   font-weight: 600;
-  padding: 0 9px;
+  padding: 0 10px;
   border-radius: var(--radius-sm);
   cursor: pointer;
   touch-action: manipulation;
@@ -378,7 +389,7 @@ textarea {
 }
 
 .seg-btn:active {
-  transform: scale(0.96);
+  transform: scale(0.95);
 }
 
 .seg-btn.active {
@@ -388,7 +399,7 @@ textarea {
 }
 
 /* ==========================================================================
-   Pager Bar & Dropdown
+   Pager Bar & Screen-Constrained Mobile Dropdown
    ========================================================================== */
 
 .pager-bar {
@@ -457,15 +468,35 @@ textarea {
   color: #fda4af;
 }
 
-/* Anchored Page Dropdown Menu */
+/* Screen-Bound Mobile Dropdown: Clamped right below topbar, never goes off screen */
+@media (max-width: 599px) {
+  .page-dropdown-menu {
+    position: fixed !important;
+    top: max(68px, calc(env(safe-area-inset-top) + 58px)) !important;
+    bottom: auto !important;
+    left: 10px !important;
+    right: 10px !important;
+    width: auto !important;
+    max-height: calc(100dvh - 86px) !important;
+    transform: none !important;
+    z-index: 100 !important;
+  }
+}
+
+/* Tablet & Desktop Anchored Dropdown */
+@media (min-width: 600px) {
+  .page-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    transform: translateX(-50%);
+    width: 320px;
+    max-height: 380px;
+    z-index: 100;
+  }
+}
+
 .page-dropdown-menu {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(320px, calc(100vw - 20px));
-  max-height: min(360px, calc(100dvh - 140px));
-  z-index: 100;
   display: flex;
   flex-direction: column;
   background: rgba(18, 18, 24, 0.98);
@@ -475,19 +506,12 @@ textarea {
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-elevated), 0 0 0 1px rgba(255, 255, 255, 0.08);
   overflow: hidden;
-  animation: dropdownSlideDown 0.22s var(--ease-out);
-  transform-origin: top center;
+  animation: dropdownEnter 0.2s var(--ease-out);
 }
 
-@keyframes dropdownSlideDown {
-  from {
-    opacity: 0;
-    transform: translateX(-50%) translateY(-10px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0) scale(1);
-  }
+@keyframes dropdownEnter {
+  from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .page-dropdown-head {
@@ -630,7 +654,7 @@ textarea {
 }
 
 /* ==========================================================================
-   4x4 Binder Grid, Card Animations & Hide Logic
+   4x4 Binder Grid & Dex Cards
    ========================================================================== */
 
 .binder-stage {
@@ -648,7 +672,6 @@ textarea {
   gap: clamp(6px, 1.8vw, 10px);
 }
 
-/* Dex Card */
 .dex-card {
   position: relative;
   background: linear-gradient(165deg, var(--bg-card) 0%, #111116 100%);
@@ -673,7 +696,7 @@ textarea {
   transform: scale(0.93);
 }
 
-/* Caught State & Celebratory Animation */
+/* Caught Celebration Glow & Animated Pop */
 .dex-card.is-caught {
   background: 
     radial-gradient(circle at 50% 40%, rgba(16, 185, 129, 0.22), transparent 70%),
@@ -689,28 +712,6 @@ textarea {
   100% { transform: scale(1); }
 }
 
-/* ==========================================================================
-   Filter & Search Auto-Hide Behavior
-   ========================================================================== */
-
-/* 1. Hide non-matching Pokémon during search */
-.dex-card.is-dimmed {
-  display: none !important;
-}
-
-/* 2. When 'Caught' tab (2nd button) is selected: hide uncaught Pokémon */
-body:has(.segmented .seg-btn:nth-child(2).active) .dex-card:not(.is-caught),
-.app-shell:has(.segmented .seg-btn:nth-child(2).active) .dex-card:not(.is-caught) {
-  display: none !important;
-}
-
-/* 3. When 'Missing/Uncaught' tab (3rd button) is selected: hide caught Pokémon */
-body:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught,
-.app-shell:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught {
-  display: none !important;
-}
-
-/* Card Content Details */
 .dex-num {
   font-size: clamp(0.6rem, 1.8vw, 0.68rem);
   font-weight: 700;
@@ -736,7 +737,7 @@ body:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught,
 }
 
 .dex-card.is-caught .dex-sprite {
-  animation: floatSprite 2.8s ease-in-out infinite;
+  animation: floatSprite 3s ease-in-out infinite;
 }
 
 @keyframes floatSprite {
@@ -766,13 +767,80 @@ body:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught,
   background: rgba(255, 255, 255, 0.06);
   color: var(--text-muted);
   line-height: 1.1;
-  transition: all 0.2s ease;
 }
 
 .dex-card.is-caught .dex-tag {
   background: var(--emerald-soft);
   color: var(--emerald-text);
   border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+/* ==========================================================================
+   ADVANCED FILTERING & SEARCH ORDERING LOGIC
+   ========================================================================== */
+
+/* 1. SEARCH: Completely hide non-matching Pokémon and pull matches together */
+.dex-card.is-dimmed {
+  display: none !important;
+}
+
+/* Unhide all matching Pokémon across all pages when searching */
+body:has(.search-box input:not(:placeholder-shown)) .dex-card:not(.is-dimmed) {
+  display: flex !important;
+}
+
+body:has(.search-box input:not(:placeholder-shown)) .binder-grid > .hidden:has(.dex-card:not(.is-dimmed)),
+body:has(.search-box input:not(:placeholder-shown)) .binder-page {
+  display: contents !important;
+}
+
+/* 2. CAUGHT VIEW: Hide all uncaught Pokémon */
+body:has(.segmented .seg-btn:nth-child(2).active) .dex-card:not(.is-caught),
+.app-shell:has(.segmented .seg-btn:nth-child(2).active) .dex-card:not(.is-caught) {
+  display: none !important;
+}
+
+/* 3. MISSING VIEW: Hide all caught Pokémon */
+body:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught,
+.app-shell:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught {
+  display: none !important;
+}
+
+/* 4. DEFAULT CAUGHT: Sit right next to each other continuously in order */
+body:has(.segmented .seg-btn:nth-child(2).active):not(:has(.page-picker-wrap:focus-within)) .dex-card.is-caught,
+.app-shell:has(.segmented .seg-btn:nth-child(2).active):not(:has(.page-picker-wrap:focus-within)) .dex-card.is-caught {
+  display: flex !important;
+}
+
+/* Un-box any page wrappers so cards from all pages flow seamlessly into the 4x4 grid */
+body:has(.segmented .seg-btn:nth-child(2).active):not(:has(.page-picker-wrap:focus-within)) .binder-page,
+body:has(.segmented .seg-btn:nth-child(2).active):not(:has(.page-picker-wrap:focus-within)) .binder-grid > .hidden:has(.dex-card.is-caught) {
+  display: contents !important;
+}
+
+/* 5. PAGE-BY-PAGE INSPECTION:
+      When the user selects/focuses a page in the dropdown, respect pagination
+      so ONLY that page's caught cards appear! */
+body:has(.segmented .seg-btn:nth-child(2).active):has(.page-picker-wrap:focus-within) .dex-card.hidden,
+.app-shell:has(.segmented .seg-btn:nth-child(2).active):has(.page-picker-wrap:focus-within) .dex-card.hidden {
+  display: none !important;
+}
+
+/* Dynamic Mode Badge: Informs user how to return to Continuous View */
+body:has(.segmented .seg-btn:nth-child(2).active):not(:has(.page-picker-wrap:focus-within)) .page-meta::after {
+  content: "• ALL CAUGHT (ORDERED)";
+  color: var(--emerald-text);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 0.68rem;
+}
+
+body:has(.segmented .seg-btn:nth-child(2).active):has(.page-picker-wrap:focus-within) .page-meta::after {
+  content: "• PAGE VIEW (TAP 'CAUGHT' FOR ALL)";
+  color: #fcd34d;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: 0.68rem;
 }
 
 .mobile-hint {
@@ -783,7 +851,7 @@ body:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught,
 }
 
 /* ==========================================================================
-   Modals & Bottom Sheet
+   Modals & Action Sheets
    ========================================================================== */
 
 .backdrop {
@@ -938,18 +1006,9 @@ body:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught,
 }
 
 /* ==========================================================================
-   Mobile-Specific Rules & Breakpoints
+   Desktop & Tablet Responsive Tweaks
    ========================================================================== */
 
-/* Mobile: Remove sync pill to maximize header space */
-@media (max-width: 639px) {
-  .sync-pill,
-  .sync-caught {
-    display: none !important;
-  }
-}
-
-/* Tablet & Desktop Refinements */
 @media (min-width: 640px) {
   .topbar {
     padding: 12px 18px 14px;
@@ -964,10 +1023,6 @@ body:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught,
 
   .metric-wide {
     grid-column: auto;
-  }
-
-  .toolbar {
-    align-items: center;
   }
 
   .binder-stage {
@@ -987,23 +1042,11 @@ body:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught,
   }
 
   .sheet {
-    animation: modalScaleIn 0.22s var(--ease-out);
     padding: 20px 24px;
-  }
-
-  @keyframes modalScaleIn {
-    from {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-    to {
-      opacity: 1;
-      transform: scale(1);
-    }
   }
 }
 
-/* Hover States for Mouse/Trackpad only (prevents sticky hover on touch) */
+/* Desktop Hover States */
 @media (hover: hover) and (pointer: fine) {
   .page-picker-trigger:hover {
     border-color: rgba(225, 29, 72, 0.55);
