@@ -82,12 +82,13 @@ body {
 }
 
 .brand-mark {
-  width: 12px;
+  width: 28px;
   height: 28px;
-  border-radius: 999px;
-  background: linear-gradient(180deg, var(--crimson) 0%, #9f1239 100%);
-  box-shadow: 0 0 14px rgba(225, 29, 72, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  filter: drop-shadow(0 0 10px rgba(225, 29, 72, 0.35));
 }
 
 .brand h1 {
