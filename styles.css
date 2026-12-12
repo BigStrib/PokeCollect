@@ -12,7 +12,6 @@
   --crimson: #e11d48;
   --crimson-hover: #be123c;
   --crimson-soft: rgba(225, 29, 72, 0.15);
-  --crimson-glow: rgba(225, 29, 72, 0.35);
 
   --emerald: #10b981;
   --emerald-soft: rgba(16, 185, 129, 0.15);
@@ -26,7 +25,7 @@
   --radius-md: 12px;
   --radius-sm: 8px;
   --shadow-card: 0 4px 14px rgba(0, 0, 0, 0.45);
-  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.75);
+  --shadow-elevated: 0 16px 40px rgba(0, 0, 0, 0.8);
 }
 
 *,
@@ -67,22 +66,21 @@ textarea {
 }
 
 /* ==========================================================================
-   Top Header (Sync indicator removed on Mobile)
+   Top Sticky Bar (Sync Pill Hidden on Mobile)
    ========================================================================== */
 
 .topbar {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(11, 11, 16, 0.92);
-  backdrop-filter: blur(20px) saturate(150%);
-  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  background: rgba(11, 11, 16, 0.94);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
   border-bottom: 1px solid var(--line-subtle);
   padding: max(8px, env(safe-area-inset-top)) 12px 10px;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
 .topbar-main {
@@ -93,6 +91,7 @@ textarea {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  flex-wrap: wrap;
 }
 
 .brand {
@@ -122,18 +121,21 @@ textarea {
   font-size: 0.72rem;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
-  display: flex;
-  align-items: center;
-  gap: 6px;
 }
 
 .account-cluster {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
+  flex-wrap: wrap;
 }
 
-/* Sync indicator (Desktop only) */
+.btn-data {
+  min-height: 30px !important;
+  padding: 4px 9px !important;
+  font-size: 0.73rem !important;
+}
+
 .sync-pill {
   display: inline-flex;
   align-items: center;
@@ -194,17 +196,15 @@ textarea {
   border-radius: 999px;
 }
 
-/* Remove sync indicators on mobile screens */
+/* Remove Sync Pill on Mobile */
 @media (max-width: 639px) {
-  .sync-pill,
-  .sync-caught,
-  [class*="sync"] {
+  .sync-pill {
     display: none !important;
   }
 }
 
 /* ==========================================================================
-   Telemetry & Clean Meter (No Looping Animation)
+   Telemetry & Progress Bar
    ========================================================================== */
 
 .progress-panel {
@@ -277,11 +277,10 @@ textarea {
   width: 0%;
   border-radius: 999px;
   background: linear-gradient(90deg, var(--crimson), #fb7185);
-  transition: width 0.3s ease;
 }
 
 /* ==========================================================================
-   Toolbar & Search (Mobile Safe 16px Font - No Auto Zoom)
+   Toolbar & Search (16px Prevents Mobile Auto-Zoom)
    ========================================================================== */
 
 .toolbar {
@@ -306,7 +305,6 @@ textarea {
   padding: 0 32px 0 11px;
   font-size: 16px;
   outline: none;
-  transition: border-color 0.15s ease;
 }
 
 .search-box input:focus {
@@ -320,7 +318,7 @@ textarea {
   height: 24px;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.1);
   color: var(--text-secondary);
   font-size: 0.95rem;
   line-height: 1;
@@ -328,11 +326,6 @@ textarea {
   display: flex;
   align-items: center;
   justify-content: center;
-  touch-action: manipulation;
-}
-
-.clear-btn:active {
-  background: rgba(255, 255, 255, 0.2);
 }
 
 .segmented {
@@ -354,9 +347,7 @@ textarea {
   padding: 0 10px;
   border-radius: var(--radius-sm);
   cursor: pointer;
-  touch-action: manipulation;
   white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .seg-btn.active {
@@ -365,7 +356,7 @@ textarea {
 }
 
 /* ==========================================================================
-   Pager Bar & Screen-Bound Dropdown (Fixed Mobile Dropdown Bug)
+   Pager Bar & Screen-Safe Page Dropdown
    ========================================================================== */
 
 .pager-bar {
@@ -397,8 +388,6 @@ textarea {
   font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  touch-action: manipulation;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
 }
 
 .picker-prefix,
@@ -410,7 +399,7 @@ textarea {
 .picker-current {
   color: var(--text-primary);
   font-weight: 700;
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   padding: 1px 6px;
   border-radius: 6px;
   background: var(--crimson-soft);
@@ -421,24 +410,18 @@ textarea {
   color: var(--text-secondary);
   font-size: 0.74rem;
   margin-left: 2px;
-  transition: transform 0.15s ease;
 }
 
-.page-picker-trigger[aria-expanded="true"] .picker-chevron {
-  transform: rotate(180deg);
-  color: #fda4af;
-}
-
-/* Mobile Dropdown Fix: Pinned right below topbar, never goes off screen */
+/* Mobile Dropdown Fix: Pinned safely inside the viewport so it never goes off screen */
 @media (max-width: 599px) {
   .page-dropdown-menu {
     position: fixed !important;
-    top: max(58px, calc(env(safe-area-inset-top) + 50px)) !important;
+    top: max(62px, calc(env(safe-area-inset-top) + 52px)) !important;
     bottom: auto !important;
     left: 10px !important;
     right: 10px !important;
     width: auto !important;
-    max-height: calc(100dvh - 78px) !important;
+    max-height: calc(100dvh - 84px) !important;
     transform: none !important;
     z-index: 100 !important;
   }
@@ -459,9 +442,7 @@ textarea {
 .page-dropdown-menu {
   display: flex;
   flex-direction: column;
-  background: rgba(18, 18, 24, 0.98);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: #121217;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-elevated);
@@ -514,13 +495,18 @@ textarea {
   font-size: 0.82rem;
   font-variant-numeric: tabular-nums;
   cursor: pointer;
-  touch-action: manipulation;
-  transition: background-color 0.12s ease;
+  text-align: left;
+}
+
+.page-option-sbs {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: var(--line-strong);
+  margin-bottom: 4px;
 }
 
 .page-option.is-selected {
   background: var(--crimson-soft);
-  border-color: rgba(225, 29, 72, 0.45);
+  border-color: rgba(225, 29, 72, 0.5);
 }
 
 .page-option-main {
@@ -554,68 +540,51 @@ textarea {
 }
 
 /* ==========================================================================
-   DROPDOWN: "SIDE BY SIDE" OPTION (Visible ONLY in Caught & Uncaught tabs)
+   Buttons
    ========================================================================== */
 
-/* Hidden on ALL tab by default */
-.page-dropdown-list::before,
-.page-option-side-by-side,
-.page-option.side-by-side {
-  display: none !important;
-}
-
-/* 1. When in CAUGHT tab (2nd button): Add Side by Side option at top */
-body:has(.segmented .seg-btn:nth-child(2).active) .page-dropdown-list::before,
-body:has(.segmented .seg-btn:nth-child(2).active) .page-option-side-by-side,
-body:has(.segmented .seg-btn:nth-child(2).active) .page-option.side-by-side {
-  content: "⊞ View All Caught (Side by Side)";
-  display: flex !important;
+.btn {
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 36px;
+  padding: 6px 12px;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 100%;
-  padding: 10px 12px;
-  margin-bottom: 5px;
-  background: var(--emerald-soft);
-  border: 1px solid var(--emerald-border);
-  border-radius: var(--radius-sm);
-  color: var(--emerald-text);
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-  box-sizing: border-box;
 }
 
-/* 2. When in UNCAUGHT / MISSING tab (3rd button): Add Side by Side option at top */
-body:has(.segmented .seg-btn:nth-child(3).active) .page-dropdown-list::before,
-body:has(.segmented .seg-btn:last-child.active) .page-dropdown-list::before,
-body:has(.segmented .seg-btn:nth-child(3).active) .page-option-side-by-side,
-body:has(.segmented .seg-btn:last-child.active) .page-option.side-by-side {
-  content: "⊞ View All Uncaught (Side by Side)";
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  padding: 10px 12px;
-  margin-bottom: 5px;
-  background: var(--crimson-soft);
-  border: 1px solid rgba(225, 29, 72, 0.45);
-  border-radius: var(--radius-sm);
-  color: #fda4af;
-  font-size: 0.8rem;
-  font-weight: 700;
-  cursor: pointer;
-  box-sizing: border-box;
+.btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
-/* Never show in ALL tab */
-body:has(.segmented .seg-btn:first-child.active) .page-dropdown-list::before,
-body:has(.segmented .seg-btn:first-child.active) .page-option-side-by-side,
-body:has(.segmented .seg-btn:first-child.active) .page-option.side-by-side {
-  display: none !important;
+.btn-ghost {
+  background: var(--bg-card);
+  border-color: var(--line-strong);
+  color: var(--text-primary);
+}
+
+.btn-surface {
+  background: var(--bg-card);
+  border-color: var(--line-subtle);
+  color: var(--text-primary);
+}
+
+.btn-crimson {
+  background: var(--crimson);
+  color: #ffffff;
+}
+
+.pager-btn {
+  width: 100%;
+  min-height: 38px;
 }
 
 /* ==========================================================================
-   4x4 Binder Grid & Dex Cards (No Bouncing or Floating Animations)
+   4x4 Binder Stage & Cards (No Animations)
    ========================================================================== */
 
 .binder-stage {
@@ -633,9 +602,24 @@ body:has(.segmented .seg-btn:first-child.active) .page-option.side-by-side {
   gap: clamp(6px, 1.8vw, 10px);
 }
 
+.empty-grid-msg {
+  grid-column: 1 / -1;
+  background: var(--bg-elevated);
+  border: 1px solid var(--line-subtle);
+  border-radius: var(--radius-md);
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.86rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
 .dex-card {
   position: relative;
-  background: linear-gradient(165deg, var(--bg-card) 0%, #111116 100%);
+  background: linear-gradient(180deg, var(--bg-card) 0%, #111116 100%);
   border: 1px solid var(--line-subtle);
   border-radius: var(--radius-md);
   padding: 7px 4px;
@@ -647,22 +631,13 @@ body:has(.segmented .seg-btn:first-child.active) .page-option.side-by-side {
   gap: 2px;
   color: var(--text-primary);
   cursor: pointer;
-  touch-action: manipulation;
   box-shadow: var(--shadow-card);
   overflow: hidden;
 }
 
-.dex-card:active {
-  opacity: 0.85;
-}
-
-/* Caught Card Colors */
 .dex-card.is-caught {
-  background: 
-    radial-gradient(circle at 50% 40%, rgba(16, 185, 129, 0.22), transparent 70%),
-    linear-gradient(165deg, rgba(16, 185, 129, 0.12) 0%, #0f1613 100%);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.16) 0%, #0f1714 100%);
   border-color: var(--emerald-border);
-  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
 }
 
 .dex-num {
@@ -674,7 +649,7 @@ body:has(.segmented .seg-btn:first-child.active) .page-option.side-by-side {
 }
 
 .dex-card.is-caught .dex-num {
-  color: rgba(110, 231, 183, 0.8);
+  color: var(--emerald-text);
 }
 
 .dex-sprite {
@@ -682,7 +657,6 @@ body:has(.segmented .seg-btn:first-child.active) .page-option.side-by-side {
   height: clamp(48px, 13vw, 66px);
   object-fit: contain;
   image-rendering: pixelated;
-  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.6));
   pointer-events: none;
   -webkit-user-drag: none;
   -webkit-touch-callout: none;
@@ -715,131 +689,6 @@ body:has(.segmented .seg-btn:first-child.active) .page-option.side-by-side {
 .dex-card.is-caught .dex-tag {
   background: var(--emerald-soft);
   color: var(--emerald-text);
-  border: 1px solid rgba(16, 185, 129, 0.3);
-}
-
-/* ==========================================================================
-   SIDE-BY-SIDE ORDERING & AUTO-HIDE LOGIC
-   ========================================================================== */
-
-/* 1. SEARCH: Completely hide non-matches and pull matching Pokémon side-by-side */
-.dex-card.is-dimmed {
-  display: none !important;
-}
-
-body:has(.search-box input:not(:placeholder-shown)) .dex-card:not(.is-dimmed) {
-  display: flex !important;
-}
-
-body:has(.search-box input:not(:placeholder-shown)) .hidden:has(.dex-card:not(.is-dimmed)),
-body:has(.search-box input:not(:placeholder-shown)) .binder-page.hidden {
-  display: contents !important;
-}
-
-/* 2. CAUGHT TAB: Show ALL caught cards across all pages side-by-side in number order */
-body:has(.segmented .seg-btn:nth-child(2).active) .dex-card:not(.is-caught),
-.app-shell:has(.segmented .seg-btn:nth-child(2).active) .dex-card:not(.is-caught) {
-  display: none !important;
-}
-
-body:has(.segmented .seg-btn:nth-child(2).active) .dex-card.is-caught,
-.app-shell:has(.segmented .seg-btn:nth-child(2).active) .dex-card.is-caught {
-  display: flex !important;
-}
-
-/* Unhide any page wrappers/containers so cards sit directly next to each other */
-body:has(.segmented .seg-btn:nth-child(2).active) .binder-grid > .hidden,
-body:has(.segmented .seg-btn:nth-child(2).active) .binder-page.hidden,
-body:has(.segmented .seg-btn:nth-child(2).active) .hidden:has(.dex-card.is-caught) {
-  display: contents !important;
-}
-
-/* 3. UNCAUGHT TAB: Show ALL uncaught cards across all pages side-by-side in number order */
-body:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught,
-body:has(.segmented .seg-btn:last-child.active) .dex-card.is-caught,
-.app-shell:has(.segmented .seg-btn:nth-child(3).active) .dex-card.is-caught,
-.app-shell:has(.segmented .seg-btn:last-child.active) .dex-card.is-caught {
-  display: none !important;
-}
-
-body:has(.segmented .seg-btn:nth-child(3).active) .dex-card:not(.is-caught),
-body:has(.segmented .seg-btn:last-child.active) .dex-card:not(.is-caught),
-.app-shell:has(.segmented .seg-btn:nth-child(3).active) .dex-card:not(.is-caught),
-.app-shell:has(.segmented .seg-btn:last-child.active) .dex-card:not(.is-caught) {
-  display: flex !important;
-}
-
-body:has(.segmented .seg-btn:nth-child(3).active) .binder-grid > .hidden,
-body:has(.segmented .seg-btn:last-child.active) .binder-grid > .hidden,
-body:has(.segmented .seg-btn:nth-child(3).active) .binder-page.hidden,
-body:has(.segmented .seg-btn:last-child.active) .binder-page.hidden,
-body:has(.segmented .seg-btn:nth-child(3).active) .hidden:has(.dex-card:not(.is-caught)) {
-  display: contents !important;
-}
-
-/* Status indicator badge in header */
-body:has(.segmented .seg-btn:nth-child(2).active) .page-meta::after {
-  content: "• ALL CAUGHT (SIDE BY SIDE)";
-  color: var(--emerald-text);
-  font-weight: 700;
-  font-size: 0.66rem;
-}
-
-body:has(.segmented .seg-btn:nth-child(3).active) .page-meta::after,
-body:has(.segmented .seg-btn:last-child.active) .page-meta::after {
-  content: "• ALL UNCAUGHT (SIDE BY SIDE)";
-  color: #fda4af;
-  font-weight: 700;
-  font-size: 0.66rem;
-}
-
-/* ==========================================================================
-   Buttons
-   ========================================================================== */
-
-.btn {
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
-  font-size: 0.82rem;
-  font-weight: 600;
-  cursor: pointer;
-  touch-action: manipulation;
-  min-height: 38px;
-  padding: 6px 14px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  transition: background-color 0.15s ease;
-}
-
-.btn:active:not(:disabled) {
-  opacity: 0.85;
-}
-
-.btn:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
-}
-
-.btn-ghost {
-  background: var(--bg-card);
-  border-color: var(--line-strong);
-  color: var(--text-primary);
-}
-
-.btn-surface {
-  background: var(--bg-card);
-  border-color: var(--line-subtle);
-  color: var(--text-primary);
-}
-
-.btn-crimson {
-  background: linear-gradient(180deg, #f43f5e 0%, var(--crimson) 100%);
-  color: #ffffff;
-}
-
-.pager-btn {
-  width: 100%;
 }
 
 .mobile-hint {
@@ -850,38 +699,38 @@ body:has(.segmented .seg-btn:last-child.active) .page-meta::after {
 }
 
 /* ==========================================================================
-   Modals & Action Sheets (No Animations)
+   Modal / Bottom Sheet (No Animations)
    ========================================================================== */
 
 .backdrop {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.76);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  padding: 10px 10px max(10px, env(safe-area-inset-bottom));
+  padding: 12px 12px max(12px, env(safe-area-inset-bottom));
 }
 
 .sheet {
   width: 100%;
   max-width: 420px;
-  background: linear-gradient(180deg, #17171e 0%, var(--bg-elevated) 100%);
+  background: var(--bg-elevated);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
-  padding: 10px 18px 18px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8);
+  padding: 12px 18px 20px;
+  box-shadow: var(--shadow-elevated);
 }
 
 .sheet-handle {
-  width: 36px;
+  width: 38px;
   height: 4px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
-  margin: 2px auto 12px;
+  background: rgba(255, 255, 255, 0.18);
+  margin: 0 auto 12px;
 }
 
 .confirm-sheet {
@@ -892,7 +741,7 @@ body:has(.segmented .seg-btn:last-child.active) .page-meta::after {
   width: 108px;
   height: 108px;
   margin: 0 auto 10px;
-  border-radius: 20px;
+  border-radius: 18px;
   background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.08), var(--bg-card));
   border: 1px solid var(--line-strong);
   display: flex;
@@ -916,14 +765,14 @@ body:has(.segmented .seg-btn:last-child.active) .page-meta::after {
 
 .confirm-title {
   margin: 4px 0 6px;
-  font-size: 1.25rem;
+  font-size: 1.22rem;
   font-weight: 700;
 }
 
 .confirm-question {
-  margin: 0 0 16px;
+  margin: 0 0 18px;
   font-size: 0.92rem;
-  color: var(--text-secondary);
+  color: var(--text-primary);
   line-height: 1.45;
 }
 
@@ -957,8 +806,8 @@ body:has(.segmented .seg-btn:last-child.active) .page-meta::after {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-md);
   color: var(--text-primary);
-  padding: 10px 12px;
-  font-size: 16px; /* Prevents mobile Safari zoom */
+  padding: 11px 12px;
+  font-size: 16px;
   outline: none;
 }
 
@@ -988,16 +837,7 @@ body:has(.segmented .seg-btn:last-child.active) .page-meta::after {
   font-size: 0.9rem;
 }
 
-/* ==========================================================================
-   Desktop & Tablet Responsive Tweaks
-   ========================================================================== */
-
 @media (min-width: 640px) {
-  .topbar {
-    padding: 12px 18px 14px;
-    gap: 10px;
-  }
-
   .metric-group {
     grid-template-columns: auto auto 1fr;
     align-items: center;
@@ -1006,10 +846,6 @@ body:has(.segmented .seg-btn:last-child.active) .page-meta::after {
 
   .metric-wide {
     grid-column: auto;
-  }
-
-  .binder-stage {
-    padding: 16px 14px 32px;
   }
 
   .binder-grid {
@@ -1023,13 +859,8 @@ body:has(.segmented .seg-btn:last-child.active) .page-meta::after {
   .sheet-handle {
     display: none;
   }
-
-  .sheet {
-    padding: 20px 24px;
-  }
 }
 
-/* Mouse Hover States (Disabled on Touch to Prevent Stuck Styles) */
 @media (hover: hover) and (pointer: fine) {
   .page-picker-trigger:hover {
     border-color: rgba(225, 29, 72, 0.55);
@@ -1038,13 +869,9 @@ body:has(.segmented .seg-btn:last-child.active) .page-meta::after {
 
   .page-option:hover {
     background: var(--bg-card-hover);
-    border-color: var(--line-subtle);
   }
 
-  .btn-ghost:hover {
-    background: var(--bg-card-hover);
-  }
-
+  .btn-ghost:hover,
   .btn-surface:hover:not(:disabled) {
     background: var(--bg-card-hover);
     border-color: var(--line-strong);
